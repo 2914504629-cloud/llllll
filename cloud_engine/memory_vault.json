@@ -7,17 +7,202 @@
     "NBA_401909100": true,
     "NBA_401909101": true
   },
-  "alertedPicks": {},
+  "alertedPicks": {
+    "news_50883936": "2026-12-26 23:26:47"
+  },
   "teamEloOffsets": {
-    "NY": -6.5,
-    "SA": 6.5,
+    "NYK": -6.5,
+    "SAS": 6.5,
     "BOS": 2.27,
     "MIA": -2.27,
     "LAL": -2.27,
     "PHI": 2.27,
     "MIN": -6.5,
     "OKC": 6.5,
-    "GS": -6.5,
+    "GSW": -6.5,
     "DEN": 6.5
+  },
+  "ftbEloOffsets": {
+    "LIV": 9.1,
+    "ARS": 7.4,
+    "BRE": 3.6,
+    "TOT": -1.8,
+    "IPS": -6.5,
+    "AVL": 6.902,
+    "LEE": -6.902
+  },
+  "ftbXpCount": 15,
+  "updated_at": "2026-12-26T15:26:47.030397+00:00",
+  "predictionJournal": [],
+  "completedScores": {
+    "NBA_401909097": {
+      "eventId": "NBA_401909097",
+      "sport": "BKT",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 01:00",
+      "league": "NBA",
+      "homeKey": "NYK",
+      "awayKey": "SAS",
+      "home": "尼克斯",
+      "away": "马刺",
+      "sh": 91,
+      "sa": 93,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "NBA_401909098": {
+      "eventId": "NBA_401909098",
+      "sport": "BKT",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 03:30",
+      "league": "NBA",
+      "homeKey": "BOS",
+      "awayKey": "MIA",
+      "home": "凯尔特人",
+      "away": "热火",
+      "sh": 131,
+      "sa": 85,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "NBA_401909099": {
+      "eventId": "NBA_401909099",
+      "sport": "BKT",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 06:00",
+      "league": "NBA",
+      "homeKey": "LAL",
+      "awayKey": "PHI",
+      "home": "湖人",
+      "away": "76人",
+      "sh": 104,
+      "sa": 126,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "NBA_401909100": {
+      "eventId": "NBA_401909100",
+      "sport": "BKT",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 09:00",
+      "league": "NBA",
+      "homeKey": "MIN",
+      "awayKey": "OKC",
+      "home": "森林狼",
+      "away": "雷霆",
+      "sh": 107,
+      "sa": 114,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "NBA_401909101": {
+      "eventId": "NBA_401909101",
+      "sport": "BKT",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 11:30",
+      "league": "NBA",
+      "homeKey": "GSW",
+      "awayKey": "DEN",
+      "home": "勇士",
+      "away": "掘金",
+      "sh": 108,
+      "sa": 116,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401878737": {
+      "eventId": "FTB_401878737",
+      "sport": "FTB",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 20:30",
+      "league": "英超",
+      "homeKey": "AVL",
+      "awayKey": "LEE",
+      "home": "阿斯顿维拉",
+      "away": "利兹联",
+      "sh": 2,
+      "sa": 0,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    }
+  },
+  "ftbLearnedIds": {
+    "FTB_401878737": true
+  },
+  "ftbRatings": {
+    "AVL": {
+      "off": 0.0204,
+      "defense": -0.0472
+    },
+    "LEE": {
+      "off": -0.0472,
+      "defense": 0.0204
+    }
+  },
+  "dynamicGates": {
+    "bkt_ml": {
+      "name": "篮彩胜负",
+      "sampleN": 0,
+      "predAvg": 0.0,
+      "actualHit": 0.0,
+      "streakLoss": 0,
+      "currentGate": 0.045,
+      "confMult": 1.0,
+      "status": "基准"
+    },
+    "bkt_hdc": {
+      "name": "篮彩让分",
+      "sampleN": 0,
+      "predAvg": 0.0,
+      "actualHit": 0.0,
+      "streakLoss": 0,
+      "currentGate": 0.045,
+      "confMult": 1.0,
+      "status": "基准"
+    },
+    "ftb_had": {
+      "name": "足彩胜平负",
+      "sampleN": 0,
+      "predAvg": 0.0,
+      "actualHit": 0.0,
+      "streakLoss": 0,
+      "currentGate": 0.045,
+      "confMult": 1.0,
+      "status": "基准"
+    },
+    "ftb_hhad": {
+      "name": "足彩让球",
+      "sampleN": 0,
+      "predAvg": 0.0,
+      "actualHit": 0.0,
+      "streakLoss": 0,
+      "currentGate": 0.045,
+      "confMult": 1.0,
+      "status": "基准"
+    }
   }
 }

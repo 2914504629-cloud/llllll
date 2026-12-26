@@ -1,0 +1,368 @@
+"""Pure GitHub Actions data collector. No web server, model service or user ledger."""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import json
+import math
+import os
+import re
+import unicodedata
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+VAULT = ROOT / 'cloud_engine/memory_vault.json'
+FEED = ROOT / 'docs/daily_live_feed.json'
+CN = timezone(timedelta(hours=8))
+BASE = 'https://site.api.espn.com/apis/site/v2/sports/'
+LEAGUES = {'basketball/nba':'NBA', 'soccer/eng.1':'英超', 'soccer/esp.1':'西甲',
+           'soccer/ger.1':'德甲', 'soccer/ita.1':'意甲', 'soccer/fra.1':'法甲'}
+SPORTTERY = 'https://webapi.sporttery.cn/gateway/'
+OFFICIAL = {
+    'basketball':'jc/basketball/getMatchListV1.qry?clientCode=3001',
+    'football':'uniform/football/getMatchCalculatorV1.qry?poolCode=hhad,had&channel=c',
+}
+MARKETS = {'bkt_ml':'篮彩胜负','bkt_hdc':'篮彩让分','ftb_had':'足彩胜平负','ftb_hhad':'足彩让球'}
+TEAMS = json.loads((ROOT/'cloud_engine/team_aliases.json').read_text('utf-8'))
+
+
+def norm(name):
+    return ''.join(c for c in unicodedata.normalize('NFKD', str(name or '')) if c.isalnum()).upper()
+
+
+ALIASES = {s:{norm(alias):k for k,v in d.items() for alias in [k,*v]} for s,d in TEAMS.items()}
+
+
+def canon_team(name, sport='BKT'):
+    return ALIASES[sport].get(norm(name), norm(name))
+
+
+def team_key(team, sport):
+    for field in ['displayName','shortDisplayName','name','abbreviation']:
+        k = ALIASES[sport].get(norm(team.get(field)))
+        if k:
+            return k
+    return norm(team.get('displayName') or team.get('abbreviation'))
+
+
+def get(url):
+    try:
+        r = requests.get(url, timeout=(5, 12))
+        if r.status_code != 200:
+            return 'HTTP '+str(r.status_code), {}
+        data = r.json()
+        return ('ok', data) if isinstance(data, dict) else ('bad response', {})
+    except (ValueError, requests.RequestException) as error:
+        return type(error).__name__, {}
+
+
+def num(v):
+    try:
+        f = float(v)
+        return f if math.isfinite(f) else 0
+    except (ValueError, TypeError):
+        return 0
+
+
+def price(odds, pool, side):
+    a = num((((odds.get(pool) or {}).get(side) or {}).get('close') or {}).get('odds'))
+    return round(1+(a/100 if a>0 else -100/a), 4) if abs(a)>=100 else 0
+
+
+def scoreboard(events, league):
+    sp = 'BKT' if league=='NBA' else 'FTB'
+    for e in events:
+        try:
+            stamp = datetime.fromisoformat(e['date']).astimezone(CN)
+            comp = e['competitions'][0]
+            st = (comp.get('status') or e['status'])['type']
+            pair = {x['homeAway']:x for x in comp['competitors']}
+            a,h = pair['away'],pair['home']
+            ak,hk = team_key(a['team'],sp),team_key(h['team'],sp)
+            if not (ak and hk) or ak==hk:
+                continue
+            sa,sh = a.get('score'),h.get('score')
+            # Only explicit league FT, never penalties, AET, postponements or live scores.
+            ok = st.get('completed') is True and st['state']=='post' and (
+                st['name']=='STATUS_FINAL' if sp=='BKT' else st['name'] in ('STATUS_FULL_TIME','STATUS_FINAL'))
+            if ok and (not str(sa).isdigit() or not str(sh).isdigit() or sp=='BKT' and (int(sa)==int(sh) or min(int(sa),int(sh))<1)):
+                continue
+            odds = (comp.get('odds') or [None])[0] or {}
+            yield dict(eventId=('NBA_' if sp=='BKT' else 'FTB_')+str(e['id']), sport=sp,
+                       matchYmd=stamp.date().isoformat(), time=stamp.strftime('%m-%d %H:%M'), league=league,
+                       homeKey=hk,awayKey=ak,home=TEAMS[sp].get(hk,[h['team']['displayName']])[0],
+                       away=TEAMS[sp].get(ak,[a['team']['displayName']])[0],sh=int(num(sh)),sa=int(num(sa)),
+                       phase=st['state'],completed=ok,spHome=price(odds,'moneyline','home'),
+                       spAway=price(odds,'moneyline','away'),sharpTotLine=num(odds.get('overUnder')),
+                       sharpHdcLine=num(odds.get('spread')))
+        except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+            continue
+
+
+def parse_official(payload, sp):
+    groups = (payload.get('value') or {}).get('matchInfoList')
+    if not isinstance(groups,list):
+        raise ValueError('Missing match groups')
+    for group in groups:
+        for x in group.get('subMatchList',[]):
+            had,hh,mnl,hdc,tot = [x.get(k) or {} for k in ('had','hhad','mnl','hdc','hilo')]
+            home,away = x.get('homeTeamAbbName'),x.get('awayTeamAbbName')
+            day = str(x.get('matchDate') or group.get('matchDate') or '')[:10]
+            code = x.get('matchNumStr')
+            if not (home and away and code and re.fullmatch(r'\d{4}-\d{2}-\d{2}',day)):
+                continue
+            singles = []
+            for p in x.get('poolList') or []:
+                if str(p.get('single') or p.get('singleStatus'))=='1':
+                    singles.append(str(p.get('poolCode','')).upper())
+            yield dict(sport=sp,code=code,home=home,away=away,homeKey=canon_team(home,sp),
+                       awayKey=canon_team(away,sp),matchYmd=day,time=day[5:]+' '+str(x.get('matchTime') or '')[:5],
+                       officialId=str(x.get('matchId') or code),league=x.get('leagueAbbName') or '体彩',
+                       singles=singles,spH=num(had.get('h')),spD=num(had.get('d')),spA=num(had.get('a')),
+                       spHhad=[num(hh.get(k)) for k in 'hda'],rqLine=num(hh.get('goalLine')),
+                       spAway=num(mnl.get('a')),spHome=num(mnl.get('h')),spHdcLine=num(hdc.get('goalLine')),
+                       spHdcHome=num(hdc.get('h')),spHdcAway=num(hdc.get('a')),spTotLine=num(tot.get('goalLine')),
+                       spOver=num(tot.get('h')),spUnder=num(tot.get('l')))
+
+
+def evolve(v, g):
+    ft = g['sport']=='FTB'
+    ids = v.setdefault('ftbLearnedIds' if ft else 'learnedIds',{})
+    key = g['eventId']
+    if not g['completed'] or key in ids:
+        return False
+    ids[key] = True
+    xp = 'ftbXpCount' if ft else 'xpCount'
+    v[xp] = v.get(xp,0)+1
+    elo = v.setdefault('ftbEloOffsets' if ft else 'teamEloOffsets',{})
+    ratings = v.setdefault('ftbRatings' if ft else 'bktRatings',{})
+    a,h = g['awayKey'],g['homeKey']
+    diff = g['sh']-g['sa']
+    w = .35 if not ft and abs(diff)>=22 else 1.
+    exp = 1/(1+10**((elo.get(a,0)-elo.get(h,0)-(48 if ft else 55))/400))
+    delta = 16*w*((1 if diff>0 else 0 if diff<0 else .5)-exp)
+    elo[h],elo[a] = round(elo.get(h,0)+delta,3),round(elo.get(a,0)-delta,3)
+    for t,opp,sc,base in [(h,a,g['sh'],1.49 if ft else 114),(a,h,g['sa'],1.18 if ft else 112)]:
+        off = ratings.setdefault(t,dict(off=0.,defense=0.))
+        defense = ratings.setdefault(opp,dict(off=0.,defense=0.))
+        err = sc-base-off['off']-defense['defense']
+        update = w*.04*min(2 if ft else 24,max(-2 if ft else -24,err))
+        off['off'] = round(off['off']+update,4)
+        defense['defense'] = round(defense['defense']+update,4)
+    return True
+
+
+def same(a,b):
+    if a.get('eventId'):
+        return a['eventId']==b.get('eventId') and a['sport']==b['sport']
+    return all(a.get(k) and a[k]==b.get(k) for k in ('sport','matchYmd','homeKey','awayKey'))
+
+
+def calibrate(journal):
+    out = {}
+    for k,name in MARKETS.items():
+        rows = [p for p in journal if p.get('bucket')==k and p.get('status') in ('won','lost')]
+        rows.sort(key=lambda p:p.get('settledDate',''),reverse=True)
+        n = len(rows)
+        pred = sum(p['predProb'] for p in rows)/max(n,1)
+        hit = sum(p['status']=='won' for p in rows)/max(n,1)
+        streak = next((i for i,p in enumerate(rows) if p['status']=='won'),n)
+        gate = .085 if streak>=3 or n>=5 and pred-hit>.15 else .06 if streak>=2 or n>=3 and pred-hit>.08 else .045
+        out[k] = dict(name=name,sampleN=n,predAvg=pred,actualHit=hit,streakLoss=streak,currentGate=gate,
+                      confMult=.90 if gate>.06 else .94 if gate>.045 else 1.,status='收紧' if gate>.045 else '基准')
+    return out
+
+
+def settle(p,g,stamp):
+    if p.get('status')!='pending' or not g['completed'] or not same(p,g):
+        return False
+    ft = g['sport']=='FTB'
+    d = g['sh']-g['sa']
+    adj = d+p['line']
+    if not ft and not adj:
+        return False
+    won = p['pickSide']==('home' if adj>0 else 'away' if adj<0 else 'draw')
+    blocked = p['line'] and (p['pickSide']=='home' and d>0 or p['pickSide']=='away' and d<0)
+    title = '正向命中验证' if won else '赢球但未过让步' if blocked else (
+        '一球之差' if ft else '单球权之差') if abs(adj)<=(1 if ft else 3) else '大比分方向偏差'
+    score = f"{g['sh']}:{g['sa']}" if ft else f"{g['sa']}:{g['sh']}"
+    p.update(status='won' if won else 'lost',eventId=g['eventId'],settledDate=stamp,finalScore=score,
+             reflectionTitle=title,reflectionText=f"{title}，完场 {score}，按赛前盘口 {p['line']:+g} 核分。"
+             +('保持平注，单场结果无法验证长期胜率。' if won else '复核让步、阵容与赛前估计，避免追补。'),
+             evolutionApplied='独立经验库已核对'+(' · 0.35× 降噪' if not ft and abs(d)>=22 else ''))
+    return True
+
+
+def devig(prices):
+    low,high = .01,12.
+    for _ in range(42):
+        k = (low+high)/2
+        if sum(p**(-k) for p in prices)>1:
+            low=k
+        else:
+            high=k
+    return [p**(-k) for p in prices]
+
+
+def predictions(x, g, vault, now):
+    """Require a verified upcoming fixture, actual market prices and an independent signal."""
+    if not g or g['phase']!='pre' or g['matchYmd']+' '+g['time'][-5:]<=now[:16]:
+        return
+    ft=x['sport']=='FTB'
+    elo=vault.get('ftbEloOffsets' if ft else 'teamEloOffsets',{})
+    h,a=x['homeKey'],x['awayKey']
+    pools=[('ftb_had',[x['spH'],x['spD'],x['spA']],0),('ftb_hhad',x['spHhad'],x['rqLine'])] if ft else [
+        ('bkt_ml',[x['spHome'],x['spAway']],0),('bkt_hdc',[x['spHdcHome'],x['spHdcAway']],x['spHdcLine'])]
+    for bucket,prices,line in pools:
+        if min(prices)<=1 or bucket in ('ftb_hhad','bkt_hdc') and not line:
+            continue
+        delta = max(-.4,min(.4,(elo.get(h,0)-elo.get(a,0))*.003))
+        fair = devig(prices)
+        if bucket=='bkt_ml' and min(g['spHome'],g['spAway'])>1:
+            fair=devig([g['spHome'],g['spAway']])
+        elif bucket=='bkt_hdc' and g['sharpHdcLine']:
+            fair=[.5,.5]
+            delta+=max(-.6,min(.6,(line-g['sharpHdcLine'])*.12))
+        elif not (h in elo and a in elo):
+            continue
+        fair[0]*=math.exp(delta)
+        fair[-1]*=math.exp(-delta)
+        gate=vault['dynamicGates'][bucket]
+        sides=['home','draw','away'] if ft else ['home','away']
+        for side,sp,f in zip(sides,prices,fair):
+            prob=f/sum(fair)*gate['confMult']
+            ev=sp*prob-1
+            if ev<gate['currentGate']:
+                continue
+            label={'home':'主胜','away':'主负','draw':'平'}[side]
+            yield dict(id=f"C_{g['eventId']}_{bucket}_{side}_{line}",sport=x['sport'],eventId=g['eventId'],
+                       lockedDate=now,matchYmd=x['matchYmd'],homeKey=h,awayKey=a,code=x['code'],league=x['league'],
+                       leftTeam=x['home'] if ft else x['away'],rightTeam=x['away'] if ft else x['home'],
+                       bucket=bucket,pickSide=side,line=line,ruleKind=bucket.upper(),status='pending',sp=sp,
+                       predProb=round(prob,5),evAtLock=round(ev,5),
+                       shopWords=f"{x['code']} {MARKETS[bucket]} {'主队'+format(line,'+g') if line else ''} {label}")
+
+
+def push(title,body):
+    topic,token,key = [os.getenv(k) for k in ('NTFY_TOPIC','PUSHPLUS_TOKEN','BARK_KEY')]
+    jobs=[]
+    if topic:
+        jobs.append(('ntfy','https://ntfy.sh/',dict(topic=topic,title=title,message=body)))
+    if token:
+        jobs.append(('PushPlus','https://www.pushplus.plus/send',dict(token=token,title=title,content=body)))
+    if key:
+        jobs.append(('Bark','https://api.day.app/push',dict(device_key=key,title=title,body=body,sound='calypso')))
+    for channel,url,payload in jobs:
+        try:
+            r=requests.post(url,json=payload,timeout=10)
+            r.raise_for_status()
+            if channel!='ntfy' and str(r.json().get('code'))!='200':
+                raise ValueError()
+            print(channel,'accepted')
+        except (requests.RequestException,ValueError):
+            print(channel,'delivery failed')
+
+
+def main():
+    v=json.loads(VAULT.read_text('utf-8'))
+    now=datetime.now(CN)
+    stamp=now.strftime('%Y-%m-%d %H:%M:%S')
+    v['updated_at']=now.astimezone(timezone.utc).isoformat()
+    journal=v.setdefault('predictionJournal',[])
+    dates={(now+timedelta(days=n)).strftime('%Y%m%d') for n in (-2,-1,0,1)}
+    older=sorted({p['matchYmd'].replace('-','') for p in journal if p['status']=='pending' and p.get('matchYmd') and p['matchYmd']<stamp[:10]}-dates)
+    if older:
+        idx=int(now.timestamp()//1200)%len(older)
+        dates.update((older+older)[idx:idx+2])
+    urls={k:SPORTTERY+x for k,x in OFFICIAL.items()}
+    urls['injuries']=BASE+'basketball/nba/injuries'
+    for slug,lg in LEAGUES.items():
+        urls[lg+' news']=BASE+slug+'/news'
+        for day in sorted(dates):
+            urls[lg+' '+day]=BASE+slug+'/scoreboard?dates='+day
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        replies=dict(zip(urls,pool.map(get,urls.values())))
+    health={k:s for k,(s,_) in replies.items()}
+    games,news,alerts={},[],[]
+    prices={'football':[],'basketball':[]}
+    messages=v.setdefault('alertedPicks',{})
+    def add(uid,sp,cat,title,body,alarm=False,time=stamp):
+        news.append(dict(id=uid,time=time,sport='basketball' if sp=='BKT' else 'football',category=cat,
+                         title=title,summary=body,source='ESPN' if cat!='line' else '云端巡航',unread=True))
+        if alarm and uid not in messages:
+            alerts.append(title)
+            messages[uid]=stamp
+    for k,(status,data) in replies.items():
+        if status!='ok':
+            continue
+        try:
+            if k in prices:
+                prices[k]=list(parse_official(data,'BKT' if k=='basketball' else 'FTB'))
+                if not prices[k]:
+                    health[k]='empty'
+            elif k=='injuries':
+                for team in data['injuries']:
+                    for item in team['injuries']:
+                        dt=datetime.fromisoformat(item['date']).astimezone(CN)
+                        if now-timedelta(hours=24)<=dt<=now:
+                            player=(item.get('athlete') or {}).get('displayName') or team['displayName']
+                            add('inj_'+str(item['id'])+'_'+item['date'],'BKT','injury',player+' · '+item['status'],
+                                (item.get('shortComment') or item.get('longComment') or '')[:160],dt>now-timedelta(minutes=30),dt.strftime('%Y-%m-%d %H:%M'))
+            elif k.endswith(' news'):
+                for a in data['articles'][:6]:
+                    title=a.get('headline','')
+                    injury=bool(re.search(r'injur|ruled out|return|lineup|resting|misses|questionable|sidelined|doubtful', title,re.I))
+                    add('news_'+str(a.get('id') or a.get('dataSourceIdentifier') or title),'BKT' if k.startswith('NBA') else 'FTB',
+                        'injury' if injury else 'news',title,(a.get('description') or '')[:160],injury,
+                        datetime.fromisoformat(a['published']).astimezone(CN).strftime('%Y-%m-%d %H:%M'))
+            else:
+                for game in scoreboard(data['events'],k.split()[0]):
+                    games[game['eventId']]=game
+        except (TypeError,KeyError,IndexError,ValueError,AttributeError):
+            health[k]='bad payload'
+    if 'ok' not in health.values():
+        raise RuntimeError('No usable source. Existing feed retained.')
+    old=v.get('teamEloOffsets',{})
+    v['teamEloOffsets']={canon_team(k):a for k,a in old.items()}
+    history=v.setdefault('completedScores',{})
+    for g in sorted(games.values(),key=lambda x:x['matchYmd']+x['time']):
+        if g['completed']:
+            history[g['eventId']]=g
+            evolve(v,g)
+        if g['completed'] or g['phase']=='in':
+            ft=g['sport']=='FTB'
+            a,b=(('home','sh'),('away','sa')) if ft else (('away','sa'),('home','sh'))
+            add(f"score_{g['eventId']}_{g['phase']}_{g['sa']}_{g['sh']}",g['sport'],'score',
+                f"{g[a[0]]} {g[a[1]]}:{g[b[1]]} {g[b[0]]}",g['league']+(' · 完场' if g['completed'] else ' · 比赛中'),time=g['matchYmd']+' '+g['time'][-5:])
+    for p in journal:
+        if p['status']=='pending':
+            g=next((x for x in history.values() if same(p,x)),None)
+            if g and settle(p,g,stamp):
+                add('grade_'+p['id'],p['sport'],'line',p['code']+' '+p['reflectionTitle'],p['reflectionText'],True)
+    v['dynamicGates']=calibrate(journal)
+    ids={p['id'] for p in journal}
+    for x in prices['football']+prices['basketball']:
+        g=next((a for a in games.values() if same(x,a)),None)
+        for p in predictions(x,g,v,stamp):
+            if p['id'] not in ids:
+                ids.add(p['id'])
+                journal.insert(0,p)
+                add('new_'+p['id'],p['sport'],'line',p['shopWords'],f"赛前参考 SP {p['sp']}，请核实临场数据。",True)
+    news.sort(key=lambda a:a['time'],reverse=True)
+    if alerts:
+        push('足篮工作台 · '+str(len(alerts))+' 条更新','\n'.join(alerts[:8]))
+    # Keep all prediction history, with a rolling scoreboard window to limit phone downloads.
+    v['completedScores']={k:g for k,g in history.items() if g['matchYmd']>=(now-timedelta(days=28)).date().isoformat()}
+    v['alertedPicks']={k:t for k,t in messages.items() if str(t)>=(now-timedelta(days=30)).date().isoformat()}
+    feed=dict(updated_at=v['updated_at'],beijing_time=stamp,sources=health,
+              sportteryFootball=prices['football'],sportteryBasketball=prices['basketball'],
+              latestIntel=news[:90],games=list(games.values()),completedScores=list(v['completedScores'].values()),
+              retainedArchive=journal,dynamicGates=v['dynamicGates'],xpCount=v.get('xpCount',0),ftbXpCount=v.get('ftbXpCount',0),
+              teamEloOffsets=v.get('teamEloOffsets',{}),ftbEloOffsets=v.get('ftbEloOffsets',{}))
+    for path,obj in [(VAULT,v),(FEED,feed)]:
+        path.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    print(stamp,'official',health['football'],health['basketball'],'games',len(games),'intel',len(news),
+          'xp',feed['xpCount'],feed['ftbXpCount'],'errors',{k:s for k,s in health.items() if s!='ok'})
+
+
+if __name__=='__main__':
+    main()

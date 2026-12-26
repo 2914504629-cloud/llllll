@@ -1,0 +1,25 @@
+{
+  "name": "竞彩篮球 · 赛程与复盘",
+  "short_name": "竞彩篮球",
+  "lang": "zh-CN",
+  "id": "./basketball.html",
+  "scope": "./",
+  "start_url": "./basketball.html",
+  "display": "standalone",
+  "background_color": "#F4F1EA",
+  "theme_color": "#F4F1EA",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
