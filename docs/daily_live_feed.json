@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T15:26:47.030397+00:00",
-  "beijing_time": "2026-12-26 23:26:47",
+  "updated_at": "2026-12-26T15:32:07.940164+00:00",
+  "beijing_time": "2026-12-26 23:32:07",
   "sources": {
     "basketball": "HTTP 567",
     "football": "HTTP 567",
@@ -1015,8 +1015,8 @@
       "sa": 0,
       "phase": "pre",
       "completed": false,
-      "spHome": 2.46,
-      "spAway": 1.578,
+      "spHome": 2.55,
+      "spAway": 1.5405,
       "sharpTotLine": 224.5,
       "sharpHdcLine": 4.5
     },
@@ -1037,7 +1037,7 @@
       "spHome": 1.6452,
       "spAway": 2.31,
       "sharpTotLine": 221.5,
-      "sharpHdcLine": -3.5
+      "sharpHdcLine": -2.5
     },
     {
       "eventId": "NBA_401910194",
@@ -1396,7 +1396,7 @@
       "phase": "pre",
       "completed": false,
       "spHome": 6.0,
-      "spAway": 1.4651,
+      "spAway": 1.4878,
       "sharpTotLine": 3.5,
       "sharpHdcLine": 0
     },
