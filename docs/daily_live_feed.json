@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-26T20:01:37.710725+00:00",
-  "beijing_time": "2026-12-27 04:01:37",
+  "updated_at": "2026-12-26T20:25:26.952012+00:00",
+  "beijing_time": "2026-12-27 04:25:26",
   "sources": {
-    "basketball": "HTTP 567",
-    "football": "HTTP 567",
+    "basketball": "ok",
+    "football": "ok",
     "injuries": "ok",
     "NBA news": "ok",
     "NBA 20261225": "ok",
@@ -34,11 +34,866 @@
     "法甲 20261225": "ok",
     "法甲 20261226": "ok",
     "法甲 20261227": "ok",
-    "法甲 20261228": "ok"
+    "法甲 20261228": "ok",
+    "footballOfficial": "HTTP 567",
+    "basketballOfficial": "HTTP 567"
   },
-  "sportteryFootball": [],
-  "sportteryBasketball": [],
+  "oddsSources": {
+    "football": {
+      "primary": "HTTP 567",
+      "fallback": {
+        "500彩票网": {
+          "status": "ok",
+          "rows": 10,
+          "url": "https://trade.500.com/jczq/index.php?playid=312&g=2"
+        },
+        "彩票宝": {
+          "status": "ok",
+          "rows": 10,
+          "url": "https://m.cpbao.com/jczq/scheme!editNew.action?playType=HT&passMode=PASS"
+        }
+      },
+      "checked": 10,
+      "conflicts": 0,
+      "providers": [
+        "500彩票网"
+      ],
+      "count": 10,
+      "closed": 0
+    },
+    "basketball": {
+      "primary": "HTTP 567",
+      "fallback": {
+        "500彩票网": {
+          "status": "ok",
+          "rows": 7,
+          "url": "https://trade.500.com/jclq/index.php?playid=313&g=2"
+        },
+        "彩票宝": {
+          "status": "ok",
+          "rows": 7,
+          "url": "https://m.cpbao.com/jclq/scheme!editNew.action?playType=HT&passMode=PASS"
+        }
+      },
+      "checked": 6,
+      "conflicts": 1,
+      "providers": [
+        "500彩票网"
+      ],
+      "count": 7,
+      "closed": 6
+    }
+  },
+  "sportteryFootball": [
+    {
+      "code": "周日001",
+      "saleYmd": "2026-12-27",
+      "home": "墨尔本城",
+      "away": "奥克兰FC",
+      "league": "澳超",
+      "sourceId": "2043698",
+      "singles": [],
+      "closed": false,
+      "spH": 1.76,
+      "spD": 3.3,
+      "spA": 3.73,
+      "spHhad": [
+        3.52,
+        3.45,
+        1.77
+      ],
+      "rqLine": -1.0,
+      "sport": "FTB",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 15:00",
+      "homeKey": "墨尔本城",
+      "awayKey": "奥克兰FC",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-27T14:48:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spAway": 0.0,
+      "spHome": 0.0,
+      "spHdcAway": 0.0,
+      "spHdcHome": 0.0,
+      "spHdcLine": 0.0,
+      "spOver": 0.0,
+      "spUnder": 0.0,
+      "spTotLine": 0.0,
+      "pools": [
+        "HAD",
+        "HHAD"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HAD",
+        "HHAD"
+      ]
+    },
+    {
+      "code": "周日002",
+      "saleYmd": "2026-12-27",
+      "home": "阿德莱德",
+      "away": "中央海岸",
+      "league": "澳超",
+      "sourceId": "2043699",
+      "singles": [],
+      "closed": false,
+      "spH": 1.66,
+      "spD": 3.92,
+      "spA": 3.55,
+      "spHhad": [
+        2.9,
+        3.76,
+        1.89
+      ],
+      "rqLine": -1.0,
+      "sport": "FTB",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 17:00",
+      "homeKey": "阿德莱德",
+      "awayKey": "中央海岸",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-27T16:48:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spAway": 0.0,
+      "spHome": 0.0,
+      "spHdcAway": 0.0,
+      "spHdcHome": 0.0,
+      "spHdcLine": 0.0,
+      "spOver": 0.0,
+      "spUnder": 0.0,
+      "spTotLine": 0.0,
+      "pools": [
+        "HAD",
+        "HHAD"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HAD",
+        "HHAD"
+      ]
+    },
+    {
+      "code": "周日003",
+      "saleYmd": "2026-12-27",
+      "home": "考文垂",
+      "away": "切尔西",
+      "league": "英超",
+      "sourceId": "2043700",
+      "singles": [],
+      "closed": false,
+      "spH": 4.55,
+      "spD": 4.1,
+      "spA": 1.48,
+      "spHhad": [
+        2.2,
+        3.55,
+        2.48
+      ],
+      "rqLine": 1.0,
+      "sport": "FTB",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 22:00",
+      "homeKey": "COV",
+      "awayKey": "CHE",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-27T21:48:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spAway": 0.0,
+      "spHome": 0.0,
+      "spHdcAway": 0.0,
+      "spHdcHome": 0.0,
+      "spHdcLine": 0.0,
+      "spOver": 0.0,
+      "spUnder": 0.0,
+      "spTotLine": 0.0,
+      "pools": [
+        "HAD",
+        "HHAD"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HAD",
+        "HHAD"
+      ]
+    },
+    {
+      "code": "周日004",
+      "saleYmd": "2026-12-27",
+      "home": "圣克拉拉",
+      "away": "阿马多拉",
+      "league": "葡超",
+      "sourceId": "2043701",
+      "singles": [],
+      "closed": false,
+      "spH": 1.73,
+      "spD": 3.25,
+      "spA": 3.95,
+      "spHhad": [
+        3.5,
+        3.35,
+        1.8
+      ],
+      "rqLine": -1.0,
+      "sport": "FTB",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 23:30",
+      "homeKey": "圣克拉拉",
+      "awayKey": "阿马多拉",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-27T22:48:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spAway": 0.0,
+      "spHome": 0.0,
+      "spHdcAway": 0.0,
+      "spHdcHome": 0.0,
+      "spHdcLine": 0.0,
+      "spOver": 0.0,
+      "spUnder": 0.0,
+      "spTotLine": 0.0,
+      "pools": [
+        "HAD",
+        "HHAD"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HAD",
+        "HHAD"
+      ]
+    },
+    {
+      "code": "周日005",
+      "saleYmd": "2026-12-27",
+      "home": "曼联",
+      "away": "诺丁汉",
+      "league": "英超",
+      "sourceId": "2043702",
+      "singles": [],
+      "closed": false,
+      "spH": 1.91,
+      "spD": 3.35,
+      "spA": 3.15,
+      "spHhad": [
+        3.75,
+        3.7,
+        1.66
+      ],
+      "rqLine": -1.0,
+      "sport": "FTB",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 00:30",
+      "homeKey": "MUN",
+      "awayKey": "NFO",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-27T22:48:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spAway": 0.0,
+      "spHome": 0.0,
+      "spHdcAway": 0.0,
+      "spHdcHome": 0.0,
+      "spHdcLine": 0.0,
+      "spOver": 0.0,
+      "spUnder": 0.0,
+      "spTotLine": 0.0,
+      "pools": [
+        "HAD",
+        "HHAD"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HAD",
+        "HHAD"
+      ]
+    },
+    {
+      "code": "周日006",
+      "saleYmd": "2026-12-27",
+      "home": "水晶宫",
+      "away": "阿森纳",
+      "league": "英超",
+      "sourceId": "2043703",
+      "singles": [],
+      "closed": false,
+      "spH": 7.0,
+      "spD": 4.65,
+      "spA": 1.28,
+      "spHhad": [
+        2.92,
+        3.55,
+        1.94
+      ],
+      "rqLine": 1.0,
+      "sport": "FTB",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 03:00",
+      "homeKey": "CRY",
+      "awayKey": "ARS",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-27T22:48:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spAway": 0.0,
+      "spHome": 0.0,
+      "spHdcAway": 0.0,
+      "spHdcHome": 0.0,
+      "spHdcLine": 0.0,
+      "spOver": 0.0,
+      "spUnder": 0.0,
+      "spTotLine": 0.0,
+      "pools": [
+        "HAD",
+        "HHAD"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HAD",
+        "HHAD"
+      ]
+    },
+    {
+      "code": "周一001",
+      "saleYmd": "2026-12-28",
+      "home": "悉尼FC",
+      "away": "麦克阿瑟FC",
+      "league": "澳超",
+      "sourceId": "2043704",
+      "singles": [],
+      "closed": false,
+      "spH": 1.63,
+      "spD": 3.55,
+      "spA": 4.1,
+      "spHhad": [
+        3.06,
+        3.4,
+        1.93
+      ],
+      "rqLine": -1.0,
+      "sport": "FTB",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 16:00",
+      "homeKey": "悉尼FC",
+      "awayKey": "MACFC",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-28T15:48:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spAway": 0.0,
+      "spHome": 0.0,
+      "spHdcAway": 0.0,
+      "spHdcHome": 0.0,
+      "spHdcLine": 0.0,
+      "spOver": 0.0,
+      "spUnder": 0.0,
+      "spTotLine": 0.0,
+      "pools": [
+        "HAD",
+        "HHAD"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HAD",
+        "HHAD"
+      ]
+    },
+    {
+      "code": "周一002",
+      "saleYmd": "2026-12-28",
+      "home": "马里迪莫",
+      "away": "布拉加",
+      "league": "葡超",
+      "sourceId": "2043705",
+      "singles": [],
+      "closed": false,
+      "spH": 5.2,
+      "spD": 3.75,
+      "spA": 1.47,
+      "spHhad": [
+        2.22,
+        3.3,
+        2.6
+      ],
+      "rqLine": 1.0,
+      "sport": "FTB",
+      "matchYmd": "2026-12-29",
+      "time": "12-29 02:00",
+      "homeKey": "马里迪莫",
+      "awayKey": "布拉加",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-28T21:48:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spAway": 0.0,
+      "spHome": 0.0,
+      "spHdcAway": 0.0,
+      "spHdcHome": 0.0,
+      "spHdcLine": 0.0,
+      "spOver": 0.0,
+      "spUnder": 0.0,
+      "spTotLine": 0.0,
+      "pools": [
+        "HAD",
+        "HHAD"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HAD",
+        "HHAD"
+      ]
+    },
+    {
+      "code": "周一003",
+      "saleYmd": "2026-12-28",
+      "home": "吉维森特",
+      "away": "阿罗卡",
+      "league": "葡超",
+      "sourceId": "2043706",
+      "singles": [],
+      "closed": false,
+      "spH": 1.87,
+      "spD": 3.1,
+      "spA": 3.55,
+      "spHhad": [
+        4.0,
+        3.4,
+        1.68
+      ],
+      "rqLine": -1.0,
+      "sport": "FTB",
+      "matchYmd": "2026-12-29",
+      "time": "12-29 02:45",
+      "homeKey": "吉维森特",
+      "awayKey": "阿罗卡",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-28T21:48:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spAway": 0.0,
+      "spHome": 0.0,
+      "spHdcAway": 0.0,
+      "spHdcHome": 0.0,
+      "spHdcLine": 0.0,
+      "spOver": 0.0,
+      "spUnder": 0.0,
+      "spTotLine": 0.0,
+      "pools": [
+        "HAD",
+        "HHAD"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HAD",
+        "HHAD"
+      ]
+    },
+    {
+      "code": "周一004",
+      "saleYmd": "2026-12-28",
+      "home": "波尔图",
+      "away": "葡国民",
+      "league": "葡超",
+      "sourceId": "2043707",
+      "singles": [],
+      "closed": false,
+      "spH": 0.0,
+      "spD": 0.0,
+      "spA": 0.0,
+      "spHhad": [
+        1.82,
+        4.15,
+        2.87
+      ],
+      "rqLine": -2.0,
+      "sport": "FTB",
+      "matchYmd": "2026-12-29",
+      "time": "12-29 04:45",
+      "homeKey": "波尔图",
+      "awayKey": "葡国民",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-28T21:48:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spAway": 0.0,
+      "spHome": 0.0,
+      "spHdcAway": 0.0,
+      "spHdcHome": 0.0,
+      "spHdcLine": 0.0,
+      "spOver": 0.0,
+      "spUnder": 0.0,
+      "spTotLine": 0.0,
+      "pools": [
+        "HHAD"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HHAD"
+      ]
+    }
+  ],
+  "sportteryBasketball": [
+    {
+      "code": "周六309",
+      "saleYmd": "2026-12-26",
+      "home": "老鹰",
+      "away": "黄蜂",
+      "league": "美职篮",
+      "sourceId": "2043716",
+      "singles": [],
+      "closed": true,
+      "spAway": 2.95,
+      "spHome": 1.19,
+      "spHdcAway": 1.65,
+      "spHdcHome": 1.75,
+      "spOver": 1.7,
+      "spUnder": 1.7,
+      "spHdcLine": -5.5,
+      "spTotLine": 216.5,
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 04:30",
+      "homeKey": "ATL",
+      "awayKey": "CHA",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-26T22:36:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spH": 0.0,
+      "spD": 0.0,
+      "spA": 0.0,
+      "spHhad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rqLine": 0.0,
+      "pools": [
+        "MNL",
+        "HDC",
+        "HILO"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HDC",
+        "HILO",
+        "MNL"
+      ]
+    },
+    {
+      "code": "周六310",
+      "saleYmd": "2026-12-26",
+      "home": "爵士",
+      "away": "步行者",
+      "league": "美职篮",
+      "sourceId": "2043717",
+      "singles": [],
+      "closed": true,
+      "spAway": 1.52,
+      "spHome": 1.92,
+      "spHdcAway": 1.7,
+      "spHdcHome": 1.7,
+      "spOver": 1.66,
+      "spUnder": 1.74,
+      "spHdcLine": 3.5,
+      "spTotLine": 235.5,
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 06:00",
+      "homeKey": "UTA",
+      "awayKey": "IND",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-26T22:36:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spH": 0.0,
+      "spD": 0.0,
+      "spA": 0.0,
+      "spHhad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rqLine": 0.0,
+      "pools": [
+        "MNL",
+        "HDC",
+        "HILO"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HDC",
+        "HILO",
+        "MNL"
+      ]
+    },
+    {
+      "code": "周六311",
+      "saleYmd": "2026-12-26",
+      "home": "篮网",
+      "away": "鹈鹕",
+      "league": "美职篮",
+      "sourceId": "2043718",
+      "singles": [],
+      "closed": true,
+      "spAway": 1.92,
+      "spHome": 1.52,
+      "spHdcAway": 1.75,
+      "spHdcHome": 1.65,
+      "spOver": 1.66,
+      "spUnder": 1.74,
+      "spHdcLine": -2.5,
+      "spTotLine": 225.5,
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 07:00",
+      "homeKey": "BKN",
+      "awayKey": "NOP",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-26T22:36:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spH": 0.0,
+      "spD": 0.0,
+      "spA": 0.0,
+      "spHhad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rqLine": 0.0,
+      "pools": [
+        "MNL",
+        "HDC",
+        "HILO"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HDC",
+        "HILO",
+        "MNL"
+      ]
+    },
+    {
+      "code": "周六312",
+      "saleYmd": "2026-12-26",
+      "home": "魔术",
+      "away": "猛龙",
+      "league": "美职篮",
+      "sourceId": "2043719",
+      "singles": [],
+      "closed": true,
+      "spAway": 2.25,
+      "spHome": 1.36,
+      "spHdcAway": 1.75,
+      "spHdcHome": 1.65,
+      "spOver": 1.74,
+      "spUnder": 1.66,
+      "spHdcLine": -4.5,
+      "spTotLine": 216.5,
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 08:00",
+      "homeKey": "ORL",
+      "awayKey": "TOR",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-26T22:36:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spH": 0.0,
+      "spD": 0.0,
+      "spA": 0.0,
+      "spHhad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rqLine": 0.0,
+      "pools": [
+        "MNL",
+        "HDC",
+        "HILO"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HDC",
+        "HILO",
+        "MNL"
+      ]
+    },
+    {
+      "code": "周六313",
+      "saleYmd": "2026-12-26",
+      "home": "独行侠",
+      "away": "太阳",
+      "league": "美职篮",
+      "sourceId": "2043720",
+      "singles": [],
+      "closed": true,
+      "spAway": 2.25,
+      "spHome": 1.36,
+      "spHdcAway": 1.7,
+      "spHdcHome": 1.7,
+      "spOver": 1.7,
+      "spUnder": 1.7,
+      "spHdcLine": -4.5,
+      "spTotLine": 223.5,
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 09:00",
+      "homeKey": "DAL",
+      "awayKey": "PHX",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-26T22:36:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spH": 0.0,
+      "spD": 0.0,
+      "spA": 0.0,
+      "spHhad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rqLine": 0.0,
+      "pools": [
+        "MNL",
+        "HDC",
+        "HILO"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HDC",
+        "HILO",
+        "MNL"
+      ]
+    },
+    {
+      "code": "周六314",
+      "saleYmd": "2026-12-26",
+      "home": "公牛",
+      "away": "活塞",
+      "league": "美职篮",
+      "sourceId": "2043721",
+      "singles": [],
+      "closed": true,
+      "spAway": 1.48,
+      "spHome": 1.99,
+      "spHdcAway": 1.7,
+      "spHdcHome": 1.7,
+      "spOver": 1.74,
+      "spUnder": 1.66,
+      "spHdcLine": 3.5,
+      "spTotLine": 226.5,
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 09:00",
+      "homeKey": "CHI",
+      "awayKey": "DET",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-26T22:36:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spH": 0.0,
+      "spD": 0.0,
+      "spA": 0.0,
+      "spHhad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rqLine": 0.0,
+      "pools": [
+        "MNL",
+        "HDC",
+        "HILO"
+      ],
+      "verifiedBy": "彩票宝",
+      "verifiedPools": [
+        "HDC",
+        "HILO",
+        "MNL"
+      ]
+    },
+    {
+      "code": "周六315",
+      "saleYmd": "2026-12-26",
+      "home": "快船",
+      "away": "灰熊",
+      "league": "美职篮",
+      "sourceId": "2043722",
+      "singles": [],
+      "closed": false,
+      "spAway": 1.12,
+      "spHome": 3.5,
+      "spHdcAway": 1.7,
+      "spHdcHome": 1.7,
+      "spOver": 1.7,
+      "spUnder": 1.7,
+      "spHdcLine": 9.5,
+      "spTotLine": 222.5,
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 11:30",
+      "homeKey": "LAC",
+      "awayKey": "MEM",
+      "quoteSource": "500彩票网",
+      "saleEnd": "2026-12-27T11:30:00+08:00",
+      "fetchedAt": "2026-12-27T04:25:26+08:00",
+      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "spH": 0.0,
+      "spD": 0.0,
+      "spA": 0.0,
+      "spHhad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rqLine": 0.0,
+      "pools": [
+        "MNL",
+        "HDC",
+        "HILO"
+      ],
+      "conflict": true,
+      "conflictPools": [
+        "HDC"
+      ]
+    }
+  ],
   "latestIntel": [
+    {
+      "id": "news_50851055",
+      "time": "2026-12-27 04:10",
+      "sport": "football",
+      "category": "news",
+      "title": "Premier League recap: Liverpool settle for draw at Hull; Spurs best Bournemouth",
+      "summary": "It's Boxing Day, so what better time for some post-Christmas soccer action than a Saturday full of Premier League games. Relive all the action with ESPN.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545600_2026-12-26T20:08Z",
+      "time": "2026-12-27 04:08",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Josh Green · Out",
+      "summary": "Green (ankle) was cleared to return to practice Saturday.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545599_2026-12-26T20:06Z",
+      "time": "2026-12-27 04:06",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Darryn Peterson · Out",
+      "summary": "Peterson (adductor) will be re-evaluated in one week.",
+      "source": "ESPN",
+      "unread": true
+    },
     {
       "id": "news_50885899",
       "time": "2026-12-27 04:00",
@@ -50,11 +905,11 @@
       "unread": true
     },
     {
-      "id": "score_FTB_401878732_in_0_0",
+      "id": "score_FTB_401878732_in_1_0",
       "time": "2026-12-27 04:00",
       "sport": "football",
       "category": "score",
-      "title": "纽卡斯尔 0:0 曼城",
+      "title": "纽卡斯尔 0:1 曼城",
       "summary": "英超 · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -86,16 +941,6 @@
       "category": "news",
       "title": "Hull maintain unbeaten home record, hold Liverpool to 1-1 draw",
       "summary": "Hull's unbeaten home record still stands after they held Liverpool to a hard-fought 1-1 Boxing Day draw at the MKM Stadium.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50851055",
-      "time": "2026-12-27 03:26",
-      "sport": "football",
-      "category": "news",
-      "title": "Premier League recap: Liverpool settle for draw at Hull; Spurs best Bournemouth",
-      "summary": "It's Boxing Day, so settle in for some post-Christmas soccer action by joining ESPN for live updates and analysis from Saturday's Premier League games.",
       "source": "ESPN",
       "unread": true
     },
@@ -150,11 +995,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910187_in_86_97",
+      "id": "score_NBA_401910187_in_109_117",
       "time": "2026-12-27 02:00",
       "sport": "basketball",
       "category": "score",
-      "title": "开拓者 86:97 奇才",
+      "title": "开拓者 109:117 奇才",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -966,8 +1811,8 @@
       "awayKey": "POR",
       "home": "奇才",
       "away": "开拓者",
-      "sh": 97,
-      "sa": 86,
+      "sh": 117,
+      "sa": 109,
       "phase": "in",
       "completed": false,
       "spHome": 0,
@@ -1537,7 +2382,7 @@
       "home": "纽卡斯尔",
       "away": "曼城",
       "sh": 0,
-      "sa": 0,
+      "sa": 1,
       "phase": "in",
       "completed": false,
       "spHome": 3.8,
