@@ -23,16 +23,22 @@
     "DEN": 6.5
   },
   "ftbEloOffsets": {
-    "LIV": 9.1,
+    "LIV": 9.992,
     "ARS": 7.4,
-    "BRE": 3.6,
-    "TOT": -1.8,
-    "IPS": -6.5,
+    "BRE": 4.469,
+    "TOT": 5.142,
+    "IPS": -7.369,
     "AVL": 6.902,
-    "LEE": -6.902
+    "LEE": -6.902,
+    "EVE": -9.098,
+    "SUN": 9.098,
+    "FUL": -9.098,
+    "BHA": 9.098,
+    "BOU": -6.942,
+    "HUL": -0.892
   },
-  "ftbXpCount": 15,
-  "updated_at": "2026-12-26T15:32:07.940164+00:00",
+  "ftbXpCount": 20,
+  "updated_at": "2026-12-26T19:40:16.443248+00:00",
   "predictionJournal": [],
   "completedScores": {
     "NBA_401909097": {
@@ -148,10 +154,110 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401879197": {
+      "eventId": "FTB_401879197",
+      "sport": "FTB",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 23:00",
+      "league": "英超",
+      "homeKey": "EVE",
+      "awayKey": "SUN",
+      "home": "埃弗顿",
+      "away": "桑德兰",
+      "sh": 0,
+      "sa": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401878734": {
+      "eventId": "FTB_401878734",
+      "sport": "FTB",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 23:00",
+      "league": "英超",
+      "homeKey": "FUL",
+      "awayKey": "BHA",
+      "home": "富勒姆",
+      "away": "布莱顿",
+      "sh": 0,
+      "sa": 4,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401879196": {
+      "eventId": "FTB_401879196",
+      "sport": "FTB",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 23:00",
+      "league": "英超",
+      "homeKey": "IPS",
+      "awayKey": "BRE",
+      "home": "伊普斯维奇",
+      "away": "布伦特福德",
+      "sh": 0,
+      "sa": 0,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401878731": {
+      "eventId": "FTB_401878731",
+      "sport": "FTB",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 23:00",
+      "league": "英超",
+      "homeKey": "TOT",
+      "awayKey": "BOU",
+      "home": "热刺",
+      "away": "伯恩茅斯",
+      "sh": 1,
+      "sa": 0,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401878733": {
+      "eventId": "FTB_401878733",
+      "sport": "FTB",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 01:30",
+      "league": "英超",
+      "homeKey": "HUL",
+      "awayKey": "LIV",
+      "home": "赫尔城",
+      "away": "利物浦",
+      "sh": 1,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
-    "FTB_401878737": true
+    "FTB_401878737": true,
+    "FTB_401879197": true,
+    "FTB_401878734": true,
+    "FTB_401879196": true,
+    "FTB_401878731": true,
+    "FTB_401878733": true
   },
   "ftbRatings": {
     "AVL": {
@@ -161,6 +267,46 @@
     "LEE": {
       "off": -0.0472,
       "defense": 0.0204
+    },
+    "EVE": {
+      "off": -0.0596,
+      "defense": 0.0328
+    },
+    "SUN": {
+      "off": 0.0328,
+      "defense": -0.0596
+    },
+    "FUL": {
+      "off": -0.0596,
+      "defense": 0.08
+    },
+    "BHA": {
+      "off": 0.08,
+      "defense": -0.0596
+    },
+    "IPS": {
+      "off": -0.0596,
+      "defense": -0.0472
+    },
+    "BRE": {
+      "off": -0.0472,
+      "defense": -0.0596
+    },
+    "TOT": {
+      "off": -0.0196,
+      "defense": -0.0472
+    },
+    "BOU": {
+      "off": -0.0472,
+      "defense": -0.0196
+    },
+    "HUL": {
+      "off": -0.0196,
+      "defense": -0.0072
+    },
+    "LIV": {
+      "off": -0.0072,
+      "defense": -0.0196
     }
   },
   "dynamicGates": {
