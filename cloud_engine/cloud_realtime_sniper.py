@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import argparse
 import json
 import math
 import os
@@ -266,9 +267,73 @@ def push(title,body):
             print(channel,'delivery failed')
 
 
-def main():
+def collect_odds(now):
+    def read(name):
+        sp='FTB' if name=='football' else 'BKT'
+        status,payload=get(SPORTTERY+OFFICIAL[name])
+        rows=[]
+        if status=='ok':
+            try:
+                rows=list(parse_official(payload,sp))
+            except (TypeError,KeyError,IndexError,ValueError,AttributeError):
+                status='bad payload'
+        return resolve(sp,rows,status,now,canon_team)
+
+    prices,details,health={},{},{}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for name,(rows,info) in zip(OFFICIAL,pool.map(read,OFFICIAL)):
+            prices[name]=rows
+            details[name]=info
+            health[name+'Official']=info['primary']
+            health[name]='ok' if rows else 'no valid quotes'
+    return prices,details,health
+
+
+def snapshot_age(feed,now):
+    try:
+        age=(now-datetime.fromisoformat(feed['updated_at'])).total_seconds()
+        if age >= 0:
+            return age
+    except (ValueError,TypeError,KeyError):
+        pass
+    return float('inf')
+
+
+def same_odds(feed,prices,details):
+    def strip_times(rows):
+        return [{k:v for k,v in r.items() if k not in ('fetchedAt','expiresAt')} for r in rows]
+    return details==feed.get('oddsSources') and all(
+        strip_times(prices[k])==strip_times(feed.get('sporttery'+k.title(),[])) for k in OFFICIAL)
+
+
+def still_current(feed,now):
+    for sport in OFFICIAL:
+        rows=feed.get('sporttery'+sport.title())
+        if not rows or feed.get('sources',{}).get(sport)!='ok':
+            return False
+        for row in rows:
+            if row['matchYmd']+' '+row['time'][-5:]<=now.strftime('%Y-%m-%d %H:%M'):
+                return False
+            if not row.get('closed') and row.get('saleEnd','')<=now.isoformat():
+                return False
+    return True
+
+
+def main(check_odds=False):
     v=json.loads(VAULT.read_text('utf-8'))
     now=datetime.now(CN)
+    if check_odds:
+        previous=json.loads(FEED.read_text('utf-8')) if FEED.exists() else {}
+        age=snapshot_age(previous,now)
+        if age<300 and still_current(previous,now):
+            print('SP check skipped: healthy snapshot less than five minutes old.')
+            return
+    prices,odds_sources,health=collect_odds(now)
+    if check_odds:
+        if age<1200 and same_odds(previous,prices,odds_sources):
+            print('SP unchanged: retaining the original timestamp and skipping publication.')
+            return
+        print('SP changed or full refresh overdue. Publishing one consistent snapshot.')
     stamp=now.strftime('%Y-%m-%d %H:%M:%S')
     v['updated_at']=now.astimezone(timezone.utc).isoformat()
     journal=v.setdefault('predictionJournal',[])
@@ -277,17 +342,15 @@ def main():
     if older:
         idx=int(now.timestamp()//1200)%len(older)
         dates.update((older+older)[idx:idx+2])
-    urls={k:SPORTTERY+x for k,x in OFFICIAL.items()}
-    urls['injuries']=BASE+'basketball/nba/injuries'
+    urls={'injuries':BASE+'basketball/nba/injuries'}
     for slug,lg in LEAGUES.items():
         urls[lg+' news']=BASE+slug+'/news'
         for day in sorted(dates):
             urls[lg+' '+day]=BASE+slug+'/scoreboard?dates='+day
     with ThreadPoolExecutor(max_workers=6) as pool:
         replies=dict(zip(urls,pool.map(get,urls.values())))
-    health={k:s for k,(s,_) in replies.items()}
+    health.update({k:s for k,(s,_) in replies.items()})
     games,news,alerts={},[],[]
-    prices={'football':[],'basketball':[]}
     messages=v.setdefault('alertedPicks',{})
     def add(uid,sp,cat,title,body,alarm=False,time=stamp):
         news.append(dict(id=uid,time=time,sport='basketball' if sp=='BKT' else 'football',category=cat,
@@ -299,11 +362,7 @@ def main():
         if status!='ok':
             continue
         try:
-            if k in prices:
-                prices[k]=list(parse_official(data,'BKT' if k=='basketball' else 'FTB'))
-                if not prices[k]:
-                    health[k]='empty'
-            elif k=='injuries':
+            if k=='injuries':
                 for team in data['injuries']:
                     for item in team['injuries']:
                         dt=datetime.fromisoformat(item['date']).astimezone(CN)
@@ -323,12 +382,6 @@ def main():
                     games[game['eventId']]=game
         except (TypeError,KeyError,IndexError,ValueError,AttributeError):
             health[k]='bad payload'
-    odds_sources={}
-    for name,sp in [('football','FTB'),('basketball','BKT')]:
-        prices[name],info=resolve(sp,prices[name],health[name],now,canon_team)
-        odds_sources[name]=info
-        health[name+'Official']=info['primary']
-        health[name]='ok' if prices[name] else 'no valid quotes'
     if 'ok' not in health.values():
         raise RuntimeError('No usable source. Existing feed retained.')
     old=v.get('teamEloOffsets',{})
@@ -375,4 +428,6 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--check-odds', action='store_true', help='Interim SP check between full snapshots')
+    main(parser.parse_args().check_odds)

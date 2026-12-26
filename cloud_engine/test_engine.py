@@ -5,7 +5,8 @@ from datetime import datetime
 from unittest.mock import patch, Mock
 from odds import CN, FIVE, BAO, PRIMARY, download, resolve
 from cloud_realtime_sniper import (TEAMS, canon_team, evolve, settle, scoreboard,
-                                   calibrate, predictions, same, parse_official)
+                                   calibrate, predictions, same, parse_official, same_odds, snapshot_age, collect_odds,
+                                   still_current)
 
 
 class Checks(unittest.TestCase):
@@ -160,7 +161,39 @@ class MarketChecks(unittest.TestCase):
             self.assertEqual((info['checked'],info['conflicts']),(1-expected,expected))
             if expected:
                 self.assertEqual(rows[0]['conflictPools'],['HAD'])
+                self.assertEqual(rows[0]['conflictValues'],{'spH':1.92})
                 self.assertFalse(list(predictions(rows[0],{'phase':'pre'}, {},'')))
+
+    def test_interim_check(self):
+        data={'updated_at':'2026-12-26T19:50:00Z','oddsSources':{},'sportteryFootball':[
+            dict(spH=1.91,closed=False,fetchedAt='old',expiresAt='end')],'sportteryBasketball':[]}
+        current=dict(football=[dict(spH=1.91,closed=False,fetchedAt='new')],basketball=[])
+        self.assertEqual(snapshot_age(data,self.now),600)
+        self.assertEqual(snapshot_age({},self.now),float('inf'))
+        self.assertTrue(same_odds(data,current,{}))
+        for change in (dict(spH=1.92),dict(closed=True)):
+            self.assertFalse(same_odds(data,dict(current,football=[dict(current['football'][0],**change)]),{}))
+        self.assertFalse(same_odds(data,dict(current,football=[]),{}))
+
+    def test_kickoff_prevents_skip(self):
+        row=dict(matchYmd='2026-12-27',time='12-27 04:01',saleEnd='2026-12-27T04:01:00+08:00')
+        data=dict(sources=dict(football='ok',basketball='ok'),sportteryFootball=[row],sportteryBasketball=[row])
+        self.assertTrue(still_current(data,self.now))
+        self.assertFalse(still_current(data,self.now.replace(minute=1)))
+        row['saleEnd']='2026-12-27T03:59:00+08:00'
+        self.assertFalse(still_current(data,self.now))
+
+    def test_independent_sources(self):
+        ft=self.read(self.football)
+        bk=self.read(self.basketball,BAO)
+        def simulate(name,sp,*_):
+            return {(FIVE,'FTB'):ft,(BAO,'BKT'):bk}.get((name,sp),('HTTP 503',{}))
+        with patch('cloud_realtime_sniper.get',return_value=('HTTP 567',{})),patch('odds.download',side_effect=simulate):
+            rows,meta,health=collect_odds(self.now)
+        self.assertEqual(rows['football'][0]['quoteSource'],FIVE)
+        self.assertEqual(rows['basketball'][0]['quoteSource'],BAO)
+        self.assertEqual(health['footballOfficial'],'HTTP 567')
+        self.assertEqual((health['basketball'],health['football']),('ok','ok'))
 
 
 if __name__=='__main__':

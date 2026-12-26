@@ -212,18 +212,20 @@ def resolve(sp, primary, status, now, canon):
                         continue
                     x = rows[key]
                     common = set(x['pools']) & set(other['pools'])
+                    x['saleEnd'] = min(x['saleEnd'], other['saleEnd'])
+                    x['closed'] |= other['closed']
                     disputed = sorted(pool for pool in common if any(x[k] != other[k] for k in POOLS[pool]))
                     if (not common or any(x[k] != other[k] for k in ('homeKey', 'awayKey', 'time', 'matchYmd'))
                             or disputed):
                         # Changed prices or ambiguous fixtures are display-only until the next check.
                         x['conflict'] = True
                         x['conflictPools'] = disputed
+                        x['conflictSource'] = source
+                        x['conflictValues'] = {k: other[k] for p in disputed for k in POOLS[p] if x[k] != other[k]}
                         info['conflicts'] += 1
                         continue
                     x['verifiedBy'] = source
                     x['verifiedPools'] = sorted(common)
-                    x['saleEnd'] = min(x['saleEnd'], other['saleEnd'])
-                    x['closed'] |= other['closed']
                     info['checked'] += 1
     data = sorted(rows.values(), key=lambda x: (x['saleYmd'], x['code']))
     info.update(providers=sorted({x['quoteSource'] for x in data}), count=len(data),

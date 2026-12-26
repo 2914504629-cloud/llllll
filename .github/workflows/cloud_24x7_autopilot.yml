@@ -4,8 +4,15 @@ on:
   schedule:
     # 每 20 分钟在 GitHub 云端服务器自动运行一次（本地电脑关机断网照常 24 小时抓取与推送！）
     - cron: '7,27,47 * * * *'
+    # 轮次之间只检查赔率，变动或全量巡航延误时才发版。
+    - cron: '17,37,57 * * * *'
   workflow_dispatch:
     inputs:
+      check_odds:
+        description: "Only publish on SP changes or overdue full refresh"
+        required: false
+        default: false
+        type: boolean
       calendar_month:
         description: "Optional archive month in YYYYMM"
         required: false
@@ -41,18 +48,30 @@ jobs:
         run: python -B cloud_engine/test_engine.py
 
       - name: Check Sporttery and public SP feeds, update scores and send alerts
+        id: collect
         env:
+          CHECK_ODDS: ${{ github.event.schedule == '17,37,57 * * * *' || inputs.check_odds == true }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           BARK_KEY: ${{ secrets.BARK_KEY }}
-        run: python cloud_engine/cloud_realtime_sniper.py
+        run: |
+          if [ "$CHECK_ODDS" = true ]; then
+            python -B cloud_engine/cloud_realtime_sniper.py --check-odds
+          else
+            python -B cloud_engine/cloud_realtime_sniper.py
+          fi
+          if ! git diff --quiet -- docs/daily_live_feed.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Maintain the same-origin monthly fixture archive
+        if: steps.collect.outputs.changed == 'true' || inputs.calendar_month != ''
         env:
           MONTH: ${{ inputs.calendar_month }}
         run: python -B cloud_engine/calendar_cache.py --month "$MONTH"
 
       - name: Publish live feed & evolved XP memory to GitHub Pages
+        if: steps.collect.outputs.changed == 'true' || inputs.calendar_month != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
