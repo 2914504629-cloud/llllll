@@ -1,6 +1,9 @@
 """Offline unit checks for matching, grading and the published data schema."""
 import unittest
 from copy import deepcopy
+from datetime import datetime
+from unittest.mock import patch, Mock
+from odds import CN, FIVE, BAO, PRIMARY, download, resolve
 from cloud_realtime_sniper import (TEAMS, canon_team, evolve, settle, scoreboard,
                                    calibrate, predictions, same, parse_official)
 
@@ -78,6 +81,86 @@ class Checks(unittest.TestCase):
         ps=list(predictions(row,g,dict(dynamicGates=calibrate([])),'2026-12-25 18:00'))
         self.assertTrue(ps and ps[0]['pickSide']=='home')
         self.assertFalse(list(predictions(row,g,{},'2026-12-26 02:00')))
+
+
+class MarketChecks(unittest.TestCase):
+    now = datetime(2026,12,27,4,tzinfo=CN)
+    football = """<tr class="bet-tb-tr" data-id="78" data-matchnum="周日005"
+        data-processdate="2026-12-27" data-matchdate="2026-12-28" data-matchtime="00:30"
+        data-buyendtime="2026-12-27 23:00:00" data-isactive="1" data-isend="0"
+        data-homesxname="曼联" data-awaysxname="诺丁汉" data-simpleleague="英超"
+        data-rangqiu="-2" data-subactive="nspfdg:1,nspfgg:1,spfdg:0,spfgg:1">
+        <p class="betbtn" data-type="nspf" data-value="1" data-sp="3.35"></p>
+        <p class="betbtn" data-type="nspf" data-value="3" data-sp="1.91"></p>
+        <p class="betbtn" data-type="nspf" data-value="0" data-sp="3.15"></p>
+        <p class="betbtn" data-type="spf" data-value="3" data-sp="3.75"></p>
+        <p class="betbtn" data-type="spf" data-value="1" data-sp="3.70"></p>
+        <p class="betbtn" data-type="spf" data-value="0" data-sp="1.66"></p></tr>"""
+    basketball = """<tr id="tr_80" mk="20261226-309" end="true" endtime="12-26 22:36" rq="-5.5" s="0">
+        <td class="show"><span>周六</span><p>309</p></td><td class="ls">美职篮</td>
+        <td class="team"><a class="guest">黄蜂</a><a class="home">老鹰</a></td>
+        <td><span class="b_time" title="比赛开始时间：12-27 04:30"></span><span class="dxf">216.5</span>
+        <li class="p" id="sf_80_1"><span>1.19</span></li><li class="p" id="sf_80_0"><span>2.95</span></li>
+        <li class="p" id="rfsf_80_0"><span>1.65</span></li><li class="p" id="rfsf_80_1"><span>1.75</span></li>
+        <li class="p" id="dxf_80_0"><span>1.66</span></li><li class="p" id="dxf_80_1"><span>1.74</span></li></td></tr>"""
+
+    def read(self, html, provider=FIVE, headers=None):
+        response=Mock(status_code=200, headers=headers or {}, content=html.encode('gb18030' if provider==FIVE else 'utf8'))
+        with patch('odds.requests.get',return_value=response):
+            return download(provider,'FTB' if provider==FIVE else 'BKT',self.now,canon_team)
+
+    def test_football_pool_order(self):
+        _,rows=self.read(self.football)
+        row=rows['2026-12-27','周日005']
+        self.assertEqual((row['homeKey'],row['awayKey'],row['matchYmd']),('MUN','NFO','2026-12-28'))
+        self.assertEqual((row['spH'],row['spD'],row['spA'],row['rqLine']),(1.91,3.35,3.15,-2))
+        self.assertEqual(row['spHhad'],[3.75,3.7,1.66])
+        self.assertEqual(row['singles'],['HAD'])
+        self.assertFalse(row['closed'])
+
+    def test_basketball_order_and_close(self):
+        _,rows=self.read(self.basketball,BAO)
+        r=rows['2026-12-26','周六309']
+        self.assertEqual((r['awayKey'],r['homeKey'],r['spAway'],r['spHome']),('CHA','ATL',2.95,1.19))
+        self.assertEqual((r['spHdcLine'],r['spHdcAway'],r['spHdcHome']),(-5.5,1.65,1.75))
+        self.assertEqual((r['spTotLine'],r['spOver'],r['spUnder']),(216.5,1.66,1.74))
+        self.assertTrue(r['closed'])
+        self.assertEqual(r['singles'],[])
+        self.assertFalse(list(predictions(r,{'phase':'pre'}, {},'')))
+
+    def test_missing_pool_expiry_wrong_date(self):
+        _,rows=self.read(self.football.replace('1.91','--'))
+        row=next(iter(rows.values()))
+        self.assertEqual((row['pools'],row['spD'],row['singles']),(['HHAD'],0,[]))
+        self.assertFalse(self.read(self.football.replace('周日','周三'))[1])
+        self.assertFalse(self.read(self.basketball.replace('04:30','03:30'),BAO)[1])
+        self.assertFalse(self.read(self.football+self.football.replace('1.91','1.92'))[1])
+        self.assertFalse(self.read(self.football,headers={'Age':'3600'})[1])
+
+    def test_567_failover_and_recovery(self):
+        result=self.read(self.football)
+        def try_source(provider,*_):
+            return result if provider==FIVE else ('HTTP 503',{})
+        with patch('odds.download',side_effect=try_source):
+            rows,info=resolve('FTB',[],'HTTP 567',self.now,canon_team)
+        self.assertEqual((info['primary'],rows[0]['quoteSource']),('HTTP 567',FIVE))
+        with patch('odds.download') as fetch:
+            rows,info=resolve('FTB',rows,'ok',self.now,canon_team)
+            fetch.assert_not_called()
+        self.assertEqual(rows[0]['quoteSource'],PRIMARY)
+        with patch('odds.download',return_value=('no rows',{})):
+            self.assertEqual(resolve('FTB',[],'HTTP 567',self.now,canon_team)[0],[])
+
+    def test_cross_check(self):
+        first=self.read(self.football)
+        for value,expected in [('1.91',0),('1.92',1)]:
+            second=self.read(self.football.replace('1.91',value))
+            with patch('odds.download',side_effect=lambda name,*args:first if name==FIVE else second):
+                rows,info=resolve('FTB',[],'empty',self.now,canon_team)
+            self.assertEqual((info['checked'],info['conflicts']),(1-expected,expected))
+            if expected:
+                self.assertEqual(rows[0]['conflictPools'],['HAD'])
+                self.assertFalse(list(predictions(rows[0],{'phase':'pre'}, {},'')))
 
 
 if __name__=='__main__':

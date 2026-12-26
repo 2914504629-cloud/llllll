@@ -8,6 +8,7 @@ import os
 import re
 import unicodedata
 import requests
+from odds import resolve
 
 ROOT = Path(__file__).resolve().parents[1]
 VAULT = ROOT / 'cloud_engine/memory_vault.json'
@@ -117,7 +118,9 @@ def parse_official(payload, sp):
             yield dict(sport=sp,code=code,home=home,away=away,homeKey=canon_team(home,sp),
                        awayKey=canon_team(away,sp),matchYmd=day,time=day[5:]+' '+str(x.get('matchTime') or '')[:5],
                        officialId=str(x.get('matchId') or code),league=x.get('leagueAbbName') or '体彩',
-                       singles=singles,spH=num(had.get('h')),spD=num(had.get('d')),spA=num(had.get('a')),
+                       closed=str(x.get('sellStatus', '')).upper() in ('0','CLOSED','STOP','SUSPENDED'),
+                       endTime=x.get('sellEndTime') or '', singles=singles,
+                       spH=num(had.get('h')),spD=num(had.get('d')),spA=num(had.get('a')),
                        spHhad=[num(hh.get(k)) for k in 'hda'],rqLine=num(hh.get('goalLine')),
                        spAway=num(mnl.get('a')),spHome=num(mnl.get('h')),spHdcLine=num(hdc.get('goalLine')),
                        spHdcHome=num(hdc.get('h')),spHdcAway=num(hdc.get('a')),spTotLine=num(tot.get('goalLine')),
@@ -205,7 +208,7 @@ def devig(prices):
 
 def predictions(x, g, vault, now):
     """Require a verified upcoming fixture, actual market prices and an independent signal."""
-    if not g or g['phase']!='pre' or g['matchYmd']+' '+g['time'][-5:]<=now[:16]:
+    if x.get('closed') or x.get('conflict') or not g or g['phase']!='pre' or g['matchYmd']+' '+g['time'][-5:]<=now[:16]:
         return
     ft=x['sport']=='FTB'
     elo=vault.get('ftbEloOffsets' if ft else 'teamEloOffsets',{})
@@ -237,6 +240,7 @@ def predictions(x, g, vault, now):
             yield dict(id=f"C_{g['eventId']}_{bucket}_{side}_{line}",sport=x['sport'],eventId=g['eventId'],
                        lockedDate=now,matchYmd=x['matchYmd'],homeKey=h,awayKey=a,code=x['code'],league=x['league'],
                        leftTeam=x['home'] if ft else x['away'],rightTeam=x['away'] if ft else x['home'],
+                       quoteSource=x.get('quoteSource','中国体彩'),saleYmd=x.get('saleYmd'),
                        bucket=bucket,pickSide=side,line=line,ruleKind=bucket.upper(),status='pending',sp=sp,
                        predProb=round(prob,5),evAtLock=round(ev,5),
                        shopWords=f"{x['code']} {MARKETS[bucket]} {'主队'+format(line,'+g') if line else ''} {label}")
@@ -319,6 +323,12 @@ def main():
                     games[game['eventId']]=game
         except (TypeError,KeyError,IndexError,ValueError,AttributeError):
             health[k]='bad payload'
+    odds_sources={}
+    for name,sp in [('football','FTB'),('basketball','BKT')]:
+        prices[name],info=resolve(sp,prices[name],health[name],now,canon_team)
+        odds_sources[name]=info
+        health[name+'Official']=info['primary']
+        health[name]='ok' if prices[name] else 'no valid quotes'
     if 'ok' not in health.values():
         raise RuntimeError('No usable source. Existing feed retained.')
     old=v.get('teamEloOffsets',{})
@@ -353,14 +363,14 @@ def main():
     # Keep all prediction history, with a rolling scoreboard window to limit phone downloads.
     v['completedScores']={k:g for k,g in history.items() if g['matchYmd']>=(now-timedelta(days=28)).date().isoformat()}
     v['alertedPicks']={k:t for k,t in messages.items() if str(t)>=(now-timedelta(days=30)).date().isoformat()}
-    feed=dict(updated_at=v['updated_at'],beijing_time=stamp,sources=health,
+    feed=dict(updated_at=v['updated_at'],beijing_time=stamp,sources=health,oddsSources=odds_sources,
               sportteryFootball=prices['football'],sportteryBasketball=prices['basketball'],
               latestIntel=news[:90],games=list(games.values()),completedScores=list(v['completedScores'].values()),
               retainedArchive=journal,dynamicGates=v['dynamicGates'],xpCount=v.get('xpCount',0),ftbXpCount=v.get('ftbXpCount',0),
               teamEloOffsets=v.get('teamEloOffsets',{}),ftbEloOffsets=v.get('ftbEloOffsets',{}))
     for path,obj in [(VAULT,v),(FEED,feed)]:
         path.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf8')
-    print(stamp,'official',health['football'],health['basketball'],'games',len(games),'intel',len(news),
+    print(stamp,'markets',health['football'],health['basketball'],'games',len(games),'intel',len(news),
           'xp',feed['xpCount'],feed['ftbXpCount'],'errors',{k:s for k,s in health.items() if s!='ok'})
 
 

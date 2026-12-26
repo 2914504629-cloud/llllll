@@ -34,13 +34,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install requests
-        run: pip install -q requests
+      - name: Install data readers
+        run: pip install -q requests 'beautifulsoup4>=4.12,<5'
 
       - name: Check grading rules and fixture identity
         run: python -B cloud_engine/test_engine.py
 
-      - name: Scrape Official Sporttery + Live Injuries, Evolve XP & Push to Phone
+      - name: Check Sporttery and public SP feeds, update scores and send alerts
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
