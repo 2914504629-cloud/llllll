@@ -1,8 +1,10 @@
 {
-  "updated_at": "2026-12-26T20:25:26.952012+00:00",
-  "beijing_time": "2026-12-27 04:25:26",
+  "updated_at": "2026-12-26T20:31:21.311237+00:00",
+  "beijing_time": "2026-12-27 04:31:21",
   "sources": {
+    "basketballOfficial": "HTTP 567",
     "basketball": "ok",
+    "footballOfficial": "HTTP 567",
     "football": "ok",
     "injuries": "ok",
     "NBA news": "ok",
@@ -34,11 +36,31 @@
     "法甲 20261225": "ok",
     "法甲 20261226": "ok",
     "法甲 20261227": "ok",
-    "法甲 20261228": "ok",
-    "footballOfficial": "HTTP 567",
-    "basketballOfficial": "HTTP 567"
+    "法甲 20261228": "ok"
   },
   "oddsSources": {
+    "basketball": {
+      "primary": "HTTP 567",
+      "fallback": {
+        "500彩票网": {
+          "status": "ok",
+          "rows": 6,
+          "url": "https://trade.500.com/jclq/index.php?playid=313&g=2"
+        },
+        "彩票宝": {
+          "status": "ok",
+          "rows": 6,
+          "url": "https://m.cpbao.com/jclq/scheme!editNew.action?playType=HT&passMode=PASS"
+        }
+      },
+      "checked": 5,
+      "conflicts": 1,
+      "providers": [
+        "500彩票网"
+      ],
+      "count": 6,
+      "closed": 5
+    },
     "football": {
       "primary": "HTTP 567",
       "fallback": {
@@ -60,28 +82,6 @@
       ],
       "count": 10,
       "closed": 0
-    },
-    "basketball": {
-      "primary": "HTTP 567",
-      "fallback": {
-        "500彩票网": {
-          "status": "ok",
-          "rows": 7,
-          "url": "https://trade.500.com/jclq/index.php?playid=313&g=2"
-        },
-        "彩票宝": {
-          "status": "ok",
-          "rows": 7,
-          "url": "https://m.cpbao.com/jclq/scheme!editNew.action?playType=HT&passMode=PASS"
-        }
-      },
-      "checked": 6,
-      "conflicts": 1,
-      "providers": [
-        "500彩票网"
-      ],
-      "count": 7,
-      "closed": 6
     }
   },
   "sportteryFootball": [
@@ -110,8 +110,8 @@
       "awayKey": "奥克兰FC",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T14:48:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -155,8 +155,8 @@
       "awayKey": "中央海岸",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T16:48:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -200,8 +200,8 @@
       "awayKey": "CHE",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T21:48:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -245,8 +245,8 @@
       "awayKey": "阿马多拉",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T22:48:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -290,8 +290,8 @@
       "awayKey": "NFO",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T22:48:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -335,8 +335,8 @@
       "awayKey": "ARS",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T22:48:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -380,8 +380,8 @@
       "awayKey": "MACFC",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T15:48:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -425,8 +425,8 @@
       "awayKey": "布拉加",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -470,8 +470,8 @@
       "awayKey": "阿罗卡",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -515,8 +515,8 @@
       "awayKey": "葡国民",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -535,53 +535,6 @@
     }
   ],
   "sportteryBasketball": [
-    {
-      "code": "周六309",
-      "saleYmd": "2026-12-26",
-      "home": "老鹰",
-      "away": "黄蜂",
-      "league": "美职篮",
-      "sourceId": "2043716",
-      "singles": [],
-      "closed": true,
-      "spAway": 2.95,
-      "spHome": 1.19,
-      "spHdcAway": 1.65,
-      "spHdcHome": 1.75,
-      "spOver": 1.7,
-      "spUnder": 1.7,
-      "spHdcLine": -5.5,
-      "spTotLine": 216.5,
-      "sport": "BKT",
-      "matchYmd": "2026-12-27",
-      "time": "12-27 04:30",
-      "homeKey": "ATL",
-      "awayKey": "CHA",
-      "quoteSource": "500彩票网",
-      "saleEnd": "2026-12-26T22:36:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
-      "spH": 0.0,
-      "spD": 0.0,
-      "spA": 0.0,
-      "spHhad": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "rqLine": 0.0,
-      "pools": [
-        "MNL",
-        "HDC",
-        "HILO"
-      ],
-      "verifiedBy": "彩票宝",
-      "verifiedPools": [
-        "HDC",
-        "HILO",
-        "MNL"
-      ]
-    },
     {
       "code": "周六310",
       "saleYmd": "2026-12-26",
@@ -606,8 +559,8 @@
       "awayKey": "IND",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-26T22:36:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -653,8 +606,8 @@
       "awayKey": "NOP",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-26T22:36:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -700,8 +653,8 @@
       "awayKey": "TOR",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-26T22:36:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -747,8 +700,8 @@
       "awayKey": "PHX",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-26T22:36:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -794,8 +747,8 @@
       "awayKey": "DET",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-26T22:36:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -840,9 +793,9 @@
       "homeKey": "LAC",
       "awayKey": "MEM",
       "quoteSource": "500彩票网",
-      "saleEnd": "2026-12-27T11:30:00+08:00",
-      "fetchedAt": "2026-12-27T04:25:26+08:00",
-      "expiresAt": "2026-12-27T05:25:26+08:00",
+      "saleEnd": "2026-12-27T11:05:00+08:00",
+      "fetchedAt": "2026-12-27T04:31:21+08:00",
+      "expiresAt": "2026-12-27T05:31:21+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -860,10 +813,34 @@
       "conflict": true,
       "conflictPools": [
         "HDC"
-      ]
+      ],
+      "conflictSource": "彩票宝",
+      "conflictValues": {
+        "spHdcLine": 8.5
+      }
     }
   ],
   "latestIntel": [
+    {
+      "id": "news_50882927",
+      "time": "2026-12-27 04:28",
+      "sport": "football",
+      "category": "news",
+      "title": "Transfer rumors, news: Liverpool, Man Utd, Barça monitoring Arsenal's Ben White",
+      "summary": "The biggest clubs in England, Spain and Germany are monitoring Arsenal defender Ben White. Transfer Talk has the latest.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50882927",
+      "time": "2026-12-27 04:28",
+      "sport": "football",
+      "category": "news",
+      "title": "Transfer rumors, news: Liverpool, Man Utd, Barça monitoring Arsenal's Ben White",
+      "summary": "The biggest clubs in England, Spain and Germany are monitoring Arsenal defender Ben White. Transfer Talk has the latest.",
+      "source": "ESPN",
+      "unread": true
+    },
     {
       "id": "news_50851055",
       "time": "2026-12-27 04:10",
@@ -975,16 +952,6 @@
       "unread": true
     },
     {
-      "id": "news_50885552",
-      "time": "2026-12-27 02:45",
-      "sport": "football",
-      "category": "news",
-      "title": "David Moyes brushes off sacking chants from Everton fans: 'Used to it'",
-      "summary": "Everton manager David Moyes brushed off \"sacked in the morning\" chants from some of his own fans after a 2-0 defeat at home to Sunderland made it seven matches ",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_545586_2026-12-26T18:28Z",
       "time": "2026-12-27 02:28",
       "sport": "basketball",
@@ -995,11 +962,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910187_in_109_117",
+      "id": "score_NBA_401910187_in_112_123",
       "time": "2026-12-27 02:00",
       "sport": "basketball",
       "category": "score",
-      "title": "开拓者 109:117 奇才",
+      "title": "开拓者 112:123 奇才",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -1201,16 +1168,6 @@
       "category": "score",
       "title": "热刺 1:0 伯恩茅斯",
       "summary": "英超 · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50882927",
-      "time": "2026-12-26 22:16",
-      "sport": "football",
-      "category": "news",
-      "title": "Transfer rumors, news: Liverpool make move for Barcelona's Alejandro Balde",
-      "summary": "Liverpool are looking to Barcelona again in an effort to boost their back line, with left back Alejandro Balde the next target. Transfer Talk has the latest.",
       "source": "ESPN",
       "unread": true
     },
@@ -1811,8 +1768,8 @@
       "awayKey": "POR",
       "home": "奇才",
       "away": "开拓者",
-      "sh": 117,
-      "sa": 109,
+      "sh": 123,
+      "sa": 112,
       "phase": "in",
       "completed": false,
       "spHome": 0,
@@ -1872,10 +1829,10 @@
       "sa": 0,
       "phase": "pre",
       "completed": false,
-      "spHome": 1.7692,
-      "spAway": 2.1,
+      "spHome": 1.8,
+      "spAway": 2.05,
       "sharpTotLine": 223.5,
-      "sharpHdcLine": -2.5
+      "sharpHdcLine": -1.5
     },
     {
       "eventId": "NBA_401910191",
