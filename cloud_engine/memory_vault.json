@@ -1,17 +1,25 @@
 {
-  "xpCount": 20,
+  "xpCount": 22,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
     "NBA_401909099": true,
     "NBA_401909100": true,
-    "NBA_401909101": true
+    "NBA_401909101": true,
+    "NBA_401910187": true,
+    "NBA_401910188": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
     "inj_545598_2026-12-26T19:42Z": "2026-12-27 04:01:37",
     "inj_545600_2026-12-26T20:08Z": "2026-12-27 04:25:26",
-    "inj_545599_2026-12-26T20:06Z": "2026-12-27 04:25:26"
+    "inj_545599_2026-12-26T20:06Z": "2026-12-27 04:25:26",
+    "inj_-64815_2026-12-26T23:10Z": "2026-12-27 07:35:11",
+    "inj_-64814_2026-12-26T23:09Z": "2026-12-27 07:35:11",
+    "inj_-64813_2026-12-26T23:08Z": "2026-12-27 07:35:11",
+    "inj_545627_2026-12-26T23:14Z": "2026-12-27 07:35:11",
+    "inj_-64812_2026-12-26T23:08Z": "2026-12-27 07:35:11",
+    "inj_-64811_2026-12-26T23:08Z": "2026-12-27 07:35:11"
   },
   "teamEloOffsets": {
     "NYK": -6.5,
@@ -23,7 +31,11 @@
     "MIN": -6.5,
     "OKC": 6.5,
     "GSW": -6.5,
-    "DEN": 6.5
+    "DEN": 6.5,
+    "WAS": 6.744,
+    "POR": -6.744,
+    "ATL": -9.256,
+    "CHA": 9.256
   },
   "ftbEloOffsets": {
     "LIV": 9.992,
@@ -38,10 +50,12 @@
     "FUL": -9.098,
     "BHA": 9.098,
     "BOU": -6.942,
-    "HUL": -0.892
+    "HUL": -0.892,
+    "NEW": -9.098,
+    "MCI": 9.098
   },
-  "ftbXpCount": 20,
-  "updated_at": "2026-12-26T20:32:57.814321+00:00",
+  "ftbXpCount": 21,
+  "updated_at": "2026-12-26T23:35:11.869816+00:00",
   "predictionJournal": [],
   "completedScores": {
     "NBA_401909097": {
@@ -252,6 +266,63 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910187": {
+      "eventId": "NBA_401910187",
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 02:00",
+      "league": "NBA",
+      "homeKey": "WAS",
+      "awayKey": "POR",
+      "home": "奇才",
+      "away": "开拓者",
+      "sh": 123,
+      "sa": 113,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401878732": {
+      "eventId": "FTB_401878732",
+      "sport": "FTB",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 04:00",
+      "league": "英超",
+      "homeKey": "NEW",
+      "awayKey": "MCI",
+      "home": "纽卡斯尔",
+      "away": "曼城",
+      "sh": 1,
+      "sa": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "NBA_401910188": {
+      "eventId": "NBA_401910188",
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 04:30",
+      "league": "NBA",
+      "homeKey": "ATL",
+      "awayKey": "CHA",
+      "home": "老鹰",
+      "away": "黄蜂",
+      "sh": 107,
+      "sa": 111,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -260,7 +331,8 @@
     "FTB_401878734": true,
     "FTB_401879196": true,
     "FTB_401878731": true,
-    "FTB_401878733": true
+    "FTB_401878733": true,
+    "FTB_401878732": true
   },
   "ftbRatings": {
     "AVL": {
@@ -310,6 +382,14 @@
     "LIV": {
       "off": -0.0072,
       "defense": -0.0196
+    },
+    "NEW": {
+      "off": -0.0196,
+      "defense": 0.0328
+    },
+    "MCI": {
+      "off": 0.0328,
+      "defense": -0.0196
     }
   },
   "dynamicGates": {
@@ -352,6 +432,24 @@
       "currentGate": 0.045,
       "confMult": 1.0,
       "status": "基准"
+    }
+  },
+  "bktRatings": {
+    "WAS": {
+      "off": 0.36,
+      "defense": 0.04
+    },
+    "POR": {
+      "off": 0.04,
+      "defense": 0.36
+    },
+    "ATL": {
+      "off": -0.28,
+      "defense": -0.04
+    },
+    "CHA": {
+      "off": -0.04,
+      "defense": -0.28
     }
   }
 }
