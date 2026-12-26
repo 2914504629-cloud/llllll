@@ -25,7 +25,7 @@ Push-Location -LiteralPath $dest
 try {
   $files = @(".gitignore",".gitattributes","README_CLOUD.md","AGENTS.md","DESIGN.md","deploy.ps1",
      ".github/workflows/cloud_24x7_autopilot.yml","cloud_engine/cloud_realtime_sniper.py",
-     "cloud_engine/team_aliases.json","cloud_engine/test_engine.py","docs/.nojekyll",
+     "cloud_engine/team_aliases.json","cloud_engine/test_engine.py","cloud_engine/calendar_cache.py","docs/.nojekyll",
      "docs/index.html","docs/football.html","docs/basketball.html","docs/sw.js","docs/manifest.json",
      "docs/football.webmanifest","docs/basketball.webmanifest","docs/icon.svg","docs/icon-192.png","docs/icon-512.png")
   foreach ($file in $files) {

@@ -7870,6 +7870,27 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     try{const r=await fetch(url,{cache:'no-store',signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}
     finally{clearTimeout(timeout);}
   }
+  async function archivedDate(ymd){
+    // ESPN labels the broadcasts by its local day. Include the prior month at midnight.
+    const months=[...new Set([ymd,moveDay(ymd,-1)].map(d=>d.slice(0,7).replace('-','')))];
+    const tables=await Promise.allSettled(months.map(m=>fetchJSON('./calendar/'+m+'.json')));
+    const games=new Map();
+    let available=false;
+    for(const item of tables){
+      const leagues=item.value?.leagues;
+      if(!leagues)continue;
+      available=true;
+      for(const g of Object.values(leagues).flat()){
+        if(g.matchYmd!==ymd)continue;
+        const ft=g.sport==='FTB';
+        const existing=(ft?state.ftbMatches:state.matches).find(m=>sameFixture(teamsIn(m,ft),g));
+        if(existing?.finished||existing?.score&&!g.completed)continue;
+        if(existing?.eventId&&g.matchYmd>=moveDay(todayCN(),-1)&&!g.completed)continue;
+        games.set(g.eventId,g);
+      }
+    }
+    return {games,available};
+  }
   async function pollEspn(ymd='',news=false){
     const jobs=[],events=new Map();
     for(const [slug,lg] of Object.entries(LEAGUE_FEEDS)){
@@ -7890,8 +7911,14 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       }));
     }
     const results=await Promise.allSettled(jobs);
+    let fallback=false;
+    if(ymd&&(!events.size||results.some(r=>r.status==='rejected'))){
+      const {games,available}=await archivedDate(ymd);
+      fallback=available;
+      for(const [key,g] of games)if(!events.has(key))events.set(key,g);
+    }
     for(const g of events.values())ingest(g);
-    return {count:events.size,ok:results.some(r=>r.status==='fulfilled')};
+    return {count:events.size,ok:fallback||results.some(r=>r.status==='fulfilled'),fallback};
   }
   let pulling=null;
   function pullCloudAndLiveFeeds(manual){
@@ -7931,7 +7958,8 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     publishFeedState();
     const result=await pollEspn('',true);
     publishFeedState();
-    if(manual)showToast((cloudFetched?'云端同步完成':'云端暂不可用')+(result.ok?' · ESPN 返回 '+result.count+' 场':' · ESPN 暂不可用'));
+    if(!result.ok&&cloudFetched)$id('cloudFeedSourceTag').textContent+=' · 使用云端 ESPN 快照';
+    if(manual)showToast((cloudFetched?'云端同步完成':'云端暂不可用')+(result.ok?' · ESPN 返回 '+result.count+' 场':cloudFetched?' · 使用云端 ESPN 快照':' · ESPN 暂不可用'));
   }
   async function fetchLiveMatchesForSelectedDate(){
     const ymd=state.selectedDateYmd==='ALL'||!state.selectedDateYmd?todayCN():state.selectedDateYmd;
@@ -7939,7 +7967,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     try{
       const result=await pollEspn(ymd);
       state.selectedDateYmd=ymd;publishFeedState();renderAll();
-      showToast(result.ok?ymd+' · '+getWeekdayNameFromYmd(ymd)+' · 匹配 '+countMatchesForDateYmd(ymd)+' 场':'接口暂不可用，保留已存赛程');
+      showToast(result.ok?(result.fallback?'云端档案 · ':'')+ymd+' · '+getWeekdayNameFromYmd(ymd)+' · 匹配 '+countMatchesForDateYmd(ymd)+' 场':'此日期尚无可用档案，已保留本机赛程');
     }finally{b.disabled=false;}
   }
   async function runOneClickAutoFetch(){

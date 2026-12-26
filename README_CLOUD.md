@@ -23,11 +23,12 @@
 
 ## 云端运行
 
-仓库为 `2914504629-cloud/llllll`，发布源为 `main:/docs`。工作流 `cloud_24x7_autopilot.yml` 使用 GitHub 托管的 Ubuntu 和 Python 3.11，按 UTC 的 `*/20 * * * *` 计划触发。每次运行执行规则测试、拉取赛事、更新经验库与 JSON、提交变更并请求重建 Pages。无需本地服务，不使用模型 API。[GitHub 定时任务可能延迟或在高负载时跳过](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。本项目不承诺精确的 20 分钟更新间隔。
+仓库为 `2914504629-cloud/llllll`，发布源为 `main:/docs`。工作流 `cloud_24x7_autopilot.yml` 使用 GitHub 托管的 Ubuntu 和 Python 3.11，按 UTC 的 `7,27,47 * * * *` 计划触发。每次运行执行规则测试、拉取赛事、更新经验库与 JSON、提交变更并请求重建 Pages。无需本地服务，不使用模型 API。[GitHub 定时任务可能延迟或在高负载时跳过](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。本项目不承诺精确的 20 分钟更新间隔。
 
 - ESPN 覆盖 NBA、英超、西甲、德甲、意甲、法甲的赛程、比分和新闻，NBA 另查伤情。只使用明确标记为完场的比分。足球仅认常规全场，篮球含加时。篮球分差达到 22 分采用 0.35 倍学习率。按赛事 ID 去重。保留原仓库篮球经验与工程的足球基线，来源完整的新增比赛才进入自动学习。
 - 官方赔率直连 `webapi.sporttery.cn`。遇到 HTTP 567、空响应或取数失败时，将原因写入 JSON 的 `sources` 并明确显示不可用。不会伪造新官方编号或用模拟结果当作完场。全部来源不可用时失败退出，保留上次文件。
 - 浏览器前台打开时每 60 秒读取 `./daily_live_feed.json` 和公开 ESPN 数据。移动系统可能暂停后台标签。service worker 只缓存本项目的静态外壳，实时 JSON、Gist 和推送请求均不走静态缓存。
+- 浏览器直接读取 ESPN 受限时，使用 GitHub 同源赛程档案。默认覆盖上月、当月和未来两个月的每日更新，已有历史档案保留。近期实时源优先于月度档案。未收录的月份可在 Actions 手动运行时填入 `calendar_month`，例如 `202510`。有效范围取决于 ESPN 已发布的赛程。
 - 四类玩法分别校准。默认入选线为 4.5%。连错两次或至少三笔样本高估超过 8 个百分点时收紧至 6%，置信度乘 0.94。连错三次或至少五笔样本高估超过 15 个百分点时收紧至 8.5%，置信度乘 0.90。手动重置不会删除历史留单。
 - 若需要关机后的锁屏推送，用 `gh secret set NTFY_TOPIC -R 2914504629-cloud/llllll` 交互式录入，也可把名称换成 `PUSHPLUS_TOKEN` 或 `BARK_KEY`。网页中「手机与推送」仅供会话内试发，不能修改仓库 Secrets。不要把值粘贴到源代码。
 

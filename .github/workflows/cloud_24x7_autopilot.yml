@@ -3,8 +3,13 @@ name: 24x7 Cloud Sporttery Realtime Sniper, Dual XP & Mobile Push
 on:
   schedule:
     # 每 20 分钟在 GitHub 云端服务器自动运行一次（本地电脑关机断网照常 24 小时抓取与推送！）
-    - cron: '*/20 * * * *'
+    - cron: '7,27,47 * * * *'
   workflow_dispatch:
+    inputs:
+      calendar_month:
+        description: "Optional archive month in YYYYMM"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -42,16 +47,25 @@ jobs:
           BARK_KEY: ${{ secrets.BARK_KEY }}
         run: python cloud_engine/cloud_realtime_sniper.py
 
+      - name: Maintain the same-origin monthly fixture archive
+        env:
+          MONTH: ${{ inputs.calendar_month }}
+        run: python -B cloud_engine/calendar_cache.py --month "$MONTH"
+
       - name: Publish live feed & evolved XP memory to GitHub Pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "Sporttery-Cloud-Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add docs/daily_live_feed.json cloud_engine/memory_vault.json
+          git add docs/daily_live_feed.json docs/calendar cloud_engine/memory_vault.json
           if ! git diff --staged --quiet; then
             git commit -m "chore(cloud): 24x7 live odds, injury intel & dual XP sync"
             git push origin main
-            # A GITHUB_TOKEN push alone won't rebuild main:/docs.
-            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+            # Request publication when the branch source has not already queued this SHA.
+            sleep 5
+            queued=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status != "errored") | .commit' || true)
+            if [ "$queued" != "$(git rev-parse HEAD)" ]; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+            fi
           fi
