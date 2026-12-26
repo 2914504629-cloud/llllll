@@ -1,6 +1,23 @@
 {
-  "xpCount": 15,
-  "learnedIds": {},
+  "xpCount": 20,
+  "learnedIds": {
+    "NBA_401909097": true,
+    "NBA_401909098": true,
+    "NBA_401909099": true,
+    "NBA_401909100": true,
+    "NBA_401909101": true
+  },
   "alertedPicks": {},
-  "teamEloOffsets": {}
+  "teamEloOffsets": {
+    "NY": -6.5,
+    "SA": 6.5,
+    "BOS": 2.27,
+    "MIA": -2.27,
+    "LAL": -2.27,
+    "PHI": 2.27,
+    "MIN": -6.5,
+    "OKC": 6.5,
+    "GS": -6.5,
+    "DEN": 6.5
+  }
 }

@@ -1,5 +1,16 @@
 {
-  "updated_at": "2026-12-25T16:00:00Z",
-  "xpCount": 15,
-  "status": "initial_seed"
+  "updated_at": "2026-12-26T14:37:23.389639+00:00",
+  "xpCount": 20,
+  "teamEloOffsets": {
+    "NY": -6.5,
+    "SA": 6.5,
+    "BOS": 2.27,
+    "MIA": -2.27,
+    "LAL": -2.27,
+    "PHI": 2.27,
+    "MIN": -6.5,
+    "OKC": 6.5,
+    "GS": -6.5,
+    "DEN": 6.5
+  }
 }
