@@ -1,5 +1,7 @@
 """Offline unit checks for matching, grading and the published data schema."""
 import unittest
+import subprocess
+from pathlib import Path
 from copy import deepcopy
 from datetime import datetime
 from unittest.mock import patch, Mock
@@ -7,7 +9,7 @@ from odds import CN, FIVE, BAO, PRIMARY, download, resolve
 from fixture_board import parse_board, reconcile_board
 from cloud_realtime_sniper import (TEAMS, canon_team, evolve, settle, scoreboard,
                                    calibrate, predictions, same, parse_official, same_odds, snapshot_age, collect_odds,
-                                   still_current)
+                                   still_current, evaluate_quotes)
 
 
 class Checks(unittest.TestCase):
@@ -80,9 +82,38 @@ class Checks(unittest.TestCase):
         row=next(parse_official(data,'BKT'))
         self.assertEqual(row['singles'],['MNL'])
         g=dict(self.g,completed=False,phase='pre',time='12-26 01:30',spHome=1.8,spAway=2.1)
-        ps=list(predictions(row,g,dict(dynamicGates=calibrate([])),'2026-12-25 18:00'))
-        self.assertTrue(ps and ps[0]['pickSide']=='home')
+        self.assertFalse(list(predictions(row,g,{},'2026-12-25 18:00')))
+        # A price-only row cannot enter the journal. Complete, same-game evidence can.
+        row.update(quoteSource=PRIMARY,saleYmd='2026-12-25',time=g['time'],
+                   fetchedAt='2026-12-25T18:00:00+08:00',expiresAt='2026-12-25T19:00:00+08:00',
+                   saleEnd='2026-12-25T23:00:00+08:00',pools=['MNL','HDC','HILO'],
+                   spHome=1.75,spAway=2.11,spHdcLine=-7.5,spHdcHome=1.7,spHdcAway=1.7,
+                   spTotLine=220.5,spOver=1.7,spUnder=1.7)
+        g.update(spHome=1.31,spAway=3.55,sharpHdcLine=-7.5,sharpTotLine=220.5)
+        evaluate_quotes([row],[g],[dict(row,state='priced')],{},datetime(2026,12,25,18,tzinfo=CN))
+        ps=list(predictions(row,g,{},'2026-12-25 18:00'))
+        self.assertEqual(len(ps),1)
+        self.assertEqual(ps[0]['pickSide'],'home')
+        self.assertGreater(ps[0]['projection'][1],ps[0]['projection'][0])
+        self.assertFalse(list(predictions(row,g,{},'2026-12-25 19:01')))
         self.assertFalse(list(predictions(row,g,{},'2026-12-26 02:00')))
+
+    def test_shared_decision_model(self):
+        folder=Path(__file__).resolve().parent
+        source=(folder/'decision.cjs').read_text('utf8')
+        shared=source[source.index('  // BEGIN SHARED MODEL'):source.index('  // END SHARED MODEL')]
+        for page in ('index','basketball','football'):
+            html=(folder.parent/'docs'/(page+'.html')).read_text('utf8')
+            self.assertEqual(html.count(shared),1,page)
+        subprocess.run(['node',str(folder/'test_decision.cjs')],check=True,timeout=20)
+
+    def test_total_and_margin_settlement(self):
+        for rule,side,line,margin,expected in [
+            ('BKT_TOT','over',212.5,'','won'),('BKT_TOT','under',212.5,'','lost'),
+            ('BKT_WNM','away',0,'A21_25','won'),('BKT_WNM','away',0,'A26P','lost')]:
+            p=dict(self.p,ruleKind=rule,pickSide=side,line=line,margin=margin)
+            self.assertTrue(settle(p,self.g,'test'))
+            self.assertEqual(p['status'],expected)
 
 
 class MarketChecks(unittest.TestCase):

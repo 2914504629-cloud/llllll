@@ -5,6 +5,7 @@ from pathlib import Path
 import argparse
 import json
 import math
+import subprocess
 import os
 import re
 import unicodedata
@@ -183,10 +184,20 @@ def settle(p,g,stamp):
     ft = g['sport']=='FTB'
     d = g['sh']-g['sa']
     adj = d+p['line']
+    kind=p.get('ruleKind')
+    if kind=='BKT_TOT':
+        adj=g['sh']+g['sa']-p['line']
+    if kind=='BKT_WNM':
+        adj=d
     if not ft and not adj:
         return False
     won = p['pickSide']==('home' if adj>0 else 'away' if adj<0 else 'draw')
-    blocked = p['line'] and (p['pickSide']=='home' and d>0 or p['pickSide']=='away' and d<0)
+    if kind=='BKT_TOT':
+        won=p['pickSide']==('over' if adj>0 else 'under')
+    if kind=='BKT_WNM':
+        lo,hi=map(int,p['margin'][1:].replace('26P','26_999').split('_'))
+        won=won and lo<=abs(d)<=hi
+    blocked = kind!='BKT_TOT' and p['line'] and (p['pickSide']=='home' and d>0 or p['pickSide']=='away' and d<0)
     title = '正向命中验证' if won else '赢球但未过让步' if blocked else (
         '一球之差' if ft else '单球权之差') if abs(adj)<=(1 if ft else 3) else '大比分方向偏差'
     score = f"{g['sh']}:{g['sa']}" if ft else f"{g['sa']}:{g['sh']}"
@@ -197,57 +208,46 @@ def settle(p,g,stamp):
     return True
 
 
-def devig(prices):
-    low,high = .01,12.
-    for _ in range(42):
-        k = (low+high)/2
-        if sum(p**(-k) for p in prices)>1:
-            low=k
-        else:
-            high=k
-    return [p**(-k) for p in prices]
+def evaluate_quotes(quotes, games, board, vault, now):
+    """Run the exact same decision engine as each standalone page, once per feed."""
+    keys=('ftbEloOffsets','teamEloOffsets','ftbRatings','bktRatings','dynamicGates')
+    data=dict(quotes=quotes,games=list(games),board=board,vault={k:vault.get(k,{}) for k in keys},
+              now=int(now.timestamp()*1000))
+    result=subprocess.run(['node',str(ROOT/'cloud_engine/decision.cjs')],
+                          input=json.dumps(data,allow_nan=False),text=True,encoding='utf8',
+                          capture_output=True,check=True,timeout=25,
+                          env={k:os.environ[k] for k in ('PATH','Path','SystemRoot') if k in os.environ})
+    decisions=json.loads(result.stdout)
+    if not isinstance(decisions,list) or len(decisions)!=len(quotes):
+        raise ValueError('Incomplete decision batch')
+    for x,audit in zip(quotes,decisions):
+        x['analysis']=audit
+        print('Decision',x['code'],audit['pick'] or 'WATCH',audit['reason'])
 
 
 def predictions(x, g, vault, now):
-    """Require a verified upcoming fixture, actual market prices and an independent signal."""
-    if x.get('closed') or x.get('conflict') or not g or g['phase']!='pre' or g['matchYmd']+' '+g['time'][-5:]<=now[:16]:
+    """Only the single model-approved direction may enter the public journal."""
+    q=x.get('analysis') or {}
+    if (not q.get('pick') or q.get('reason') or q.get('version')!=1 or x.get('closed') or
+        x.get('conflict') or not g or g['phase']!='pre' or g.get('completed') or not same(x,g)
+        or g['time']!=x['time'] or q['inputs']['eventId']!=g['eventId']
+        or g['matchYmd']+' '+g['time'][-5:]<=now[:16]):
         return
+    dt=datetime.fromisoformat(now).replace(tzinfo=CN)
+    if not all(datetime.fromisoformat(x[k])>dt for k in ('saleEnd','expiresAt')):
+        return
+    r=q['rule']
+    side,line=r['pickSide'],r['line']
     ft=x['sport']=='FTB'
-    if ft and min(x['spH'],x['spD'],x['spA'])<=1:
+    if q['ev']<q['gate'] or q['sp']<=1 or r['sport']!=x['sport']:
         return
-    elo=vault.get('ftbEloOffsets' if ft else 'teamEloOffsets',{})
-    h,a=x['homeKey'],x['awayKey']
-    pools=[('ftb_had',[x['spH'],x['spD'],x['spA']],0),('ftb_hhad',x['spHhad'],x['rqLine'])] if ft else [
-        ('bkt_ml',[x['spHome'],x['spAway']],0),('bkt_hdc',[x['spHdcHome'],x['spHdcAway']],x['spHdcLine'])]
-    for bucket,prices,line in pools:
-        if min(prices)<=1 or bucket in ('ftb_hhad','bkt_hdc') and not line:
-            continue
-        delta = max(-.4,min(.4,(elo.get(h,0)-elo.get(a,0))*.003))
-        fair = devig(prices)
-        if bucket=='bkt_ml' and min(g['spHome'],g['spAway'])>1:
-            fair=devig([g['spHome'],g['spAway']])
-        elif bucket=='bkt_hdc' and g['sharpHdcLine']:
-            fair=[.5,.5]
-            delta+=max(-.6,min(.6,(line-g['sharpHdcLine'])*.12))
-        elif not (h in elo and a in elo):
-            continue
-        fair[0]*=math.exp(delta)
-        fair[-1]*=math.exp(-delta)
-        gate=vault['dynamicGates'][bucket]
-        sides=['home','draw','away'] if ft else ['home','away']
-        for side,sp,f in zip(sides,prices,fair):
-            prob=f/sum(fair)*gate['confMult']
-            ev=sp*prob-1
-            if ev<gate['currentGate']:
-                continue
-            label={'home':'主胜','away':'主负','draw':'平'}[side]
-            yield dict(id=f"C_{g['eventId']}_{bucket}_{side}_{line}",sport=x['sport'],eventId=g['eventId'],
-                       lockedDate=now,matchYmd=x['matchYmd'],homeKey=h,awayKey=a,code=x['code'],league=x['league'],
-                       leftTeam=x['home'] if ft else x['away'],rightTeam=x['away'] if ft else x['home'],
-                       quoteSource=x.get('quoteSource','中国体彩'),saleYmd=x.get('saleYmd'),
-                       bucket=bucket,pickSide=side,line=line,ruleKind=bucket.upper(),status='pending',sp=sp,
-                       predProb=round(prob,5),evAtLock=round(ev,5),
-                       shopWords=f"{x['code']} {MARKETS[bucket]} {'主队'+format(line,'+g') if line else ''} {label}")
+    yield dict(id=f"C_{g['eventId']}_{q['pick']}_{line}",sport=x['sport'],eventId=g['eventId'],
+               lockedDate=now,matchYmd=x['matchYmd'],homeKey=x['homeKey'],awayKey=x['awayKey'],
+               code=x['code'],league=x['league'],leftTeam=x['home'] if ft else x['away'],
+               rightTeam=x['away'] if ft else x['home'],quoteSource=x['quoteSource'],saleYmd=x['saleYmd'],
+               bucket=q['bucket'],pickSide=side,line=line,ruleKind=r['ruleKind'],margin=r['margin'],
+               status='pending',sp=q['sp'],market=q['pick'],projection=q['score'],predProb=round(q['prob'],5),
+               evAtLock=round(q['ev'],5),shopWords=x['code']+' '+q['pool']+' '+q['label'])
 
 
 def push(title,body):
@@ -310,7 +310,7 @@ def snapshot_age(feed,now):
 
 def same_odds(feed,prices,details):
     def strip_times(rows):
-        return [{k:v for k,v in r.items() if k not in ('fetchedAt','expiresAt')} for r in rows]
+        return [{k:v for k,v in r.items() if k not in ('fetchedAt','expiresAt','analysis')} for r in rows]
     return details==feed.get('oddsSources') and all(
         strip_times(prices[k])==strip_times(feed.get('sporttery'+k.title(),[])) for k in OFFICIAL)
 
@@ -334,7 +334,7 @@ def main(check_odds=False):
     if check_odds:
         previous=json.loads(FEED.read_text('utf-8')) if FEED.exists() else {}
         age=snapshot_age(previous,now)
-        if age<300 and still_current(previous,now):
+        if age<300 and previous.get("decisionVersion")==1 and still_current(previous,now):
             print('SP check skipped: healthy snapshot less than five minutes old.')
             return
     with ThreadPoolExecutor(max_workers=2) as tasks:
@@ -342,7 +342,7 @@ def main(check_odds=False):
         prices,odds_sources,health=collect_odds(now,fixture_job)
         schedule=reconcile_board(fixture_job.result(),prices,odds_sources,now)
     if check_odds:
-        if age<1200 and previous.get('marketSchedule')==schedule and same_odds(previous,prices,odds_sources):
+        if age<1200 and previous.get("decisionVersion")==1 and previous.get('marketSchedule')==schedule and same_odds(previous,prices,odds_sources):
             print('SP unchanged: retaining the original timestamp and skipping publication.')
             return
         print('SP changed or full refresh overdue. Publishing one consistent snapshot.')
@@ -415,7 +415,11 @@ def main(check_odds=False):
                 add('grade_'+p['id'],p['sport'],'line',p['code']+' '+p['reflectionTitle'],p['reflectionText'],True)
     v['dynamicGates']=calibrate(journal)
     ids={p['id'] for p in journal}
-    for x in prices['football']+prices['basketball']:
+    quotes=prices['football']+prices['basketball']
+    evaluate_quotes(quotes,games.values(),schedule,v,now)
+    for x in quotes:
+        if any(p['status']=='pending' and same(x,p) for p in journal):
+            continue
         g=next((a for a in games.values() if same(x,a)),None)
         for p in predictions(x,g,v,stamp):
             if p['id'] not in ids:
@@ -428,7 +432,7 @@ def main(check_odds=False):
     # Keep all prediction history, with a rolling scoreboard window to limit phone downloads.
     v['completedScores']={k:g for k,g in history.items() if g['matchYmd']>=(now-timedelta(days=28)).date().isoformat()}
     v['alertedPicks']={k:t for k,t in messages.items() if str(t)>=(now-timedelta(days=30)).date().isoformat()}
-    feed=dict(updated_at=v['updated_at'],beijing_time=stamp,sources=health,oddsSources=odds_sources,
+    feed=dict(decisionVersion=1,updated_at=v['updated_at'],beijing_time=stamp,sources=health,oddsSources=odds_sources,
               marketSchedule=schedule,marketDay=now.date().isoformat(),
               sportteryFootball=prices['football'],sportteryBasketball=prices['basketball'],
               latestIntel=news[:90],games=list(games.values()),completedScores=list(v['completedScores'].values()),

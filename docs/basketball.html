@@ -3009,6 +3009,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
   // 7: feat_hilo_line_lag      (外围总分线 vs 体彩总分线错位差)
   // 8: feat_reb_efg10_diff     (近10场有效命中率eFG%与篮板压制综合差)
   // 9: feat_b2b_fatigue_diff   (主客背靠背与休息天数体能净优势)
+  // BEGIN SHARED MODEL · source in cloud_engine/decision.cjs
   const DEFAULT_TREE_BUNDLE = {
     version: "v4.0_flagship_bkt_15trees",
     w0: 1.0,
@@ -3040,10 +3041,6 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     ]
   };
 
-  /* =========================================================================
-   * 5. GROUNDED 2026-12-25 (NBA CHRISTMAS) & 2026-12-26 SLATE & TEAM RATINGS
-   * ========================================================================= */
-  // Verified 2026-27 season records, PPG, OPPG, venues, injuries & OddsChecker/Polymarket reference lines
   const INITIAL_TEAMS = {
     // === NBA Western Conference (All 15 Teams, 2026-27 Verified Dec 25, 2026) ===
     SAS: { lg: "NBA", mins: 48, name: "圣安东尼奥马刺", short: "马刺", rec: "26-6",  elo: 1688, off: 116.2, def: 106.1, pace: 99.6, efg: 0.562 },
@@ -3096,6 +3093,540 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     CBA_ZJ: { lg: "CBA", mins: 40, name: "浙江稠州金租", short: "浙江稠州", rec: "前列", elo: 1572, off: 118.4, def: 110.6, pace: 94.7, efg: 0.547 },
     CBA_GD: { lg: "CBA", mins: 40, name: "广东东阳光",   short: "广东宏远", rec: "中游", elo: 1564, off: 114.8, def: 106.5, pace: 91.2, efg: 0.545 }
   };
+
+  const WNM_BUCKETS = [
+    { key: "A1_5",  side: "away", label: "客胜1-5",   lo: -5.5,  hi: -0.5, idx: 0 },
+    { key: "A6_10", side: "away", label: "客胜6-10",  lo: -10.5, hi: -5.5, idx: 1 },
+    { key: "A11_15",side: "away", label: "客胜11-15", lo: -15.5, hi: -10.5,idx: 2 },
+    { key: "A16_20",side: "away", label: "客胜16-20", lo: -20.5, hi: -15.5,idx: 3 },
+    { key: "A21_25",side: "away", label: "客胜21-25", lo: -25.5, hi: -20.5,idx: 4 },
+    { key: "A26P",  side: "away", label: "客胜26+",   lo: -85.0, hi: -25.5,idx: 5 },
+    { key: "H1_5",  side: "home", label: "主胜1-5",   lo: 0.5,   hi: 5.5,  idx: 0 },
+    { key: "H6_10", side: "home", label: "主胜6-10",  lo: 5.5,   hi: 10.5, idx: 1 },
+    { key: "H11_15",side: "home", label: "主胜11-15", lo: 10.5,  hi: 15.5, idx: 2 },
+    { key: "H16_20",side: "home", label: "主胜16-20", lo: 15.5,  hi: 20.5, idx: 3 },
+    { key: "H21_25",side: "home", label: "主胜21-25", lo: 20.5,  hi: 25.5, idx: 4 },
+    { key: "H26P",  side: "home", label: "主胜26+",   lo: 25.5,  hi: 85.0, idx: 5 }
+  ];
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const logit = (p) => { const c = clamp(p, 0.005, 0.995); return Math.log(c / (1 - c)); };
+  const sigmoid = (z) => 1 / (1 + Math.exp(-clamp(z, -12, 12)));
+
+  // High-precision normal CDF via Abramowitz & Stegun erf approximation
+  function normCdf(x) {
+    const sign = x < 0 ? -1 : 1;
+    const z = Math.abs(x) / Math.SQRT2;
+    const t = 1 / (1 + 0.3275911 * z);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
+    return 0.5 * (1 + sign * y);
+  }
+  function normPdf(x, mu, sigma) {
+    const z = (x - mu) / sigma;
+    return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+  }
+
+  // G-001 Power De-vigging for 2-way odds (o1, o2) -> [p1, p2]
+  function powerDevig2Way(o1, o2) {
+    const r1 = 1 / Math.max(1.01, o1);
+    const r2 = 1 / Math.max(1.01, o2);
+    if (r1 + r2 <= 1.0001) return [r1 / (r1 + r2), r2 / (r1 + r2)];
+    let lo = 0.5, hi = 4.0;
+    for (let i = 0; i < 28; i++) {
+      const mid = 0.5 * (lo + hi);
+      const s = Math.pow(r1, mid) + Math.pow(r2, mid);
+      if (s > 1) lo = mid; else hi = mid;
+    }
+    const k = 0.5 * (lo + hi);
+    const p1 = Math.pow(r1, k), p2 = Math.pow(r2, k);
+    return [p1 / (p1 + p2), p2 / (p1 + p2)];
+  }
+
+  function evalLgbTree(node, feats) {
+    if (typeof node === "number") return node;
+    return feats[node.f] <= node.th ? evalLgbTree(node.l, feats) : evalLgbTree(node.r, feats);
+  }
+  function evalCatOblivious(tree, feats) {
+    let idx = 0;
+    for (let i = 0; i < tree.splits.length; i++) {
+      if (feats[tree.splits[i].f] > tree.splits[i].th) idx |= (1 << i);
+    }
+    return tree.leaves[idx] || 0;
+  }
+
+  function grade(r,l,h) {
+    const ft=r.sport==='FTB', home=ft?l:h,away=ft?h:l,d=home-away;
+    if(![l,h].every(x=>Number.isInteger(x)&&x>=0&&x<=(ft?99:500))||(!ft&&(l===h||!l||!h)))return null;
+    if(r.ruleKind==='BKT_TOT')return l+h===r.line?null:r.pickSide==='over'?l+h>r.line:l+h<r.line;
+    if(r.ruleKind==='BKT_WNM'){const b=WNM_BUCKETS.find(i=>i.key===r.margin);return b?d>b.lo&&d<b.hi:null;}
+    if(!['BKT_HDC','BKT_ML','FTB_HHAD','FTB_HAD'].includes(r.ruleKind))return null;
+    const gap=d+Number(r.line||0);
+    if(!ft&&gap===0)return null;
+    return r.pickSide===(gap===0?'draw':gap>0?'home':'away');
+  }
+
+  // Cloud and phone always evaluate the same per-match inputs. Never revive a
+  // serialized decision before the current feed has actually been downloaded.
+  const confirmedMarkets=new WeakMap();
+  const validSP=v=>Number.isFinite(v)&&v>1&&v<10000;
+  function quoteFacts(x){
+    return JSON.stringify([x.sport,x.saleYmd,x.matchYmd,x.time,x.code,x.homeKey,x.awayKey,x.fetchedAt,x.expiresAt,x.saleEnd,
+      x.quoteSource,x.verifiedBy,x.verifiedPools,x.pools,x.singles,x.closed,x.conflict,x.disputedExtras,x.spH,x.spD,x.spA,
+      x.rqLine,x.spHhad,x.spAway,x.spHome,x.spHdcLine,x.spHdcAway,x.spHdcHome,x.spTotLine,x.spOver,x.spUnder,x.otherSP?.WNM]);
+  }
+  function clearQuote(m,ft){
+    confirmedMarkets.delete(m);
+    Object.assign(m,{available:[],singles:[],singleAll:false,inputs:null,hasRealMargins:false,manual:false,noPrice:true,
+      official:false,quoteSource:'',expiresAt:'',saleEnd:'',fetchedAt:'',saleClosed:false,conflict:false,withdrawn:false});
+    // Zero is the missing-value sentinel, never an offered price.
+    if(ft)Object.assign(m,{spHad:[0,0,0],spHhad:[0,0,0],sharpHad:[0,0,0],rqLine:0,
+      alphaH:1,betaH:1,alphaA:1,betaA:1,steam30m:0});
+    else Object.assign(m,{spMlAway:0,spMlHome:0,spHdcAway:0,spHdcHome:0,spOver:0,spUnder:0,spTotLine:0,
+      spHdcLine:0,sharpMlAway:0,sharpMlHome:0,sharpHdcLine:0,sharpTotLine:0,sharpHdcAway:0,
+      sharpHdcHome:0,sharpOver:0,sharpUnder:0,restDiff:0,wnmSpHome:Array(6).fill(0),wnmSpAway:Array(6).fill(0)});
+  }
+  function marketValues(m){
+    return JSON.stringify([m.code,m.saleYmd,m.matchYmd,m.time,m.eventId,m.homeName||m.home,m.awayName||m.away,
+      m.spHad,m.spHhad,m.rqLine,m.sharpHad,m.steam30m,m.alphaH,m.betaH,m.alphaA,m.betaA,
+      m.spMlAway,m.spMlHome,m.spHdcAway,m.spHdcHome,m.spHdcLine,m.spTotLine,m.spOver,m.spUnder,
+      m.sharpMlAway,m.sharpMlHome,m.sharpHdcLine,m.sharpTotLine,m.sharpHdcAway,m.sharpHdcHome,
+      m.sharpOver,m.sharpUnder,m.wnmSpHome,m.wnmSpAway,m.available,m.singles,m.inputs,m.quoteSource,m.fetchedAt,m.expiresAt,m.saleEnd]);
+  }
+  function applyQuote(m,x,inputs){
+    const ft=x.sport==='FTB';
+    clearQuote(m,ft);
+    const allowed=[];
+    function take(pool,values,sides,assign){
+      if(!Array.isArray(values)||values.length!==sides.length||!values.every(validSP))return;
+      assign();
+      for(const s of sides)allowed.push(pool+'_'+s);
+    }
+    if(ft){
+      take('HAD',[x.spH,x.spD,x.spA],'HDA',()=>{m.spHad=[x.spH,x.spD,x.spA];m.sharpHad=m.spHad.slice()});
+      if(Number.isInteger(x.rqLine)&&x.rqLine)take('HHAD',x.spHhad,'HDA',()=>{m.spHhad=x.spHhad.slice();m.rqLine=x.rqLine});
+    }else{
+      take('MNL',[x.spHome,x.spAway],'HA',()=>{m.spMlHome=x.spHome;m.spMlAway=x.spAway});
+      if(Number.isFinite(x.spHdcLine)&&x.spHdcLine)take('HDC',[x.spHdcHome,x.spHdcAway],'HA',()=>{
+        m.spHdcHome=x.spHdcHome;m.spHdcAway=x.spHdcAway;m.spHdcLine=x.spHdcLine});
+      if(x.spTotLine>0&&Number.isFinite(x.spTotLine))take('HILO',[x.spOver,x.spUnder],'OU',()=>{
+        m.spOver=x.spOver;m.spUnder=x.spUnder;m.spTotLine=x.spTotLine});
+      const margins=x.otherSP?.WNM;
+      m.hasRealMargins=!!margins&&!x.disputedExtras?.includes('WNM')&&['1','0'].every(prefix=>
+        [1,2,3,4,5,6].every(i=>validSP(margins[prefix+i])));
+      if(m.hasRealMargins){
+        m.wnmSpAway=[1,2,3,4,5,6].map(i=>margins['1'+i]);
+        m.wnmSpHome=[1,2,3,4,5,6].map(i=>margins['0'+i]);
+        if(x.quoteSource==='中国体彩'||x.verifiedExtras?.includes('WNM'))
+          allowed.push(...WNM_BUCKETS.map(b=>'WNM_'+b.key));
+      }
+      const r=inputs?.ref;
+      if(r){
+        m.sharpMlAway=r.away;m.sharpMlHome=r.home;m.sharpHdcLine=r.line;m.sharpTotLine=r.total;
+      }
+    }
+    const singles=allowed.filter(k=>x.singles?.includes(k.split('_')[0]));
+    Object.assign(m,{code:x.code,sport:x.sport,time:x.time,matchYmd:x.matchYmd,saleYmd:x.saleYmd,
+      quoteSource:x.quoteSource||'',official:x.quoteSource==='中国体彩',inputs,available:allowed,singles,
+      singleAll:!!allowed.length&&singles.length===allowed.length,expiresAt:x.expiresAt,fetchedAt:x.fetchedAt,
+      saleEnd:x.saleEnd,saleClosed:!!x.closed,pendingSP:false,conflict:!!(x.conflict||x.fixtureMismatch||
+        x.unconfirmedByPrimary||x.disputedExtras?.length),noPrice:!allowed.length||!!x.conflict});
+  }
+  function scoreRule(code,m){
+    const [kind,arg]=code.split('_'),key=code.slice(4);
+    const b=WNM_BUCKETS.find(i=>i.key===key);
+    const ruleKind=({HAD:'FTB_HAD',HHAD:'FTB_HHAD',MNL:'BKT_ML',HDC:'BKT_HDC',HILO:'BKT_TOT',WNM:'BKT_WNM'})[kind];
+    return {sport:kind==='HAD'||kind==='HHAD'?'FTB':'BKT',ruleKind,
+      pickSide:kind==='WNM'?b?.side:({A:'away',H:'home',D:'draw',O:'over',U:'under'})[arg],
+      line:kind==='HDC'?m.spHdcLine:kind==='HHAD'?m.rqLine:kind==='HILO'?m.spTotLine:0,
+      margin:kind==='WNM'?key:''};
+  }
+  function dataIssue(m,ft,now){
+    if(m.inPlay||m.finished||m.closed||m.saleClosed)return '已开赛或停售';
+    if(m.conflict)return '报价或场次存在冲突';
+    if(m.manual||m.isCustom)return '手动试算，未获云端核对';
+    if(m.pendingSP)return '待报价';
+    if(m.withdrawn)return '报价已撤回或过期';
+    if(!m.quoteSource)return '仅供参考，缺少本场实时报价';
+    if(!(Date.parse(m.fetchedAt)<=now+60000&&Date.parse(m.fetchedAt)>now-3600000&&
+        Date.parse(m.expiresAt)>now&&Date.parse(m.saleEnd)>now&&
+        Date.parse(m.matchYmd+'T'+m.time.slice(-5)+':00+08:00')>now))return '报价已截止、过期或时间未确认';
+    if(m.noPrice)return '缺少有效报价';
+    const i=m.inputs;
+    if(!i)return '本场数据尚未核对';
+    if(i.issue)return i.issue;
+    const required=ft?['HAD']:['MNL','HDC','HILO'];
+    if(!required.every(p=>m.available.includes(p+'_'+(p==='HILO'?'O':'H'))&&i.verified.includes(p)))
+      return '玩法缺项或未交叉核实';
+    if(ft&&(!i.home||!i.away))return '双方历史数据不足';
+    if(!ft&&(!i.home||!i.away||!i.ref))return '缺少本场独立篮球数据';
+    return '';
+  }
+  function applyGate(c,bucket,m){
+    const g=state.dynamicGates?.[bucket],cloud=m.inputs?.gates?.[bucket];
+    c.rawProb=c.prob;c.bucket=bucket;c.gate=Math.max(.045,g?.currentGate||0,cloud?.currentGate||0);
+    c.prob=clamp(c.rawProb*Math.min(g?.confMult||1,cloud?.confMult||1),0,1);
+    c.breakeven=validSP(c.sp)?1/c.sp:1;c.ev=c.prob*c.sp-1;
+    c.quoted=!!m.available?.includes(c.code)&&validSP(c.sp);
+    c.singleOk=!!m.singles?.includes(c.code);
+    c.passes=false;
+  }
+  const rankPick=(a,b)=>Number(b.passes)-Number(a.passes)||Number(b.quoted!==false)-Number(a.quoted!==false)||b.ev-a.ev;
+  function decide(m,candidates,score,probabilities,tie=false){
+    const ft=!!m.homeName, certified=confirmedMarkets.get(m);
+    const now=certified?.now??Date.now();
+    let why=dataIssue(m,ft,now);
+    if(!why&&(!certified||certified.snapshot!==marketValues(m)))why='数据更新中，等待重新核对';
+    const [l,r]=score;
+    const side=Math.sign(ft?l-r:r-l);
+    const max=Math.max(...probabilities);
+    const likely=ft?[1,0,-1][probabilities.indexOf(max)]:[1,-1][probabilities.indexOf(max)];
+    if(!why&&(!Number.isFinite(max)||!score.every(Number.isInteger)||(!ft&&(!side||l<1||r<1))||
+        probabilities.filter(v=>v===max).length!==1||likely!==side))why='比分与胜负概率方向不一致';
+    if(!why&&ft&&tie)why='比分并列';
+    if(!why&&!ft&&m.inputs.ref&&Math.sign(m.inputs.ref.away-m.inputs.ref.home)!==side)
+      why='独立胜负数据与预测方向不同';
+    const ranked=candidates.filter(c=>c.quoted&&Number.isFinite(c.ev)&&c.ev>=c.gate).sort(rankPick);
+    const pick=ranked[0];
+    if(!why&&!pick)why='未达到当前入选门槛';
+    if(!why&&ranked.length>1&&Math.abs(pick.ev-ranked[1].ev)<1e-9)why='多个方向并列';
+    if(!why){
+      const pool=pick.code.split('_')[0];
+      if(!m.inputs.verified.includes(pool))why='该玩法尚未核对';
+      else if((pool==='HDC'||pool==='HILO')&&pick.rawProb<=.5)why='首选玩法与概率方向不一致';
+      else if(grade(scoreRule(pick.code,m),l,r)!==true)why='预测比分不支持首选玩法';
+    }
+    if(!why&&!certified.engine){
+      const audit=certified.audit;
+      if(!audit||audit.pick!==pick.code||audit.score.join(':')!==score.join(':'))
+        why=audit?.reason||'本机试算与云端结论不一致';
+    }
+    if(!why)pick.passes=true;
+    for(const c of candidates){c.reason=why;c.projection=score.join(':');}
+    return why;
+  }
+
+  function powerDevig3Way(oH, oD, oA) {
+    const r = [1 / Math.max(1.02, oH), 1 / Math.max(1.02, oD), 1 / Math.max(1.02, oA)];
+    let lo = 0.5, hi = 4.0;
+    for (let i = 0; i < 28; i++) {
+      const mid = 0.5 * (lo + hi);
+      const sum = Math.pow(r[0], mid) + Math.pow(r[1], mid) + Math.pow(r[2], mid);
+      if (sum > 1) lo = mid; else hi = mid;
+    }
+    const k = 0.5 * (lo + hi);
+    const p = r.map(x => Math.pow(x, k));
+    const s = p[0] + p[1] + p[2];
+    return [p[0] / s, p[1] / s, p[2] / s];
+  }
+
+  function computeFootballPickSummary(fm) {
+    const tun = (state.ftbTuner && state.ftbTuner[fm.id]) || {};
+    const neutral={elo:1500,off:1,def:1};
+    const teamH=fm.inputs?.home||neutral,teamA=fm.inputs?.away||neutral;
+    const strength=clamp((teamH.elo-teamA.elo)/3200,-.10,.10);
+    let aH=fm.alphaH*teamH.off*(1+strength), bH=fm.betaH*teamH.def, aA=fm.alphaA*teamA.off*(1-strength), bA=fm.betaA*teamA.def;
+    if (tun.hOut) { aH *= 0.86; bH *= 1.08; }
+    if (tun.aOut) { aA *= 0.86; bA *= 1.08; }
+    const [pH0, pD0, pA0] = powerDevig3Way(fm.sharpHad[0], fm.sharpHad[1], fm.sharpHad[2]);
+    // Dixon-Coles 8x8 bivariate Poisson grid
+    const lamH = 1.38 * aH * bA * 1.08;
+    const lamA = 1.18 * aA * bH;
+    const pois = (lam, k) => {
+      let lp = -lam + k * Math.log(Math.max(1e-6, lam));
+      for (let i = 2; i <= k; i++) lp -= Math.log(i);
+      return Math.exp(lp);
+    };
+    let dcH = 0, dcD = 0, dcA = 0, exact1H = 0, exact1A = 0, ttg23 = 0;
+    let ttgBins = [0, 0, 0, 0, 0, 0, 0, 0]; // 0, 1, 2, 3, 4, 5, 6, 7+
+    let scoreCells = [];
+    const rho = -0.11;
+    let totalMass = 0;
+    for (let h = 0; h <= 7; h++) {
+      for (let a = 0; a <= 7; a++) {
+        let tau = 1.0;
+        if (h === 0 && a === 0) tau = 1 - lamH * lamA * rho;
+        else if (h === 0 && a === 1) tau = 1 + lamH * rho;
+        else if (h === 1 && a === 0) tau = 1 + lamA * rho;
+        else if (h === 1 && a === 1) tau = 1 - rho;
+        const p = Math.max(0, pois(lamH, h) * pois(lamA, a) * tau);
+        totalMass += p;
+        if (h > a) dcH += p; else if (h === a) dcD += p; else dcA += p;
+        if (h - a === 1) exact1H += p;
+        if (a - h === 1) exact1A += p;
+        if (h + a === 2 || h + a === 3) ttg23 += p;
+        ttgBins[Math.min(7, h + a)] += p;
+        scoreCells.push({ score: `${h}:${a}`, h, a, p });
+      }
+    }
+    ttgBins = ttgBins.map(x => x / Math.max(1e-6, totalMass));
+    scoreCells.forEach(c => { c.p /= Math.max(1e-6, totalMass); c.estSp = Number(clamp(0.88 / Math.max(0.012, c.p), 5.5, 65).toFixed(1)); });
+    scoreCells.sort((x, y) => y.p - x.p);
+    dcH /= totalMass; dcD /= totalMass; dcA /= totalMass;
+    exact1H /= totalMass; exact1A /= totalMass; ttg23 /= totalMass;
+
+    // G-001 + G-008 Prior-anchored fusion + 30-min steam velocity boost
+    const rawTuneH = (tun.aOut ? 0.045 : 0) - (tun.hOut ? 0.045 : 0);
+    const tuneShiftH = 0.08 * Math.tanh(rawTuneH / 0.08);
+    let fH = clamp(0.86 * pH0 + 0.14 * dcH + (fm.rqLine < 0 ? fm.steam30m : -fm.steam30m * 0.4) + tuneShiftH, 0.04, 0.92);
+    let fA = clamp(0.86 * pA0 + 0.14 * dcA + (fm.rqLine > 0 ? fm.steam30m : 0) - tuneShiftH * 0.85, 0.04, 0.92);
+    let fD = Math.max(0.08, 1 - fH - fA);
+    const normS = fH + fD + fA;
+    fH /= normS; fD /= normS; fA /= normS;
+
+    // G-009 Calibrated 1-goal win ("让平") & >=2 goal blowout
+    const cands = [
+      {
+        pool: "足球胜平负", label: `主胜（${fm.homeName}赢）`, sp: fm.spHad[0], prob: fH,
+        shopWords: `${fm.code} 竞彩足球 胜平负 · 买【主胜（${fm.homeName}赢）】`,
+        winRule: `90分钟常规时间（含伤停补时，不含加时）结束，只要 **${fm.homeName}进球比${fm.awayName}多**（如 1:0、2:1），即命中。`
+      },
+      {
+        pool: "足球胜平负", label: `平局（双方打平）`, sp: fm.spHad[1], prob: fD,
+        shopWords: `${fm.code} 竞彩足球 胜平负 · 买【平局】`,
+        winRule: `90分钟结束双方战成平手（如 0:0、1:1、2:2），即命中。`
+      },
+      {
+        pool: "足球胜平负", label: `主负（客队${fm.awayName}赢）`, sp: fm.spHad[2], prob: fA,
+        shopWords: `${fm.code} 竞彩足球 胜平负 · 买【主负（支持客队 ${fm.awayName}赢）】`,
+        winRule: `90分钟结束，只要客队 **${fm.awayName}进球比${fm.homeName}多**（如 0:1、1:2、0:2），即命中。`
+      }
+    ];
+    if (fm.rqLine === -1) {
+      // G-009: ~23% exact 1-goal favorite win protection
+      const pBlowout = Math.max(0, fH - exact1H * 1.04);
+      const pExact1 = fH - pBlowout;
+      cands.push({
+        pool: "足球让球(-1)", label: `让球平（${fm.homeName}刚好赢1球）`, sp: fm.spHhad[1], prob: pExact1,
+        shopWords: `${fm.code} 竞彩足球 让球(-1) · 买【让平（${fm.homeName}刚好净胜1球）】`,
+        winRule: `90分钟结束，**${fm.homeName}刚好只比${fm.awayName}多进 1 个球**（如 1:0、2:1、3:2），即命中。`
+      });
+    } else if (fm.rqLine === 1) {
+      const pAwayBlow = Math.max(0, fA - exact1A * 1.04);
+      const pAwayExact1 = fA - pAwayBlow;
+      cands.push({
+        pool: "足球让球(+1)", label: `让球负（客队${fm.awayName}净胜2球+）`, sp: fm.spHhad[2], prob: pAwayBlow,
+        shopWords: `${fm.code} 竞彩足球 让球(+1) · 买【让负（${fm.awayName}赢2球及以上）】`,
+        winRule: `90分钟结束，客队 **${fm.awayName}至少净胜 ${fm.homeName} 2 个球**（如 0:2、1:3），即命中。`
+      });
+      cands.push({
+        pool: "足球让球(+1)", label: `让球平（客队${fm.awayName}刚好小胜1球）`, sp: fm.spHhad[1], prob: pAwayExact1,
+        shopWords: `${fm.code} 竞彩足球 让球(+1) · 买【让平（${fm.awayName}刚好赢1球）】`,
+        winRule: `90分钟结束，强队 **${fm.awayName}客场刚好只赢 1 个球**（如 0:1、1:2），即命中。`
+      });
+    }
+    cands.forEach((c,i)=>{
+      c.code=['HAD_H','HAD_D','HAD_A',fm.rqLine===1?'HHAD_A':'HHAD_D','HHAD_D'][i];
+      applyGate(c,i>=3?'ftb_hhad':'ftb_had',fm);
+    });
+    const projection=[scoreCells[0].h,scoreCells[0].a];
+    const reason=decide(fm,cands,projection,[fH,fD,fA],scoreCells[0].p===scoreCells[1].p);
+    cands.sort(rankPick);
+    let hhadProbs = fm.rqLine === -1 ? [Math.max(0, fH - exact1H * 1.04), fH - Math.max(0, fH - exact1H * 1.04), fD + fA] : [fH + fD, fA - Math.max(0, fA - exact1A * 1.04), Math.max(0, fA - exact1A * 1.04)];
+    return { projection,reason,best: cands[0], cands, lamH, lamA, pH0, pD0, pA0, fH, fD, fA, hhadProbs, ttgBins, topScores: scoreCells.slice(0, 6) };
+  }
+
+  function computeMatchQuant(m) {
+    const tA = m.inputs?.away || state.teams[m.away] || INITIAL_TEAMS.SAS;
+    const tH = m.inputs?.home || state.teams[m.home] || INITIAL_TEAMS.NYK;
+    const tun = state.tuner[m.id] || {};
+
+    const gameMins = m.inputs ? tH.mins : m.mins || tH.mins || 48;
+    const isFiba40 = gameMins === 40;
+
+    // Apply raw lineup multipliers + Player-Level EPM net impact & 3PT Variance Expansion!
+    let offA = tA.off, defA = tA.def, paceA = tA.pace;
+    let offH = tH.off, defH = tH.def, paceH = tH.pace;
+    if (tun.aStar) { offA *= 0.935; paceA *= 0.985; }
+    if (tun.aRim)  { defA *= 1.055; }
+    if (tun.aB2b)  { offA *= 0.965; defA *= 1.032; paceA *= 0.975; }
+    if (tun.hStar) { offH *= 0.935; paceH *= 0.985; }
+    if (tun.hRim)  { defH *= 1.055; }
+    if (tun.hB2b)  { offH *= 0.965; defH *= 1.032; paceH *= 0.975; }
+    // Player-level EPM delta (e.g. -6.5 pts/100 poss when MVP late-scratches, split 70% offense / 30% defense)
+    const aEpm = Number(tun.aEpm || 0); // <= 0
+    const hEpm = Number(tun.hEpm || 0); // <= 0
+    offA += aEpm * 0.70; defA -= aEpm * 0.30;
+    offH += hEpm * 0.70; defH -= hEpm * 0.30;
+
+    // Baseline untuned expected points (Dean Oliver additive efficiency vs league avg)
+    const LG_ORTG = isFiba40 ? 112.5 : 113.2;
+    const basePace = 0.5 * (tA.pace + tH.pace);
+    const HCA = isFiba40 ? 2.85 : 2.45;
+    const baseMuH = (basePace / 100) * (tH.off + tA.def - LG_ORTG) + 0.5 * HCA + 0.5 * (m.restDiff || 0);
+    const baseMuA = (basePace / 100) * (tA.off + tH.def - LG_ORTG) - 0.5 * HCA - 0.5 * (m.restDiff || 0);
+
+    // Tuned expected points
+    const livePace = 0.5 * (paceA + paceH);
+    const rawMuH = (livePace / 100) * (offH + defA - LG_ORTG) + 0.5 * HCA + 0.5 * (m.restDiff || 0);
+    const rawMuA = (livePace / 100) * (offA + defH - LG_ORTG) - 0.5 * HCA - 0.5 * (m.restDiff || 0);
+
+    const varMult = tun.highVar ? 1.12 : 1.0;
+    const sigmaMargin = (isFiba40 ? 9.85 : 11.85) * varMult;
+    const sigmaTotal = (isFiba40 ? 12.80 : 15.60) * varMult;
+
+    // 1. G-001 Power De-vigged Sharp Priors
+    const [priorAwayMl, priorHomeMl] = powerDevig2Way(m.sharpMlAway, m.sharpMlHome);
+    const [priorAwayHdcSharp, priorHomeHdcSharp] = m.sharpHdcAway&&m.sharpHdcHome ? powerDevig2Way(m.sharpHdcAway,m.sharpHdcHome) : [.5,.5];
+    const [priorOverSharp, priorUnderSharp] = m.sharpOver&&m.sharpUnder ? powerDevig2Way(m.sharpOver,m.sharpUnder) : [.5,.5];
+    const [spImpAwayMl, spImpHomeMl] = powerDevig2Way(m.spMlAway, m.spMlHome);
+
+    // 2. Top-10 Clean Residual Features
+    const baseMargin = baseMuH - baseMuA;
+    const baseTot = baseMuH + baseMuA;
+    const gaussHomeWinBase = 1 - normCdf(-baseMargin / sigmaMargin);
+    // OT probability when regulation tie window [-0.9, +0.9] occurs (~4.5% - 6.4% realistic NBA OT rate)
+    const otProb = clamp(normCdf((0.92 - baseMargin) / sigmaMargin) - normCdf((-0.92 - baseMargin) / sigmaMargin), 0.022, 0.075);
+    const otInflatedBaseTot = baseTot + otProb * 23.0;
+    const gaussOverBase = 1 - normCdf((m.sharpTotLine - otInflatedBaseTot) / sigmaTotal);
+
+    // G-002 25% Regressed Elo win prob
+    const regEloH = 1500 + 0.75 * (tH.elo - 1500) + 55;
+    const regEloA = 1500 + 0.75 * (tA.elo - 1500);
+    const eloHomeProb = 1 / (1 + Math.pow(10, (regEloA - regEloH) / 400));
+
+    const b2bDiff = (m.restDiff || 0) + (tun.aB2b ? 1 : 0) - (tun.hB2b ? 1 : 0);
+    const feats = [
+      logit(gaussOverBase) - logit(priorOverSharp),                 // 0: pace_tot_res_logit
+      logit(eloHomeProb) - logit(priorHomeMl),                      // 1: feat_reg_elo_vs_mkt_res
+      priorAwayMl - spImpAwayMl,                                    // 2: feat_book_disp_away (sharp away prob > sporttery away implied)
+      priorHomeHdcSharp - 0.5,                                      // 3: feat_hdc_cover_prob
+      logit(gaussHomeWinBase) - logit(priorHomeMl),                 // 4: gauss_margin_res_logit
+      ((tH.off - tH.def) - (tA.off - tA.def)) / 10.0,               // 5: feat_netrtg15_clean_diff
+      priorHomeMl - spImpHomeMl,                                    // 6: feat_book_disp_home
+      m.sharpTotLine - m.spTotLine,                                 // 7: feat_hilo_line_lag
+      (tH.efg - tA.efg),                                            // 8: feat_reb_efg10_diff
+      b2bDiff                                                       // 9: feat_b2b_fatigue_diff
+    ];
+
+    // 3. Evaluate Native JS Trees (G-008 Convex Residual Pooling)
+    const tb = state.treeBundle || DEFAULT_TREE_BUNDLE;
+    let lgbSum = 0;
+    (tb.lgb_trees || []).forEach(t => { lgbSum += evalLgbTree(t, feats); });
+    const lgbAvg = (tb.lgb_trees && tb.lgb_trees.length) ? lgbSum / tb.lgb_trees.length : 0;
+
+    let catSum = 0;
+    (tb.cat_trees || []).forEach(t => { catSum += evalCatOblivious(t, feats); });
+    const catAvg = (tb.cat_trees && tb.cat_trees.length) ? catSum / tb.cat_trees.length : 0;
+
+    const treeDeltaLogit = (tb.w_lgb || 0.028) * lgbAvg * 3.2 + (tb.w_cat || 0.028) * catAvg * 3.2;
+
+    // Bounded ±8% tanh Lineup Micro-Tuner delta
+    const rawMarginShift = (rawMuH - rawMuA) - baseMargin;
+    const rawProbShift = (1 - normCdf(-(baseMargin + rawMarginShift) / sigmaMargin)) - gaussHomeWinBase;
+    const capBound = (Math.abs(aEpm) > 0.1 || Math.abs(hEpm) > 0.1) ? 0.11 : 0.08;
+    const boundedTunerProbShift = capBound * Math.tanh(rawProbShift / capBound);
+
+    // Final Moneyline True Probabilities (anchored on priorHomeMl + tree residual + bounded tuner + optional external AI blend)
+    let homeWinProb = clamp(sigmoid(tb.w0 * logit(priorHomeMl) + treeDeltaLogit) + boundedTunerProbShift, 0.03, 0.97);
+    if (typeof tun.extHomeProb === "number" && !isNaN(tun.extHomeProb) && tun.extHomeProb > 0 && tun.extHomeProb < 1) {
+      homeWinProb = clamp(0.75 * homeWinProb + 0.25 * tun.extHomeProb, 0.03, 0.97);
+    }
+    const awayWinProb = 1 - homeWinProb;
+
+    // Implied calibrated expected margin center consistent with homeWinProb
+    // Approximate inverse normal around prior margin
+    const sharpImpliedMargin = -m.sharpHdcLine + (priorHomeHdcSharp - 0.5) * 8.2;
+    const fusedMarginMean = 0.58 * sharpImpliedMargin + 0.42 * (baseMargin + rawMarginShift * 0.80) + treeDeltaLogit * 4.2;
+
+    // 4. G-009 Calibrated Point Spread (HDC) Cover Probabilities on Sporttery's actual spHdcLine!
+    // Note: spHdcLine is attached to HOME team (e.g. -6.5 means Home must win by >=7, i.e., margin > 6.5; +3.5 means Home covers if margin > -3.5)
+    const thresholdMargin = -m.spHdcLine;
+    let rawHomeCover = 1 - normCdf((thresholdMargin - fusedMarginMean) / sigmaMargin);
+    // G-009 Adjustment:
+    // (a) Deep favorite tempo protection: if Home lays >= 7.5 pts, late bench clearing reduces cover rate by ~2.1%
+    // (b) Endgame intentional foul push: around -4.5 to -6.5, trailing team fouling slightly boosts 6+ margin by +1.1%
+    let g009Shift = 0;
+    if (m.spHdcLine <= -7.5) g009Shift = -0.021;
+    else if (m.spHdcLine >= 7.5) g009Shift = +0.021;
+    else if (m.spHdcLine >= -6.5 && m.spHdcLine <= -4.5) g009Shift = +0.009;
+    else if (m.spHdcLine >= 4.5 && m.spHdcLine <= 6.5) g009Shift = -0.009;
+    const homeHdcProb = clamp(rawHomeCover + g009Shift, 0.04, 0.96);
+    const awayHdcProb = 1 - homeHdcProb;
+
+    // 5. Total Points (HILO) True Probabilities with OT Tail & Total Oblivious Trees
+    let totTreeSum = 0;
+    const totTrees = tb.tot_cat_trees || DEFAULT_TREE_BUNDLE.tot_cat_trees;
+    totTrees.forEach(t => { totTreeSum += evalCatOblivious(t, feats); });
+    const totDeltaLogit = 0.032 * (totTreeSum / Math.max(1, totTrees.length)) * 2.8;
+
+    const liveTotShift = (rawMuH + rawMuA) - baseTot;
+    // Account for Sporttery line lag vs sharp line (each 1 pt difference ~ 2.55% around median)
+    const lineLagLogit = ((m.sharpTotLine - m.spTotLine) / sigmaTotal) * 1.65;
+    const boundedTotTunerShift = 0.08 * Math.tanh(((liveTotShift / sigmaTotal) * 0.38) / 0.08);
+    const overProb = clamp(sigmoid(logit(priorOverSharp) + lineLagLogit + totDeltaLogit) + boundedTotTunerShift, 0.05, 0.95);
+    const underProb = 1 - overProb;
+    const expectedTotal = (0.62 * m.sharpTotLine + 0.38 * (otInflatedBaseTot + liveTotShift));
+
+    // 6. WNM 12-Interval Winning Margin Calibrated Distribution (G-009 Endgame Intentional Foul Bimodal Adjustment)
+    // Raw normal mass over the 12 buckets (excluding [-0.5, +0.5] tie mass which bifurcates in OT!)
+    let rawBuckets = WNM_BUCKETS.map(b => {
+      let mass = Math.max(0.0005, normCdf((b.hi - fusedMarginMean) / sigmaMargin) - normCdf((b.lo - fusedMarginMean) / sigmaMargin));
+      // G-009 intentional foul shift: ~11% of 1-5 close games get stretched into 6-10 via late free throws, while OT tie mass lands mostly in 1-5 & 6-10
+      return { meta: b, mass };
+    });
+    // Transfer 11% of 1-5 mass into 6-10 for endgame foul stretching + add OT resolution share
+    const awayMassIndices = [0, 1, 2, 3, 4, 5];
+    const homeMassIndices = [6, 7, 8, 9, 10, 11];
+    const foulShiftA = rawBuckets[0].mass * 0.11;
+    rawBuckets[0].mass = rawBuckets[0].mass - foulShiftA + otProb * 0.36;
+    rawBuckets[1].mass = rawBuckets[1].mass + foulShiftA + otProb * 0.14;
+    const foulShiftH = rawBuckets[6].mass * 0.11;
+    rawBuckets[6].mass = rawBuckets[6].mass - foulShiftH + otProb * 0.36;
+    rawBuckets[7].mass = rawBuckets[7].mass + foulShiftH + otProb * 0.14;
+
+    // Normalize Away buckets to sum exactly to awayWinProb, and Home buckets to sum exactly to homeWinProb!
+    const sumA = awayMassIndices.reduce((acc, idx) => acc + rawBuckets[idx].mass, 0);
+    const sumH = homeMassIndices.reduce((acc, idx) => acc + rawBuckets[idx].mass, 0);
+    const wnmList = rawBuckets.map((rb, i) => {
+      const prob = rb.meta.side === "away"
+        ? (rb.mass / Math.max(1e-6, sumA)) * awayWinProb
+        : (rb.mass / Math.max(1e-6, sumH)) * homeWinProb;
+      const sp = rb.meta.side === "away" ? m.wnmSpAway[rb.meta.idx] : m.wnmSpHome[rb.meta.idx];
+      const ev = prob * sp - 1;
+      return {
+        key: rb.meta.key,
+        side: rb.meta.side,
+        label: rb.meta.label,
+        prob,
+        sp,
+        ev
+      };
+    });
+
+    // 7. Collect All Candidate Plays & Find Best Play for Match Verdict
+    const candidates = [
+      { pool: "胜负", code: "MNL_A", label: `客胜 (${tA.short})`, prob: awayWinProb, sp: m.spMlAway, singleOk: m.singleAll },
+      { pool: "胜负", code: "MNL_H", label: `主胜 (${tH.short})`, prob: homeWinProb, sp: m.spMlHome, singleOk: m.singleAll },
+      { pool: "让分", code: "HDC_A", label: `让分主负 (客${m.spHdcLine > 0 ? "-" + m.spHdcLine : "+" + Math.abs(m.spHdcLine)})`, prob: awayHdcProb, sp: m.spHdcAway, singleOk: m.singleAll },
+      { pool: "让分", code: "HDC_H", label: `让分主胜 (主${m.spHdcLine > 0 ? "+" + m.spHdcLine : m.spHdcLine})`, prob: homeHdcProb, sp: m.spHdcHome, singleOk: m.singleAll },
+      { pool: "大小分", code: "HILO_O", label: `大分 (>${m.spTotLine})`, prob: overProb, sp: m.spOver, singleOk: m.singleAll },
+      { pool: "大小分", code: "HILO_U", label: `小分 (<${m.spTotLine})`, prob: underProb, sp: m.spUnder, singleOk: m.singleAll }
+    ];
+    wnmList.forEach(w => {
+      if (w.prob >= 0.085) { // G-004 filter extreme tiny tail slices from main recommendations
+        candidates.push({ pool: "胜分差", code: "WNM_" + w.key, label: `胜分差·${w.label}`, prob: w.prob, sp: w.sp, singleOk: true });
+      }
+    });
+    candidates.forEach(c=>applyGate(c,c.pool==='让分'?'bkt_hdc':c.pool==='胜负'?'bkt_ml':'',m));
+    const projection=[Math.round((expectedTotal-fusedMarginMean)/2),Math.round((expectedTotal+fusedMarginMean)/2)];
+    const reason=decide(m,candidates,projection,[homeWinProb,awayWinProb]);
+    const sortedMain=candidates.filter(c=>c.pool!=='胜分差').sort(rankPick);
+    const bestAll=candidates.slice().sort(rankPick)[0];
+    const bestPrimary=sortedMain[0].passes?sortedMain[0]:bestAll;
+
+    return {
+      projection,reason,tA, tH, gameMins, isFiba40, sigmaTotal, livePace,
+      expAwayPts: expectedTotal * 0.5 - fusedMarginMean * 0.5,
+      expHomePts: expectedTotal * 0.5 + fusedMarginMean * 0.5,
+      fusedMarginMean, expectedTotal, sigmaMargin, otProb,
+      priorAwayMl, priorHomeMl, priorAwayHdcSharp, priorHomeHdcSharp, priorOverSharp, priorUnderSharp,
+      awayWinProb, homeWinProb, awayHdcProb, homeHdcProb, overProb, underProb,
+      boundedTunerProbShift, treeDeltaLogit, feats,
+      wnmList, candidates, bestPrimary
+    };
+  }
+  // END SHARED MODEL
+
 
   const INITIAL_MATCHES = [
     {
@@ -3242,20 +3773,6 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     }
   ];
 
-  const WNM_BUCKETS = [
-    { key: "A1_5",  side: "away", label: "客胜1-5",   lo: -5.5,  hi: -0.5, idx: 0 },
-    { key: "A6_10", side: "away", label: "客胜6-10",  lo: -10.5, hi: -5.5, idx: 1 },
-    { key: "A11_15",side: "away", label: "客胜11-15", lo: -15.5, hi: -10.5,idx: 2 },
-    { key: "A16_20",side: "away", label: "客胜16-20", lo: -20.5, hi: -15.5,idx: 3 },
-    { key: "A21_25",side: "away", label: "客胜21-25", lo: -25.5, hi: -20.5,idx: 4 },
-    { key: "A26P",  side: "away", label: "客胜26+",   lo: -85.0, hi: -25.5,idx: 5 },
-    { key: "H1_5",  side: "home", label: "主胜1-5",   lo: 0.5,   hi: 5.5,  idx: 0 },
-    { key: "H6_10", side: "home", label: "主胜6-10",  lo: 5.5,   hi: 10.5, idx: 1 },
-    { key: "H11_15",side: "home", label: "主胜11-15", lo: 10.5,  hi: 15.5, idx: 2 },
-    { key: "H16_20",side: "home", label: "主胜16-20", lo: 15.5,  hi: 20.5, idx: 3 },
-    { key: "H21_25",side: "home", label: "主胜21-25", lo: 20.5,  hi: 25.5, idx: 4 },
-    { key: "H26P",  side: "home", label: "主胜26+",   lo: 25.5,  hi: 85.0, idx: 5 }
-  ];
 
   /* =========================================================================
    * 6. APPLICATION STATE & SAFE PERSISTENCE
@@ -3363,122 +3880,6 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     }
   ];
 
-  function powerDevig3Way(oH, oD, oA) {
-    const r = [1 / Math.max(1.02, oH), 1 / Math.max(1.02, oD), 1 / Math.max(1.02, oA)];
-    let lo = 0.5, hi = 4.0;
-    for (let i = 0; i < 28; i++) {
-      const mid = 0.5 * (lo + hi);
-      const sum = Math.pow(r[0], mid) + Math.pow(r[1], mid) + Math.pow(r[2], mid);
-      if (sum > 1) lo = mid; else hi = mid;
-    }
-    const k = 0.5 * (lo + hi);
-    const p = r.map(x => Math.pow(x, k));
-    const s = p[0] + p[1] + p[2];
-    return [p[0] / s, p[1] / s, p[2] / s];
-  }
-
-  function computeFootballPickSummary(fm) {
-    const tun = (state.ftbTuner && state.ftbTuner[fm.id]) || {};
-    const teamH=ftStats(fm.homeName),teamA=ftStats(fm.awayName);
-    const strength=clamp((teamH.elo-teamA.elo)/3200,-.10,.10);
-    let aH=fm.alphaH*teamH.off*(1+strength), bH=fm.betaH*teamH.def, aA=fm.alphaA*teamA.off*(1-strength), bA=fm.betaA*teamA.def;
-    if (tun.hOut) { aH *= 0.86; bH *= 1.08; }
-    if (tun.aOut) { aA *= 0.86; bA *= 1.08; }
-    const [pH0, pD0, pA0] = powerDevig3Way(fm.sharpHad[0], fm.sharpHad[1], fm.sharpHad[2]);
-    // Dixon-Coles 8x8 bivariate Poisson grid
-    const lamH = 1.38 * aH * bA * 1.08;
-    const lamA = 1.18 * aA * bH;
-    const pois = (lam, k) => {
-      let lp = -lam + k * Math.log(Math.max(1e-6, lam));
-      for (let i = 2; i <= k; i++) lp -= Math.log(i);
-      return Math.exp(lp);
-    };
-    let dcH = 0, dcD = 0, dcA = 0, exact1H = 0, exact1A = 0, ttg23 = 0;
-    let ttgBins = [0, 0, 0, 0, 0, 0, 0, 0]; // 0, 1, 2, 3, 4, 5, 6, 7+
-    let scoreCells = [];
-    const rho = -0.11;
-    let totalMass = 0;
-    for (let h = 0; h <= 7; h++) {
-      for (let a = 0; a <= 7; a++) {
-        let tau = 1.0;
-        if (h === 0 && a === 0) tau = 1 - lamH * lamA * rho;
-        else if (h === 0 && a === 1) tau = 1 + lamH * rho;
-        else if (h === 1 && a === 0) tau = 1 + lamA * rho;
-        else if (h === 1 && a === 1) tau = 1 - rho;
-        const p = Math.max(0, pois(lamH, h) * pois(lamA, a) * tau);
-        totalMass += p;
-        if (h > a) dcH += p; else if (h === a) dcD += p; else dcA += p;
-        if (h - a === 1) exact1H += p;
-        if (a - h === 1) exact1A += p;
-        if (h + a === 2 || h + a === 3) ttg23 += p;
-        ttgBins[Math.min(7, h + a)] += p;
-        if (h <= 4 && a <= 4) scoreCells.push({ score: `${h}:${a}`, h, a, p });
-      }
-    }
-    ttgBins = ttgBins.map(x => x / Math.max(1e-6, totalMass));
-    scoreCells.forEach(c => { c.p /= Math.max(1e-6, totalMass); c.estSp = Number(clamp(0.88 / Math.max(0.012, c.p), 5.5, 65).toFixed(1)); });
-    scoreCells.sort((x, y) => y.p - x.p);
-    dcH /= totalMass; dcD /= totalMass; dcA /= totalMass;
-    exact1H /= totalMass; exact1A /= totalMass; ttg23 /= totalMass;
-
-    // G-001 + G-008 Prior-anchored fusion + 30-min steam velocity boost
-    const rawTuneH = (tun.aOut ? 0.045 : 0) - (tun.hOut ? 0.045 : 0);
-    const tuneShiftH = 0.08 * Math.tanh(rawTuneH / 0.08);
-    let fH = clamp(0.86 * pH0 + 0.14 * dcH + (fm.rqLine < 0 ? fm.steam30m : -fm.steam30m * 0.4) + tuneShiftH, 0.04, 0.92);
-    let fA = clamp(0.86 * pA0 + 0.14 * dcA + (fm.rqLine > 0 ? fm.steam30m : 0) - tuneShiftH * 0.85, 0.04, 0.92);
-    let fD = Math.max(0.08, 1 - fH - fA);
-    const normS = fH + fD + fA;
-    fH /= normS; fD /= normS; fA /= normS;
-
-    // G-009 Calibrated 1-goal win ("让平") & >=2 goal blowout
-    const cands = [
-      {
-        pool: "足球胜平负", label: `主胜（${fm.homeName}赢）`, sp: fm.spHad[0], prob: fH,
-        shopWords: `${fm.code} 竞彩足球 胜平负 · 买【主胜（${fm.homeName}赢）】`,
-        winRule: `90分钟常规时间（含伤停补时，不含加时）结束，只要 **${fm.homeName}进球比${fm.awayName}多**（如 1:0、2:1），即命中。`
-      },
-      {
-        pool: "足球胜平负", label: `平局（双方打平）`, sp: fm.spHad[1], prob: fD,
-        shopWords: `${fm.code} 竞彩足球 胜平负 · 买【平局】`,
-        winRule: `90分钟结束双方战成平手（如 0:0、1:1、2:2），即命中。`
-      },
-      {
-        pool: "足球胜平负", label: `主负（客队${fm.awayName}赢）`, sp: fm.spHad[2], prob: fA,
-        shopWords: `${fm.code} 竞彩足球 胜平负 · 买【主负（支持客队 ${fm.awayName}赢）】`,
-        winRule: `90分钟结束，只要客队 **${fm.awayName}进球比${fm.homeName}多**（如 0:1、1:2、0:2），即命中。`
-      }
-    ];
-    if (fm.rqLine === -1) {
-      // G-009: ~23% exact 1-goal favorite win protection
-      const pBlowout = Math.max(0.05, fH - exact1H * 1.04);
-      const pExact1 = fH - pBlowout;
-      cands.push({
-        pool: "足球让球(-1)", label: `让球平（${fm.homeName}刚好赢1球）`, sp: fm.spHhad[1], prob: pExact1,
-        shopWords: `${fm.code} 竞彩足球 让球(-1) · 买【让平（${fm.homeName}刚好净胜1球）】`,
-        winRule: `90分钟结束，**${fm.homeName}刚好只比${fm.awayName}多进 1 个球**（如 1:0、2:1、3:2），即命中。`
-      });
-    } else if (fm.rqLine === 1) {
-      const pAwayBlow = Math.max(0.05, fA - exact1A * 1.04);
-      const pAwayExact1 = fA - pAwayBlow;
-      cands.push({
-        pool: "足球让球(+1)", label: `让球负（客队${fm.awayName}净胜2球+）`, sp: fm.spHhad[2], prob: pAwayBlow,
-        shopWords: `${fm.code} 竞彩足球 让球(+1) · 买【让负（${fm.awayName}赢2球及以上）】`,
-        winRule: `90分钟结束，客队 **${fm.awayName}至少净胜 ${fm.homeName} 2 个球**（如 0:2、1:3），即命中。`
-      });
-      cands.push({
-        pool: "足球让球(+1)", label: `让球平（客队${fm.awayName}刚好小胜1球）`, sp: fm.spHhad[1], prob: pAwayExact1,
-        shopWords: `${fm.code} 竞彩足球 让球(+1) · 买【让平（${fm.awayName}刚好赢1球）】`,
-        winRule: `90分钟结束，强队 **${fm.awayName}客场刚好只赢 1 个球**（如 0:1、1:2），即命中。`
-      });
-    }
-    cands.forEach((c,i)=>{
-      c.code=['HAD_H','HAD_D','HAD_A',fm.rqLine===1?'HHAD_A':'HHAD_D','HHAD_D'][i];
-      applyGate(c,i>=3?'ftb_hhad':'ftb_had',fm);
-    });
-    cands.sort(rankPick);
-    let hhadProbs = fm.rqLine === -1 ? [Math.max(0.05, fH - exact1H * 1.04), fH - Math.max(0.05, fH - exact1H * 1.04), fD + fA] : [fH + fD, fA - Math.max(0.05, fA - exact1A * 1.04), Math.max(0.05, fA - exact1A * 1.04)];
-    return { best: cands[0], cands, lamH, lamA, pH0, pD0, pA0, fH, fD, fA, hhadProbs, ttgBins, topScores: scoreCells.slice(0, 6) };
-  }
 
   const LEGACY_KEY = "sporttery_bkt_v40_flagship_state";
   const STORAGE_KEY = "sporttery.llllll.v12";
@@ -3564,249 +3965,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
   /* =========================================================================
    * 7. QUANTITATIVE ENGINE: POWER DE-VIG, PACE GAUSSIAN, G-009 FOUL & JS TREES
    * ========================================================================= */
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const logit = (p) => { const c = clamp(p, 0.005, 0.995); return Math.log(c / (1 - c)); };
-  const sigmoid = (z) => 1 / (1 + Math.exp(-clamp(z, -12, 12)));
 
-  // High-precision normal CDF via Abramowitz & Stegun erf approximation
-  function normCdf(x) {
-    const sign = x < 0 ? -1 : 1;
-    const z = Math.abs(x) / Math.SQRT2;
-    const t = 1 / (1 + 0.3275911 * z);
-    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z);
-    return 0.5 * (1 + sign * y);
-  }
-  function normPdf(x, mu, sigma) {
-    const z = (x - mu) / sigma;
-    return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
-  }
-
-  // G-001 Power De-vigging for 2-way odds (o1, o2) -> [p1, p2]
-  function powerDevig2Way(o1, o2) {
-    const r1 = 1 / Math.max(1.01, o1);
-    const r2 = 1 / Math.max(1.01, o2);
-    if (r1 + r2 <= 1.0001) return [r1 / (r1 + r2), r2 / (r1 + r2)];
-    let lo = 0.5, hi = 4.0;
-    for (let i = 0; i < 28; i++) {
-      const mid = 0.5 * (lo + hi);
-      const s = Math.pow(r1, mid) + Math.pow(r2, mid);
-      if (s > 1) lo = mid; else hi = mid;
-    }
-    const k = 0.5 * (lo + hi);
-    const p1 = Math.pow(r1, k), p2 = Math.pow(r2, k);
-    return [p1 / (p1 + p2), p2 / (p1 + p2)];
-  }
-
-  function evalLgbTree(node, feats) {
-    if (typeof node === "number") return node;
-    return feats[node.f] <= node.th ? evalLgbTree(node.l, feats) : evalLgbTree(node.r, feats);
-  }
-  function evalCatOblivious(tree, feats) {
-    let idx = 0;
-    for (let i = 0; i < tree.splits.length; i++) {
-      if (feats[tree.splits[i].f] > tree.splits[i].th) idx |= (1 << i);
-    }
-    return tree.leaves[idx] || 0;
-  }
-
-  function computeMatchQuant(m) {
-    const tA = state.teams[m.away] || INITIAL_TEAMS.SAS;
-    const tH = state.teams[m.home] || INITIAL_TEAMS.NYK;
-    const tun = state.tuner[m.id] || {};
-
-    const gameMins = m.mins || tH.mins || 48;
-    const isFiba40 = gameMins === 40;
-
-    // Apply raw lineup multipliers + Player-Level EPM net impact & 3PT Variance Expansion!
-    let offA = tA.off, defA = tA.def, paceA = tA.pace;
-    let offH = tH.off, defH = tH.def, paceH = tH.pace;
-    if (tun.aStar) { offA *= 0.935; paceA *= 0.985; }
-    if (tun.aRim)  { defA *= 1.055; }
-    if (tun.aB2b)  { offA *= 0.965; defA *= 1.032; paceA *= 0.975; }
-    if (tun.hStar) { offH *= 0.935; paceH *= 0.985; }
-    if (tun.hRim)  { defH *= 1.055; }
-    if (tun.hB2b)  { offH *= 0.965; defH *= 1.032; paceH *= 0.975; }
-    // Player-level EPM delta (e.g. -6.5 pts/100 poss when MVP late-scratches, split 70% offense / 30% defense)
-    const aEpm = Number(tun.aEpm || 0); // <= 0
-    const hEpm = Number(tun.hEpm || 0); // <= 0
-    offA += aEpm * 0.70; defA -= aEpm * 0.30;
-    offH += hEpm * 0.70; defH -= hEpm * 0.30;
-
-    // Baseline untuned expected points (Dean Oliver additive efficiency vs league avg)
-    const LG_ORTG = isFiba40 ? 112.5 : 113.2;
-    const basePace = 0.5 * (tA.pace + tH.pace);
-    const HCA = isFiba40 ? 2.85 : 2.45;
-    const baseMuH = (basePace / 100) * (tH.off + tA.def - LG_ORTG) + 0.5 * HCA + 0.5 * (m.restDiff || 0);
-    const baseMuA = (basePace / 100) * (tA.off + tH.def - LG_ORTG) - 0.5 * HCA - 0.5 * (m.restDiff || 0);
-
-    // Tuned expected points
-    const livePace = 0.5 * (paceA + paceH);
-    const rawMuH = (livePace / 100) * (offH + defA - LG_ORTG) + 0.5 * HCA + 0.5 * (m.restDiff || 0);
-    const rawMuA = (livePace / 100) * (offA + defH - LG_ORTG) - 0.5 * HCA - 0.5 * (m.restDiff || 0);
-
-    const varMult = tun.highVar ? 1.12 : 1.0;
-    const sigmaMargin = (isFiba40 ? 9.85 : 11.85) * varMult;
-    const sigmaTotal = (isFiba40 ? 12.80 : 15.60) * varMult;
-
-    // 1. G-001 Power De-vigged Sharp Priors
-    const [priorAwayMl, priorHomeMl] = powerDevig2Way(m.sharpMlAway, m.sharpMlHome);
-    const [priorAwayHdcSharp, priorHomeHdcSharp] = powerDevig2Way(m.sharpHdcAway, m.sharpHdcHome);
-    const [priorOverSharp, priorUnderSharp] = powerDevig2Way(m.sharpOver, m.sharpUnder);
-    const [spImpAwayMl, spImpHomeMl] = powerDevig2Way(m.spMlAway, m.spMlHome);
-
-    // 2. Top-10 Clean Residual Features
-    const baseMargin = baseMuH - baseMuA;
-    const baseTot = baseMuH + baseMuA;
-    const gaussHomeWinBase = 1 - normCdf(-baseMargin / sigmaMargin);
-    // OT probability when regulation tie window [-0.9, +0.9] occurs (~4.5% - 6.4% realistic NBA OT rate)
-    const otProb = clamp(normCdf((0.92 - baseMargin) / sigmaMargin) - normCdf((-0.92 - baseMargin) / sigmaMargin), 0.022, 0.075);
-    const otInflatedBaseTot = baseTot + otProb * 23.0;
-    const gaussOverBase = 1 - normCdf((m.sharpTotLine - otInflatedBaseTot) / sigmaTotal);
-
-    // G-002 25% Regressed Elo win prob
-    const regEloH = 1500 + 0.75 * (tH.elo - 1500) + 55;
-    const regEloA = 1500 + 0.75 * (tA.elo - 1500);
-    const eloHomeProb = 1 / (1 + Math.pow(10, (regEloA - regEloH) / 400));
-
-    const b2bDiff = (m.restDiff || 0) + (tun.aB2b ? 1 : 0) - (tun.hB2b ? 1 : 0);
-    const feats = [
-      logit(gaussOverBase) - logit(priorOverSharp),                 // 0: pace_tot_res_logit
-      logit(eloHomeProb) - logit(priorHomeMl),                      // 1: feat_reg_elo_vs_mkt_res
-      priorAwayMl - spImpAwayMl,                                    // 2: feat_book_disp_away (sharp away prob > sporttery away implied)
-      priorHomeHdcSharp - 0.5,                                      // 3: feat_hdc_cover_prob
-      logit(gaussHomeWinBase) - logit(priorHomeMl),                 // 4: gauss_margin_res_logit
-      ((tH.off - tH.def) - (tA.off - tA.def)) / 10.0,               // 5: feat_netrtg15_clean_diff
-      priorHomeMl - spImpHomeMl,                                    // 6: feat_book_disp_home
-      m.sharpTotLine - m.spTotLine,                                 // 7: feat_hilo_line_lag
-      (tH.efg - tA.efg),                                            // 8: feat_reb_efg10_diff
-      b2bDiff                                                       // 9: feat_b2b_fatigue_diff
-    ];
-
-    // 3. Evaluate Native JS Trees (G-008 Convex Residual Pooling)
-    const tb = state.treeBundle || DEFAULT_TREE_BUNDLE;
-    let lgbSum = 0;
-    (tb.lgb_trees || []).forEach(t => { lgbSum += evalLgbTree(t, feats); });
-    const lgbAvg = (tb.lgb_trees && tb.lgb_trees.length) ? lgbSum / tb.lgb_trees.length : 0;
-
-    let catSum = 0;
-    (tb.cat_trees || []).forEach(t => { catSum += evalCatOblivious(t, feats); });
-    const catAvg = (tb.cat_trees && tb.cat_trees.length) ? catSum / tb.cat_trees.length : 0;
-
-    const treeDeltaLogit = (tb.w_lgb || 0.028) * lgbAvg * 3.2 + (tb.w_cat || 0.028) * catAvg * 3.2;
-
-    // Bounded ±8% tanh Lineup Micro-Tuner delta
-    const rawMarginShift = (rawMuH - rawMuA) - baseMargin;
-    const rawProbShift = (1 - normCdf(-(baseMargin + rawMarginShift) / sigmaMargin)) - gaussHomeWinBase;
-    const capBound = (Math.abs(aEpm) > 0.1 || Math.abs(hEpm) > 0.1) ? 0.11 : 0.08;
-    const boundedTunerProbShift = capBound * Math.tanh(rawProbShift / capBound);
-
-    // Final Moneyline True Probabilities (anchored on priorHomeMl + tree residual + bounded tuner + optional external AI blend)
-    let homeWinProb = clamp(sigmoid(tb.w0 * logit(priorHomeMl) + treeDeltaLogit) + boundedTunerProbShift, 0.03, 0.97);
-    if (typeof tun.extHomeProb === "number" && !isNaN(tun.extHomeProb) && tun.extHomeProb > 0 && tun.extHomeProb < 1) {
-      homeWinProb = clamp(0.75 * homeWinProb + 0.25 * tun.extHomeProb, 0.03, 0.97);
-    }
-    const awayWinProb = 1 - homeWinProb;
-
-    // Implied calibrated expected margin center consistent with homeWinProb
-    // Approximate inverse normal around prior margin
-    const sharpImpliedMargin = -m.sharpHdcLine + (priorHomeHdcSharp - 0.5) * 8.2;
-    const fusedMarginMean = 0.58 * sharpImpliedMargin + 0.42 * (baseMargin + rawMarginShift * 0.80) + treeDeltaLogit * 4.2;
-
-    // 4. G-009 Calibrated Point Spread (HDC) Cover Probabilities on Sporttery's actual spHdcLine!
-    // Note: spHdcLine is attached to HOME team (e.g. -6.5 means Home must win by >=7, i.e., margin > 6.5; +3.5 means Home covers if margin > -3.5)
-    const thresholdMargin = -m.spHdcLine;
-    let rawHomeCover = 1 - normCdf((thresholdMargin - fusedMarginMean) / sigmaMargin);
-    // G-009 Adjustment:
-    // (a) Deep favorite tempo protection: if Home lays >= 7.5 pts, late bench clearing reduces cover rate by ~2.1%
-    // (b) Endgame intentional foul push: around -4.5 to -6.5, trailing team fouling slightly boosts 6+ margin by +1.1%
-    let g009Shift = 0;
-    if (m.spHdcLine <= -7.5) g009Shift = -0.021;
-    else if (m.spHdcLine >= 7.5) g009Shift = +0.021;
-    else if (m.spHdcLine >= -6.5 && m.spHdcLine <= -4.5) g009Shift = +0.009;
-    else if (m.spHdcLine >= 4.5 && m.spHdcLine <= 6.5) g009Shift = -0.009;
-    const homeHdcProb = clamp(rawHomeCover + g009Shift, 0.04, 0.96);
-    const awayHdcProb = 1 - homeHdcProb;
-
-    // 5. Total Points (HILO) True Probabilities with OT Tail & Total Oblivious Trees
-    let totTreeSum = 0;
-    const totTrees = tb.tot_cat_trees || DEFAULT_TREE_BUNDLE.tot_cat_trees;
-    totTrees.forEach(t => { totTreeSum += evalCatOblivious(t, feats); });
-    const totDeltaLogit = 0.032 * (totTreeSum / Math.max(1, totTrees.length)) * 2.8;
-
-    const liveTotShift = (rawMuH + rawMuA) - baseTot;
-    // Account for Sporttery line lag vs sharp line (each 1 pt difference ~ 2.55% around median)
-    const lineLagLogit = ((m.sharpTotLine - m.spTotLine) / sigmaTotal) * 1.65;
-    const boundedTotTunerShift = 0.08 * Math.tanh(((liveTotShift / sigmaTotal) * 0.38) / 0.08);
-    const overProb = clamp(sigmoid(logit(priorOverSharp) + lineLagLogit + totDeltaLogit) + boundedTotTunerShift, 0.05, 0.95);
-    const underProb = 1 - overProb;
-    const expectedTotal = (0.62 * m.sharpTotLine + 0.38 * (otInflatedBaseTot + liveTotShift));
-
-    // 6. WNM 12-Interval Winning Margin Calibrated Distribution (G-009 Endgame Intentional Foul Bimodal Adjustment)
-    // Raw normal mass over the 12 buckets (excluding [-0.5, +0.5] tie mass which bifurcates in OT!)
-    let rawBuckets = WNM_BUCKETS.map(b => {
-      let mass = Math.max(0.0005, normCdf((b.hi - fusedMarginMean) / sigmaMargin) - normCdf((b.lo - fusedMarginMean) / sigmaMargin));
-      // G-009 intentional foul shift: ~11% of 1-5 close games get stretched into 6-10 via late free throws, while OT tie mass lands mostly in 1-5 & 6-10
-      return { meta: b, mass };
-    });
-    // Transfer 11% of 1-5 mass into 6-10 for endgame foul stretching + add OT resolution share
-    const awayMassIndices = [0, 1, 2, 3, 4, 5];
-    const homeMassIndices = [6, 7, 8, 9, 10, 11];
-    const foulShiftA = rawBuckets[0].mass * 0.11;
-    rawBuckets[0].mass = rawBuckets[0].mass - foulShiftA + otProb * 0.36;
-    rawBuckets[1].mass = rawBuckets[1].mass + foulShiftA + otProb * 0.14;
-    const foulShiftH = rawBuckets[6].mass * 0.11;
-    rawBuckets[6].mass = rawBuckets[6].mass - foulShiftH + otProb * 0.36;
-    rawBuckets[7].mass = rawBuckets[7].mass + foulShiftH + otProb * 0.14;
-
-    // Normalize Away buckets to sum exactly to awayWinProb, and Home buckets to sum exactly to homeWinProb!
-    const sumA = awayMassIndices.reduce((acc, idx) => acc + rawBuckets[idx].mass, 0);
-    const sumH = homeMassIndices.reduce((acc, idx) => acc + rawBuckets[idx].mass, 0);
-    const wnmList = rawBuckets.map((rb, i) => {
-      const prob = rb.meta.side === "away"
-        ? (rb.mass / Math.max(1e-6, sumA)) * awayWinProb
-        : (rb.mass / Math.max(1e-6, sumH)) * homeWinProb;
-      const sp = rb.meta.side === "away" ? m.wnmSpAway[rb.meta.idx] : m.wnmSpHome[rb.meta.idx];
-      const ev = prob * sp - 1;
-      return {
-        key: rb.meta.key,
-        side: rb.meta.side,
-        label: rb.meta.label,
-        prob,
-        sp,
-        ev
-      };
-    });
-
-    // 7. Collect All Candidate Plays & Find Best Play for Match Verdict
-    const candidates = [
-      { pool: "胜负", code: "MNL_A", label: `客胜 (${tA.short})`, prob: awayWinProb, sp: m.spMlAway, singleOk: m.singleAll },
-      { pool: "胜负", code: "MNL_H", label: `主胜 (${tH.short})`, prob: homeWinProb, sp: m.spMlHome, singleOk: m.singleAll },
-      { pool: "让分", code: "HDC_A", label: `让分主负 (客${m.spHdcLine > 0 ? "-" + m.spHdcLine : "+" + Math.abs(m.spHdcLine)})`, prob: awayHdcProb, sp: m.spHdcAway, singleOk: m.singleAll },
-      { pool: "让分", code: "HDC_H", label: `让分主胜 (主${m.spHdcLine > 0 ? "+" + m.spHdcLine : m.spHdcLine})`, prob: homeHdcProb, sp: m.spHdcHome, singleOk: m.singleAll },
-      { pool: "大小分", code: "HILO_O", label: `大分 (>${m.spTotLine})`, prob: overProb, sp: m.spOver, singleOk: m.singleAll },
-      { pool: "大小分", code: "HILO_U", label: `小分 (<${m.spTotLine})`, prob: underProb, sp: m.spUnder, singleOk: m.singleAll }
-    ];
-    wnmList.forEach(w => {
-      if (w.prob >= 0.085) { // G-004 filter extreme tiny tail slices from main recommendations
-        candidates.push({ pool: "胜分差", code: "WNM_" + w.key, label: `胜分差·${w.label}`, prob: w.prob, sp: w.sp, singleOk: true });
-      }
-    });
-    candidates.forEach(c=>applyGate(c,c.pool==='让分'?'bkt_hdc':c.pool==='胜负'?'bkt_ml':'',m));
-    const sortedMain=candidates.filter(c=>c.pool!=='胜分差').sort(rankPick);
-    const bestAll=candidates.slice().sort(rankPick)[0];
-    const bestPrimary=sortedMain[0].passes?sortedMain[0]:bestAll;
-
-    return {
-      tA, tH, gameMins, isFiba40, sigmaTotal, livePace,
-      expAwayPts: expectedTotal * 0.5 - fusedMarginMean * 0.5,
-      expHomePts: expectedTotal * 0.5 + fusedMarginMean * 0.5,
-      fusedMarginMean, expectedTotal, sigmaMargin, otProb,
-      priorAwayMl, priorHomeMl, priorAwayHdcSharp, priorHomeHdcSharp, priorOverSharp, priorUnderSharp,
-      awayWinProb, homeWinProb, awayHdcProb, homeHdcProb, overProb, underProb,
-      boundedTunerProbShift, treeDeltaLogit, feats,
-      wnmList, candidates, bestPrimary
-    };
-  }
 
   /* =========================================================================
    * 8. AURORA + DOWNWARD SPRING DRAWER CONTROLLER & INLINE JARGON HANDLER
@@ -3922,7 +4081,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
 
     const steps = [
       { title: "1. 同步/粘贴即时SP", desc: "打开工具箱粘贴当日体彩篮彩SP与外围盘，激活滞后差。", act: "toolbox" },
-      { title: "2. 一键筛正EV好球", desc: "只看净期望 EV > +1.5% 的绿标猎物，无绿标宁可空仓观望。", act: "filterEv" },
+      { title: "2. 一键筛正EV好球", desc: "只看数据与预测一致且达到动态门槛的场次，无绿标宁可空仓观望。", act: "filterEv" },
       { title: "3. 赛前30分核对伤停拨盘", desc: "检视球星轮休或背靠背开关，确认 ±8% 修正后仍为正 EV。", act: "tuner" },
       { title: "4. 组早晚错峰单关2串1", desc: "锁定第二腿为晚场官方单关场，严格按 2% 平注出票。", act: "parlay" },
       { title: "5. 首腿红锁利 & 完场进化", desc: "首腿红单后用对冲器锁利；完场步进比分进化球队效率。", act: "ledger" }
@@ -4057,7 +4216,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
         <div class="match-item ${isSel ? "aurora-active" : ""}" data-mid="${m.id}">
           <div class="match-top">
             <span><strong class="mono-num" style="color:var(--text-main);">${m.code}</strong> · ${m.league} · ${formattedFixture(m)} · ${fixtureTag(m)}</span>
-            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dg-badge ${m.singleAll ? "" : "dg-wnm-only"}">${m.noPrice?"待确认":m.singleAll ? "单关" : "核对单关"}</span><button type="button" class="btn btn-sm btn-cart-pick ${(state.multiCart && state.multiCart['BKT:' + m.id]) ? 'picked' : ''}" ${m.closed||m.noPrice?"disabled":""} data-cart-toggle="BKT:${m.id}" style="min-height:34px;padding:4px 8px;font-size:12px;">${(state.multiCart && state.multiCart['BKT:' + m.id]) ? "已选" : "+合买"}</button></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dg-badge ${m.singleAll ? "" : "dg-wnm-only"}">${m.noPrice?"待确认":m.singleAll ? "单关" : "核对单关"}</span><button type="button" class="btn btn-sm btn-cart-pick ${(state.multiCart && state.multiCart['BKT:' + m.id]) ? 'picked' : ''}" ${!isPos||m.closed||m.noPrice?"disabled":""} data-cart-toggle="BKT:${m.id}" style="min-height:34px;padding:4px 8px;font-size:12px;">${(state.multiCart && state.multiCart['BKT:' + m.id]) ? "已选" : "+合买"}</button></span>
           </div>
           <div class="match-teams">
             <span><span class="role-tag role-away">客</span>${q.tA.short} <small class="mono-num" style="color:var(--text-dim);font-weight:500;">${q.tA.rec}</small></span>
@@ -4065,10 +4224,10 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
             <span><small class="mono-num" style="color:var(--text-dim);font-weight:500;">${q.tH.rec}</small> ${q.tH.short} <span class="role-tag role-home" style="margin-left:3px;margin-right:0;">主</span></span>
           </div>
           <div class="match-verdict-row">
-            <span class="mono-num" style="color:var(--text-dim);font-size:11px;">${m.conflict?"盘口待核对":m.noPrice?"暂缺有效盘口":`主队 ${m.spHdcLine > 0 ? "+" + m.spHdcLine : m.spHdcLine} · 总 ${m.spTotLine}`}</span>
+            <span class="mono-num" style="color:var(--text-dim);font-size:11px;">${m.conflict?"盘口待核对":m.noPrice?"暂缺有效盘口":`主队 ${m.spHdcLine > 0 ? "+" + m.spHdcLine : m.spHdcLine||"—"} · 总 ${m.spTotLine||"—"}`}</span>
             ${isPos
               ? `<span class="rec-green">${q.bestPrimary.label} +${(q.bestPrimary.ev * 100).toFixed(1)}%</span>`
-              : `<span class="rec-watch">盘口充分 · 观望</span>`
+              : `<span class="rec-watch">本场 · 观望</span>`
             }
           </div>
         </div>
@@ -4131,7 +4290,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
           <div class="bc-center">
             <div class="bc-proj-lbl">模型预期终场比分</div>
             <div class="bc-proj-score">${Math.round(q.expAwayPts)} : ${Math.round(q.expHomePts)}</div>
-            <div class="bc-proj-sub">预期总分 <span class="mono-num">${q.expectedTotal.toFixed(1)}</span> · 主让 <span class="mono-num">${selMatch.spHdcLine > 0 ? "+" + selMatch.spHdcLine : selMatch.spHdcLine}</span></div>
+            <div class="bc-proj-sub">预期总分 <span class="mono-num">${q.expectedTotal.toFixed(1)}</span> · 主队让分 <span class="mono-num">${selMatch.spHdcLine > 0 ? "+" + selMatch.spHdcLine : selMatch.spHdcLine}</span></div>
           </div>
 
           <div class="bc-team is-right">
@@ -4171,13 +4330,13 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
         <span class="pill-tag" style="background:var(--accent-green-bg);color:var(--accent-green);border-color:rgba(16,185,129,0.4);">净 <span class="jargon" tabindex="0" role="button" data-term="EV">EV</span> +${(bp.ev * 100).toFixed(2)}%</span>
       </div>
       <div style="font-size:12.5px;color:var(--text-main);">
-        <span class="jargon" tabindex="0" role="button" data-term="TRUEPROB">AI真率</span> <strong>${(bp.prob * 100).toFixed(1)}%</strong> 高于体彩盈亏平衡线 <strong>${(bp.breakeven * 100).toFixed(1)}%</strong>（体彩滞后于<span class="jargon" tabindex="0" role="button" data-term="SHARP">基准美盘/欧赔</span>）；按 2% 固定<span class="jargon" tabindex="0" role="button" data-term="FLAT">平注</span>建议投 <strong>¥${stake}</strong>（预计中奖返还 ¥${(stake * bp.sp).toFixed(1)}）。
+        <span class="jargon" tabindex="0" role="button" data-term="TRUEPROB">AI真率</span> <strong>${(bp.prob * 100).toFixed(1)}%</strong> 高于体彩盈亏平衡线 <strong>${(bp.breakeven * 100).toFixed(1)}%</strong>；按 2% 固定<span class="jargon" tabindex="0" role="button" data-term="FLAT">平注</span>建议投 <strong>¥${stake}</strong>（预计中奖返还 ¥${(stake * bp.sp).toFixed(1)}）。
       </div>
     ` : `
-      <div style="font-weight:800;font-size:13.5px;color:var(--text-main);margin-bottom:3px;">AI 一句话实战结论：本场体彩抽水后暂无显著正 EV 漏洞，建议【空仓观望】或仅作娱乐轻看</div>
-      <div style="font-size:12px;color:var(--text-muted);">
-        当前相对最优项为【${bp.pool} · ${bp.label} @${bp.sp.toFixed(2)}】（AI真率 ${(bp.prob * 100).toFixed(1)}%，净 EV ${(bp.ev * 100).toFixed(2)}%），未达 +1.5% 静态出手锁（G-010），可在下方手改临场体彩店最新 SP 后再测。
-      </div>
+      <div>观望 · ${bp.reason}</div>
+
+
+
     `;
 
     // 4 KPIs
@@ -4223,14 +4382,14 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
           <span style="font-size:11px;color:var(--text-muted);">含加时直胜负</span>
         </div>
         <div class="outcome-grid">
-          <div class="outcome-cell ${evMlA >= 0.015 ? "pos-ev" : ""}">
+          <div class="outcome-cell ${isGood&&bp.code==='MNL_A' ? "pos-ev" : ""}">
             <div class="oc-name">[客] ${q.tA.short} 胜</div>
             <div class="oc-sp">${selMatch.spMlAway.toFixed(2)}</div>
             <div class="oc-prob">真率 ${(q.awayWinProb * 100).toFixed(1)}%</div>
             <div style="font-size:10px;color:var(--text-dim);">外围去水 ${(q.priorAwayMl * 100).toFixed(1)}%</div>
             <div class="oc-ev">${fmtEv(evMlA)}</div>
           </div>
-          <div class="outcome-cell ${evMlH >= 0.015 ? "pos-ev" : ""}">
+          <div class="outcome-cell ${isGood&&bp.code==='MNL_H' ? "pos-ev" : ""}">
             <div class="oc-name">[主] ${q.tH.short} 胜</div>
             <div class="oc-sp">${selMatch.spMlHome.toFixed(2)}</div>
             <div class="oc-prob">真率 ${(q.homeWinProb * 100).toFixed(1)}%</div>
@@ -4249,14 +4408,14 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
           </span>
         </div>
         <div class="outcome-grid">
-          <div class="outcome-cell ${evHdcA >= 0.015 ? "pos-ev" : ""}">
+          <div class="outcome-cell ${isGood&&bp.code==='HDC_A' ? "pos-ev" : ""}">
             <div class="oc-name">让分主负 (客赢盘)</div>
             <div class="oc-sp">${selMatch.spHdcAway.toFixed(2)}</div>
             <div class="oc-prob">真率 ${(q.awayHdcProb * 100).toFixed(1)}%</div>
             <div style="font-size:10px;color:var(--text-dim);">盈亏线 ${(100 / selMatch.spHdcAway).toFixed(1)}%</div>
             <div class="oc-ev">${fmtEv(evHdcA)}</div>
           </div>
-          <div class="outcome-cell ${evHdcH >= 0.015 ? "pos-ev" : ""}">
+          <div class="outcome-cell ${isGood&&bp.code==='HDC_H' ? "pos-ev" : ""}">
             <div class="oc-name">让分主胜 (主赢盘)</div>
             <div class="oc-sp">${selMatch.spHdcHome.toFixed(2)}</div>
             <div class="oc-prob">真率 ${(q.homeHdcProb * 100).toFixed(1)}%</div>
@@ -4275,14 +4434,14 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
           </span>
         </div>
         <div class="outcome-grid">
-          <div class="outcome-cell ${evOver >= 0.015 ? "pos-ev" : ""}">
+          <div class="outcome-cell ${isGood&&bp.code==='HILO_O' ? "pos-ev" : ""}">
             <div class="oc-name">大分 (&gt;${selMatch.spTotLine})</div>
             <div class="oc-sp">${selMatch.spOver.toFixed(2)}</div>
             <div class="oc-prob">真率 ${(q.overProb * 100).toFixed(1)}%</div>
             <div style="font-size:10px;color:var(--text-dim);">外围大分 ${(q.priorOverSharp * 100).toFixed(1)}%</div>
             <div class="oc-ev">${fmtEv(evOver)}</div>
           </div>
-          <div class="outcome-cell ${evUnder >= 0.015 ? "pos-ev" : ""}">
+          <div class="outcome-cell ${isGood&&bp.code==='HILO_U' ? "pos-ev" : ""}">
             <div class="oc-name">小分 (&lt;${selMatch.spTotLine})</div>
             <div class="oc-sp">${selMatch.spUnder.toFixed(2)}</div>
             <div class="oc-prob">真率 ${(q.underProb * 100).toFixed(1)}%</div>
@@ -4299,8 +4458,9 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     const topProbKeys = q.wnmList.slice().sort((a, b) => b.prob - a.prob).slice(0, 2).map(x => x.key);
 
     const renderWnmRow = (arr) => arr.map(w => {
-      const isEv = w.ev > 0 && w.prob >= 0.07;
-      const isSweet = topProbKeys.includes(w.key);
+      const isEv = isGood&&bp.code==='WNM_'+w.key;
+      const isSweet = isEv;
+
       return `
         <div class="wnm-cell ${isEv ? "pos-ev" : (isSweet ? "sweet" : "")}">
           <div style="color:var(--text-muted);font-weight:600;">${w.label}</div>
@@ -4486,34 +4646,29 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     const applyBtn = document.getElementById("btnApplyLiveOdds");
     if (applyBtn) {
       applyBtn.onclick = (ev) => {
-        selMatch.spMlAway = Math.max(1.01, Number(document.getElementById("edSpMlA").value) || selMatch.spMlAway);
-        selMatch.spMlHome = Math.max(1.01, Number(document.getElementById("edSpMlH").value) || selMatch.spMlHome);
-        selMatch.spHdcLine = Number(document.getElementById("edSpHdcLine").value) || selMatch.spHdcLine;
-        selMatch.spHdcAway = Math.max(1.01, Number(document.getElementById("edSpHdcA").value) || selMatch.spHdcAway);
-        selMatch.spHdcHome = Math.max(1.01, Number(document.getElementById("edSpHdcH").value) || selMatch.spHdcHome);
-        selMatch.spTotLine = Math.max(120.5, Number(document.getElementById("edSpTotLine").value) || selMatch.spTotLine);
-        selMatch.spOver = Math.max(1.01, Number(document.getElementById("edSpOver").value) || selMatch.spOver);
-        selMatch.spUnder = Math.max(1.01, Number(document.getElementById("edSpUnder").value) || selMatch.spUnder);
-        selMatch.sharpMlAway = Math.max(1.01, Number(document.getElementById("edSharpMlA").value) || selMatch.sharpMlAway);
-        selMatch.sharpMlHome = Math.max(1.01, Number(document.getElementById("edSharpMlH").value) || selMatch.sharpMlHome);
-        selMatch.sharpHdcLine = Number(document.getElementById("edSharpHdcLine").value);
-        if (isNaN(selMatch.sharpHdcLine)) selMatch.sharpHdcLine = selMatch.spHdcLine;
-        selMatch.sharpTotLine = Math.max(110.5, Number(document.getElementById("edSharpTotLine").value) || selMatch.sharpTotLine);
+        const values=['edSpMlA','edSpMlH','edSpHdcLine','edSpHdcA','edSpHdcH','edSpTotLine','edSpOver','edSpUnder','edSharpMlA','edSharpMlH','edSharpHdcLine','edSharpTotLine'].map(id=>Number($id(id).value));
+        if(!values.every(Number.isFinite)||![0,1,3,4,6,7,8,9].every(i=>validSP(values[i]))||!values[2]||!values[10]||values[5]<=0||values[11]<=0)
+          return showToast('试算需要完整的本场赔率及让分、总分。');
+        isolateManual(selMatch,false);
+        [selMatch.spMlAway,selMatch.spMlHome,selMatch.spHdcLine,selMatch.spHdcAway,selMatch.spHdcHome,selMatch.spTotLine,selMatch.spOver,selMatch.spUnder,selMatch.sharpMlAway,selMatch.sharpMlHome,selMatch.sharpHdcLine,selMatch.sharpTotLine]=values;
+        selMatch.available=['MNL_A','MNL_H','HDC_A','HDC_H','HILO_O','HILO_U'];selMatch.noPrice=false;
+
+
         const extRaw = document.getElementById("edExtAiProb").value.trim();
         state.tuner[selMatch.id] = state.tuner[selMatch.id] || {};
         state.tuner[selMatch.id].extHomeProb = extRaw ? clamp(Number(extRaw) / 100, 0.01, 0.99) : null;
         saveState();
         SoundEngine.play("cash");
         spawnRipple(ev, "盘口已刷新");
-        showToast("已更新 " + selMatch.code + " 即时盘口并重算全玩法真率！");
+        showToast("已更新手动试算。自动留单等待云端核对。");
         renderAll();
       };
     }
 
-    if(selMatch.pendingSP&&!selMatch.manual){
-      verdictEl.textContent=selMatch.note;
-      document.getElementById('threePoolsContainer').textContent='胜负、让分与大小分待报价。';
-    }
+    if(!isGood)verdictEl.textContent=watchText(selMatch,bp);
+
+
+
     if(!selMatch.manual&&(selMatch.pendingSP||selMatch.withdrawn||selMatch.quoteSource&&!selMatch.hasRealMargins)){
       document.querySelectorAll('#wnmPoolCard .wnm-cell').forEach(c=>{
         c.className='wnm-cell';
@@ -4522,7 +4677,8 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
       });
     }
     const quickBookBtn = document.getElementById("btnQuickBookBest");
-    if(quickBookBtn&&selMatch.pendingSP&&!selMatch.manual)quickBookBtn.disabled=true;
+    if(quickBookBtn)quickBookBtn.disabled=!isGood;
+    hideUnverifiedScore(selMatch,false);
     if (quickBookBtn) {
       quickBookBtn.onclick = (ev) => {
         bookTicketToLedger(`${selMatch.code} ${q.tA.short}vs${q.tH.short} ${bp.pool}·${bp.label}`, bp.sp, bp.prob, stake, ev,[legSnapshot(selMatch,bp)]);
@@ -4551,7 +4707,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
       .sort((a,b)=>kick(a).localeCompare(kick(b))).map((m,orderIdx)=>{
         const ft=!!m.homeName;
         const q=ft?{...computeFootballPickSummary(m),tA:{short:m.homeName},tH:{short:m.awayName}}:computeMatchQuant(m);
-        const poolLegs=(ft?q.cands:q.candidates).filter(c=>c.prob>=.14&&c.ev>-.04&&(!m.available||m.available.includes(c.code))&&(c.gate===.045||c.passes));
+        const poolLegs=(ft?q.cands:q.candidates).filter(c=>c.passes);
         return {m,q,orderIdx,poolLegs};
       });
 
@@ -4734,6 +4890,11 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     if (btnInplay) btnInplay.className = "btn " + (state.hedgeMode === "inplay" ? "btn-cyan" : "");
 
     const outEl = document.getElementById("hedgeResultContainer");
+    if(state.hedgeMode!=='direct'&&(
+       (state.hedgeMode==='wnm'&&!m.hasRealMargins)||
+       (!m.manual&&!m.isCustom&&(dataIssue(m,false,Date.now())||!confirmedMarkets.has(m))))){
+      outEl.textContent='观望 · 缺少可核对的本场数据，可使用手动对冲计算。';return;
+    }
     if (state.hedgeMode === "direct") {
       // Equal profit hedge stake: potPayout - S1 - H = H*revSp - S1 - H  => H = potPayout / revSp
       const hEqual = Math.max(2, Math.round((potPayout / revSp) / 2) * 2);
@@ -4965,6 +5126,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
    * 12. TAB 4: SELF-EVOLVING LEDGER, G-003 BERNOULLI Z-AUDIT & ONLINE LEARNING
    * ========================================================================= */
   function bookTicketToLedger(desc, odds, prob, stake, ev, picks=[]) {
+    if(picks.some(p=>!currentLeg(p)))return showToast('观望或盘口已变化，未自动入账。');
     if (picks.some(x=>x.closed||x.noPrice))return showToast("已截止或未取得赔率，请在复盘室手动补记。");
     const legs=picks.map(lock);updateArchivePendingBadge();
     const dNow = new Date();
@@ -5641,12 +5803,16 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         if(!((f.code!=='未配号'&&text.includes(f.code))||(text.includes(f.homeName)&&text.includes(f.awayName))))continue;
         const had=text.match(/主胜\s*([\d.]+).*?平(?:局)?\s*([\d.]+).*?客胜\s*([\d.]+)/);
         if(had&&had.slice(1).every(n=>Number(n)>1)){
-          f.spHad=had.slice(1).map(Number);f.manual=true;f.noPrice=false;f.available=['HAD_H','HAD_D','HAD_A'];updated++;
+          isolateManual(f,true);
+          f.spHad=had.slice(1).map(Number);f.sharpHad=f.spHad.slice();f.manual=true;f.noPrice=false;f.available=['HAD_H','HAD_D','HAD_A'];updated++;
         }
       }
     state.matches.forEach(m => {
       const tA = state.teams[m.away], tH = state.teams[m.home];
       if (m.code!=='未配号'&&text.includes(m.code) || (text.includes(tA.short) && text.includes(tH.short))) {
+        if(!/(客胜|主胜|让分|大小|外围)/.test(text))return;
+        const prior={...m},cert=confirmedMarkets.get(m);
+        isolateManual(m,false);
         const mlMatch = text.match(/客胜\s*([1-9]\.\d{2})[^\d]+主胜\s*([1-9]\.\d{2})/);
         if (mlMatch) {
           m.spMlAway = Number(mlMatch[1]);
@@ -5680,7 +5846,8 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
             m.noPrice=!m.available.length;
           }
           m.manual=true;updated++;
-        }
+        }else{Object.assign(m,prior);if(cert)confirmedMarkets.set(m,cert);}
+
       }
     });
     }
@@ -5990,23 +6157,20 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       winRule = `不管谁输谁赢，把两队最后得分（含加时）加起来，**总分在 ${maxTot} 分或以下** 就中奖！`;
       exampleScore = `比如打成 101 : 98（加起来 199 分 < ${m.spTotLine}）`;
     } else {
-      shopWords = `${m.code} ${play.label}（单关高赔）`;
-      winRule = `终场比分刚好落在 **${play.label.replace("胜分差·", "")}分** 这个区间内即中奖（所有比赛胜分差都可单买一场）！`;
+      shopWords = `${m.code} ${play.label}`;
+      winRule = `终场比分刚好落在 **${play.label.replace("胜分差·", "")}分** 这个区间内即中奖！`;
       exampleScore = `适合用小钱博高倍回报`;
     }
 
+    exampleScore=play.passes?'预测比分 '+play.projection:'观望';
     // Human reason
     const favName = q.fusedMarginMean >= 0 ? homeName : awayName;
     const absM = Math.abs(q.fusedMarginMean).toFixed(1);
-    let reason = `AI 综合两队近期状态与伤停，算出本场真实实力大约是 **${favName}净胜 ${absM} 分左右**（总分约 ${q.expectedTotal.toFixed(0)} 分）。`;
-    if (play.ev >= 0.015) {
-      reason += `国际市场已经提前调了盘口，但体彩当前赔率（${play.sp.toFixed(2)}倍）还没来得及压低，我们买这一项比保本线多出约 **${((play.prob - play.breakeven) * 100).toFixed(1)}%** 的真实胜算优势！`;
-    } else {
-      reason += `目前体彩店赔率抽水比较重，没有明显的便宜可占，建议这场只看球不花钱。`;
-    }
+    const reason=play.passes?'按当前盘口核对，预测比分为 '+play.projection+'（客队在前），满足该玩法。':'观望 · '+play.reason;
+
 
     const stars = play.ev >= 0.06 ? "⭐⭐⭐⭐⭐ 强烈推荐" : (play.ev >= 0.03 ? "⭐⭐⭐⭐ 值得出手" : (play.ev >= 0.015 ? "⭐⭐⭐ 小有优势" : "建议不买（省钱观望）"));
-    const copyTicketText = `老板好，帮我打一张竞彩篮球：${shopWords}${m.singleAll || play.pool === "胜分差" ? "（单关）" : ""}，投 ${stake} 元，谢谢！`;
+    const copyTicketText = `老板好，帮我打一张竞彩篮球：${shopWords}${play.singleOk ? "（单关）" : ""}，投 ${stake} 元，谢谢！`;
 
     return { shopWords, winRule, exampleScore, reason, stars, stake, payout, netWin, copyTicketText };
   }
@@ -6083,7 +6247,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         <div class="match-item is-ftb-row ${isSel ? "aurora-active" : ""}" data-ftb-id="${fm.id}">
           <div class="match-top">
             <span><strong class="mono-num" style="color:var(--text-main);">${fm.code}</strong> · ${fm.league} · ${formattedFixture(fm)} · ${fixtureTag(fm)}</span>
-            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dg-badge ${fm.singleAll ? "" : "dg-wnm-only"}">${fm.noPrice?"待确认":fm.singleAll ? "单关" : "核对单关"}</span><button type="button" class="btn btn-sm btn-cart-pick ${(state.multiCart && state.multiCart['FTB:' + fm.id]) ? 'picked' : ''}" ${fm.closed||fm.noPrice?"disabled":""} data-cart-toggle="FTB:${fm.id}" style="min-height:34px;padding:4px 8px;font-size:12px;">${(state.multiCart && state.multiCart['FTB:' + fm.id]) ? "已选" : "+合买"}</button></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dg-badge ${fm.singleAll ? "" : "dg-wnm-only"}">${fm.noPrice?"待确认":fm.singleAll ? "单关" : "核对单关"}</span><button type="button" class="btn btn-sm btn-cart-pick ${(state.multiCart && state.multiCart['FTB:' + fm.id]) ? 'picked' : ''}" ${!isPos||fm.closed||fm.noPrice?"disabled":""} data-cart-toggle="FTB:${fm.id}" style="min-height:34px;padding:4px 8px;font-size:12px;">${(state.multiCart && state.multiCart['FTB:' + fm.id]) ? "已选" : "+合买"}</button></span>
           </div>
           <div class="match-teams">
             <span><span class="role-tag role-ftb-home">主</span>${fm.homeName}</span>
@@ -6094,7 +6258,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
             <span class="mono-num" style="color:var(--text-dim);font-size:11px;">${fm.conflict?"盘口待核对":onlyHandicap(fm)?"让球 "+signedLine(fm.rqLine)+" · "+fm.spHhad.join(" / "):fm.noPrice?"暂缺有效盘口":"SP "+fm.spHad.map(v => v.toFixed(2)).join(" / ")}</span>
             ${isPos
               ? `<span class="rec-green">${fq.best.label} +${(fq.best.ev * 100).toFixed(1)}%</span>`
-              : `<span class="rec-watch">盘口均衡 · 观望</span>`
+              : `<span class="rec-watch">本场 · 观望</span>`
             }
           </div>
         </div>
@@ -6187,21 +6351,21 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       bookTicketToLedger(`${sel.code} ${sel.homeName}vs${sel.awayName} ${bp.label}`, bp.sp, bp.prob, stake, ev,[legSnapshot(sel,bp)]);
     };
 
-    const copyTxt = `老板好，帮我打一张${bp.shopWords}${sel.singleAll ? "（单关）" : ""}，投 ${stake} 元，谢谢！`;
+    const copyTxt = `老板好，帮我打一张${bp.shopWords}${bp.singleOk ? "（单关）" : ""}，投 ${stake} 元，谢谢！`;
     document.getElementById("humanPlainMatchCard").innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <span style="font-size:15px;font-weight:700;color:${isBuy ? "var(--text-main)" : "var(--text-muted)"};">
             ${isBuy ? "实盘出票报单凭证" : "本场建议空仓观望（赔率水位偏紧）"}
           </span>
-          ${isBuy ? buildEdgeMeterHtml(bp.ev) : '<span class="stamp-parlay">未达 +1.5% 出手阈值</span>'}
+          ${isBuy ? buildEdgeMeterHtml(bp.ev) : '<span class="stamp-parlay">观望</span>'}
         </div>
         <span style="font-size:11.5px;color:var(--text-muted);">按 2% 平注基准核算</span>
       </div>
 
       <div class="ticket-callout-box" style="margin-bottom:10px;">
-        <div class="ticket-eyebrow">${isBuy ? "体彩店直接这样报单" : "盘口参考方向（建议仅观赛不投注）"}</div>
-        <div class="ticket-shop-phrase">${isBuy ? `${bp.shopWords} · 投 ${stake} 元` : `${bp.shopWords}（当前体彩抽水偏深，优先选择左侧带正期望标记场次）`}</div>
+        <div class="ticket-eyebrow">${isBuy ? "体彩店直接这样报单" : "观望"}</div>
+        <div class="ticket-shop-phrase">${isBuy ? `${bp.shopWords} · 投 ${stake} 元` : "观望"}</div>
       </div>
 
       <div class="ticket-metrics-3col" style="margin-bottom:10px;">
@@ -6226,7 +6390,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         </div>
         <div class="human-step-box">
           <div style="font-weight:700;font-size:12px;color:var(--text-main);margin-bottom:3px;">量化定价依据</div>
-          <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">Dixon-Coles 泊松分布融合外围去水先验测算真率 <strong style="color:var(--text-main);">${(bp.prob * 100).toFixed(1)}%</strong>，净期望优势 <strong class="mono-num" style="color:${bp.ev >= 0 ? "var(--accent-green)" : "var(--text-muted)"};">${bp.ev >= 0 ? "+" : ""}${(bp.ev * 100).toFixed(1)}%</strong>。</div>
+          <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">Dixon-Coles 泊松分布融合本次报价去水先验测算真率 <strong style="color:var(--text-main);">${(bp.prob * 100).toFixed(1)}%</strong>，净期望优势 <strong class="mono-num" style="color:${bp.ev >= 0 ? "var(--accent-green)" : "var(--text-muted)"};">${bp.ev >= 0 ? "+" : ""}${(bp.ev * 100).toFixed(1)}%</strong>。</div>
         </div>
       </div>
 
@@ -6241,15 +6405,10 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       </div>
     `;
     const quoteOnly=onlyHandicap(sel),awaiting=sel.pendingSP&&!sel.manual;
-    if(quoteOnly||awaiting){
-      const card=document.getElementById('humanPlainMatchCard');
-      for(const node of [...card.children].slice(0,-1))node.style.display='none';
-      const summary=document.createElement('div');
-      summary.className='ticket-callout-box';
-      summary.textContent=awaiting?sel.note:'主队让球 '+signedLine(sel.rqLine)+' · '+sel.spHhad.map(n=>n.toFixed(2)).join(' / ')+'。暂缺胜平负报价，仅展示让球赔率。';
-      card.prepend(summary);
-      document.getElementById('btnQuickBookFtb').disabled=true;
-    }
+    document.getElementById('btnQuickBookFtb').disabled=!isBuy;
+    if(!isBuy)watchCard($id('humanPlainMatchCard'),sel,bp);
+
+
     const setFtbStar = (hO, aO) => {
       state.ftbTuner = state.ftbTuner || {};
       state.ftbTuner[sel.id] = { hOut: hO, aOut: aO };
@@ -6259,11 +6418,11 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     document.getElementById("btnFtbHomeOut").onclick = () => setFtbStar(!tun.hOut, false);
     document.getElementById("btnFtbAwayOut").onclick = () => setFtbStar(false, !tun.aOut);
     const cpFtb = document.getElementById("btnFtbCopyTicket");
-    if (cpFtb) cpFtb.onclick = (ev) => { copyTextSafe(copyTxt); SoundEngine.play("cash"); spawnRipple(ev, "已复制口令"); showToast("已复制竞彩足球报单口令"); };
+    if (cpFtb) cpFtb.onclick = (ev) => { if(!stillApproved(sel,bp))return;copyTextSafe(copyTxt); SoundEngine.play("cash"); spawnRipple(ev, "已复制口令"); showToast("已复制竞彩足球报单口令"); };
 
     document.getElementById("matchVerdictCard").innerHTML = `<strong>量化结论：${bp.pool} · ${bp.label} @${bp.sp.toFixed(2)}</strong>（模型真率 ${(bp.prob * 100).toFixed(1)}% vs 盈亏线 ${(bp.breakeven * 100).toFixed(1)}%，净 EV ${(bp.ev * 100).toFixed(2)}%）`;
-    if(awaiting)document.getElementById('matchVerdictCard').textContent=sel.note;
-    else if(quoteOnly)document.getElementById('matchVerdictCard').textContent='仅有让球报价，胜平负待更新，不自动留单。';
+    if(!isBuy)$id('matchVerdictCard').textContent=watchText(sel,bp);
+
     document.getElementById("matchKpiStrip").innerHTML = `
       <div class="kpi-box"><div class="kpi-label">主 / 客期望进球 (λ)</div><div class="kpi-val" style="color:var(--accent-green);">${fq.lamH.toFixed(2)} : ${fq.lamA.toFixed(2)}</div></div>
       <div class="kpi-box"><div class="kpi-label">胜 / 平 / 负 融合真率</div><div class="kpi-val" style="font-size:14px;">${pH}% / ${pD}% / ${pA}%</div></div>
@@ -6277,7 +6436,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
           ${[["主胜", sel.spHad[0], fq.fH], ["平局", sel.spHad[1], fq.fD], ["客胜", sel.spHad[2], fq.fA]].map(([n, sp, pr]) => {
             if(sel.available&&!sel.available.includes('HAD_H'))return `<div class="outcome-cell"><div class="oc-name">${n}</div><div class="oc-sp">—</div></div>`;
               const ev = pr * sp - 1;
-            return `<div class="outcome-cell ${ev >= 0.015 ? "pos-ev" : ""}"><div class="oc-name">${n}</div><div class="oc-sp">${sp.toFixed(2)}</div><div class="oc-prob">${(pr * 100).toFixed(1)}%</div><div class="oc-ev">${ev >= 0 ? `<span class="ev-plus">+${(ev * 100).toFixed(1)}%</span>` : `<span class="ev-minus">${(ev * 100).toFixed(1)}%</span>`}</div></div>`;
+            return `<div class="outcome-cell ${isBuy&&bp.code.split('_')[0]==='HAD'&&bp.sp===sp&&Math.abs(bp.rawProb-pr)<1e-8 ? "pos-ev" : ""}"><div class="oc-name">${n}</div><div class="oc-sp">${sp.toFixed(2)}</div><div class="oc-prob">${(pr * 100).toFixed(1)}%</div><div class="oc-ev">${ev >= 0 ? `<span class="ev-plus">+${(ev * 100).toFixed(1)}%</span>` : `<span class="ev-minus">${(ev * 100).toFixed(1)}%</span>`}</div></div>`;
           }).join("")}
         </div>
       </div>
@@ -6288,23 +6447,24 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
             if(sel.available&&!sel.available.includes('HHAD_H'))return `<div class="outcome-cell"><div class="oc-name">${n}</div><div class="oc-sp">—</div></div>`;
               if(quoteOnly||Math.abs(sel.rqLine)>1)return `<div class="outcome-cell"><div class="oc-name">${n}</div><div class="oc-sp">${sp.toFixed(2)}</div></div>`;
               const ev = pr * sp - 1;
-            return `<div class="outcome-cell ${ev >= 0.015 ? "pos-ev" : ""}"><div class="oc-name">${n}</div><div class="oc-sp">${sp.toFixed(2)}</div><div class="oc-prob">${(pr * 100).toFixed(1)}%</div><div class="oc-ev">${ev >= 0 ? `<span class="ev-plus">+${(ev * 100).toFixed(1)}%</span>` : `<span class="ev-minus">${(ev * 100).toFixed(1)}%</span>`}</div></div>`;
+            return `<div class="outcome-cell ${isBuy&&bp.code.split('_')[0]==='HHAD'&&bp.sp===sp&&Math.abs(bp.rawProb-pr)<1e-8 ? "pos-ev" : ""}"><div class="oc-name">${n}</div><div class="oc-sp">${sp.toFixed(2)}</div><div class="oc-prob">${(pr * 100).toFixed(1)}%</div><div class="oc-ev">${ev >= 0 ? `<span class="ev-plus">+${(ev * 100).toFixed(1)}%</span>` : `<span class="ev-minus">${(ev * 100).toFixed(1)}%</span>`}</div></div>`;
           }).join("")}
         </div>
       </div>
       <div class="pool-card">
-        <div class="pool-header"><span>高频比分 (CRS · 单关)</span><span style="font-size:11px;color:var(--text-muted);">Top 6 甜点</span></div>
+        <div class="pool-header"><span>比分模型分布</span><span style="font-size:11px;color:var(--text-muted);">前 6 项</span></div>
         <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;">
-          ${fq.topScores.map(sc => `<div class="wnm-cell sweet"><div class="mono-num" style="font-weight:700;color:var(--text-main);">${sc.score}</div><div class="mono-num" style="color:var(--text-muted);">${(sc.p * 100).toFixed(1)}%</div><div class="mono-num" style="font-size:10px;color:var(--text-dim);">~@${sc.estSp}</div></div>`).join("")}
+          ${fq.topScores.map(sc => `<div class="wnm-cell"><div class="mono-num" style="font-weight:700;color:var(--text-main);">${sc.score}</div><div class="mono-num" style="color:var(--text-muted);">${(sc.p * 100).toFixed(1)}%</div><div class="mono-num" style="font-size:10px;color:var(--text-dim);">模型概率</div></div>`).join("")}
         </div>
       </div>
     `;
     document.getElementById("wnmPoolCard").innerHTML = `
-      <div class="pool-header"><span>总进球数 0~7+ 分布 (TTG · 官方全单关)</span><span style="font-size:11px;color:var(--text-muted);">2~3 球为核心密度区</span></div>
+      <div class="pool-header"><span>总进球数 0~7+ 分布 (TTG)</span><span style="font-size:11px;color:var(--text-muted);">模型分布</span></div>
       <div class="ttg-8-grid">
         ${fq.ttgBins.map((p, idx) => `<div class="wnm-cell ${(idx === 2 || idx === 3) ? "sweet" : ""}"><div style="color:var(--text-muted);">${idx === 7 ? "7+球" : idx + "球"}</div><div class="mono-num" style="font-weight:700;color:var(--text-main);margin:2px 0;">${(p * 100).toFixed(1)}%</div></div>`).join("")}
       </div>
     `;
+    hideUnverifiedScore(sel,true);
   }
 
   function renderPlainHomeworkAndHumanCard() {
@@ -6324,7 +6484,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         ev: bp.ev, prob: bp.prob, breakeven: bp.breakeven, sp: bp.sp, shopWords: bp.shopWords,
         winRule: bp.winRule.replace(/\*\*/g, ""), stake,
         payout: (stake * bp.sp).toFixed(1), netWin: (stake * (bp.sp - 1)).toFixed(1),
-        copyTicketText: `老板好，帮我打一张${bp.shopWords}${fm.singleAll ? "（单关）" : ""}，投 ${stake} 元，谢谢！`
+        copyTicketText: `老板好，帮我打一张${bp.shopWords}${bp.singleOk ? "（单关）" : ""}，投 ${stake} 元，谢谢！`
       };
     }).sort((a, b) => b.ev - a.ev);
 
@@ -6399,7 +6559,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
             <button type="button" class="btn btn-sm btn-cart-pick ${(state.multiCart && state.multiCart[(isFtb ? "FTB:" : "BKT:") + item.id]) ? "picked" : ""}" data-cart-toggle="${isFtb ? "FTB:" + item.id : "BKT:" + item.id}">
               ${(state.multiCart && state.multiCart[(isFtb ? "FTB:" : "BKT:") + item.id]) ? "已选合买" : "+ 选入合买"}
             </button>
-            <button type="button" class="btn btn-sm btn-ivory" data-copy-ticket="${encodeURIComponent((item.reference?'请先核对编号和赔率。':'')+item.shopWords+' · '+(item.singleOk?'单关':'需同球种串关')+'，'+item.stake+' 元。')}" style="flex:1;">
+            <button type="button" class="btn btn-sm btn-ivory" data-leg-ids="${item.id}" data-copy-ticket="${encodeURIComponent((item.reference?'请先核对编号和赔率。':'')+item.shopWords+' · '+(item.singleOk?'单关':'需同球种串关')+'，'+item.stake+' 元。')}" style="flex:1;">
               ${SVG_COPY} 复制报单口令
             </button>
             <button type="button" class="btn btn-sm" data-enter-detail="${isFtb ? "FTB:" + item.id : "BKT:" + item.id}">
@@ -6428,7 +6588,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
               ${A.shopWords} + ${B.shopWords} · 投 <strong class="mono-num" style="color:var(--text-main);">¥${st}</strong> 预计兑付 <strong class="mono-num" style="color:var(--accent-green);">¥${ret}</strong>
             </div>
           </div>
-          <button type="button" class="btn btn-sm" data-copy-ticket="${encodeURIComponent(cp)}">${SVG_COPY} 复制 2串1</button>
+          <button type="button" class="btn btn-sm" data-leg-ids="${A.id},${B.id}" data-copy-ticket="${encodeURIComponent(cp)}">${SVG_COPY} 复制 2串1</button>
         </div>
       `;
     };
@@ -6456,7 +6616,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
                 </div>
                 <button type="button" class="btn btn-sm" id="btnEnterFullFtbZone">全部 ${ftbScored.length} 场 ${SVG_ARROW}</button>
               </div>
-              ${topFtb.map((it, i) => renderTicketSlipCard(it, i, true)).join("") || '<div style="color:var(--text-muted);padding:12px;">今日足球暂无显著正期望场次，建议空仓观望。</div>'}
+              ${topFtb.map((it, i) => renderTicketSlipCard(it, i, true)).join("") || '<div style="color:var(--text-muted);padding:12px;">今日足球暂无通过全部核对的场次，观望。</div>'}
               ${renderComboStrip(topFtb, true)}
             </div>
 
@@ -6470,7 +6630,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
                 </div>
                 <button type="button" class="btn btn-sm" id="btnEnterFullBktZone">全部 ${bktScored.length} 场 ${SVG_ARROW}</button>
               </div>
-              ${topBkt.map((it, i) => renderTicketSlipCard(it, i, false)).join("") || '<div style="color:var(--text-muted);padding:12px;">今日篮球暂无显著正期望场次，建议空仓观望。</div>'}
+              ${topBkt.map((it, i) => renderTicketSlipCard(it, i, false)).join("") || '<div style="color:var(--text-muted);padding:12px;">今日篮球暂无通过全部核对的场次，观望。</div>'}
               ${renderComboStrip(topBkt, false)}
             </div>
           </div>
@@ -6497,8 +6657,13 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         `;
       }
 
+      if(!visible.length&&mm!=='SPLIT'){
+        const note=document.createElement('div');note.className='ticket-callout-box';
+        note.textContent='观望 · 暂无同时通过数据、比分和玩法核对的场次。';hwEl.append(note);
+      }
       hwEl.querySelectorAll("[data-copy-ticket]").forEach(btn => {
         btn.onclick = (ev) => {
+          if(!btn.dataset.legIds.split(',').every(id=>visible.some(p=>p.id===id&&currentLeg(p))))return showToast('报单已变动，请重新核对。');
           copyTextSafe(decodeURIComponent(btn.getAttribute("data-copy-ticket")));
           SoundEngine.play("cash"); spawnRipple(ev, "口令已复制");
           showToast("报单口令已复制，可直接粘贴微信发送至体彩店");
@@ -6530,7 +6695,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     }
 
     if(!$id('plainHomeworkGrid').querySelector('.ticket-slip')&&mm!=='SPLIT'){
-      $id('plainHomeworkGrid').innerHTML='<p class="ticket-why">本次筛选暂无达到入选线的在售票根。请在下方查看赛程和比分。</p>';
+      $id('plainHomeworkGrid').innerHTML='<p class="ticket-why">观望 · 暂无通过数据、比分和玩法核对的场次。请在下方查看赛程和比分。</p>';
     }
     if (mm === "FTB_ONLY") return;
 
@@ -6549,14 +6714,14 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
             <span style="font-size:15px;font-weight:700;color:${isBuy ? "var(--text-main)" : "var(--text-muted)"};">
               ${isBuy ? "实盘出票报单凭证" : "本场建议空仓观望（盘口定价充分）"}
             </span>
-            ${isBuy ? buildEdgeMeterHtml(bp.ev) : '<span class="stamp-parlay">未达 +1.5% 出手阈值</span>'}
+            ${isBuy ? buildEdgeMeterHtml(bp.ev) : '<span class="stamp-parlay">观望</span>'}
           </div>
           <span style="font-size:11.5px;color:var(--text-muted);">按 2% 平注基准核算</span>
         </div>
 
         <div class="ticket-callout-box" style="margin-bottom:10px;">
-          <div class="ticket-eyebrow">${isBuy ? "体彩店直接这样报单" : "盘口参考方向（建议仅观赛不投注）"}</div>
-          <div class="ticket-shop-phrase">${isBuy ? `${h.shopWords} · 投 ${h.stake} 元` : `${h.shopWords}（当前体彩抽水后无显著正期望，优先选择左侧推荐场次）`}</div>
+          <div class="ticket-eyebrow">${isBuy ? "体彩店直接这样报单" : "观望"}</div>
+          <div class="ticket-shop-phrase">${isBuy ? `${h.shopWords} · 投 ${h.stake} 元` : "观望"}</div>
         </div>
 
         <div class="ticket-metrics-3col" style="margin-bottom:10px;">
@@ -6596,13 +6761,9 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         </div>
       `;
 
-      if(selMatch.pendingSP&&!selMatch.manual){
-        for(const node of [...humanCard.children].slice(0,-1))node.style.display='none';
-        const note=document.createElement('div');
-        note.className='ticket-callout-box';
-        note.textContent=selMatch.code+' · '+selMatch.note;
-        humanCard.prepend(note);
-      }
+      if(!isBuy)watchCard(humanCard,selMatch,bp);
+
+
       const setQuickStar = (aOut, hOut) => {
         state.tuner[selMatch.id] = Object.assign(state.tuner[selMatch.id] || {}, {
           aStar: aOut, hStar: hOut, aEpm: aOut ? -4.5 : 0, hEpm: hOut ? -4.5 : 0
@@ -6617,6 +6778,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       const cpBtn = document.getElementById("btnHumanCopyTicket");
       if (cpBtn) {
         cpBtn.onclick = (ev) => {
+          if(!stillApproved(selMatch,bp))return;
           copyTextSafe(h.copyTicketText);
           SoundEngine.play("cash");
           spawnRipple(ev, "已复制口令");
@@ -6755,12 +6917,9 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
           showToast("请先填一个推送通道暗号或 Key！");
           return;
         }
-        // Build top pick plain-Chinese notification body!
-        const m0 = state.matches[1] || state.matches[0];
-        const q0 = computeMatchQuant(m0);
-        const h0 = describePlayInHumanWords(m0, q0, q0.bestPrimary);
-        const pushTitle = "足篮AI五星漏盘提醒";
-        const pushBody = `跟老板说：${h0.shopWords}，投${h0.stake}元（中奖拿${h0.payout}元）！`;
+        const pushTitle = "足篮工作台 · 通知测试";
+        const pushBody = "消息通道已接通。这是测试通知。";
+
 
         stEl.textContent = " 正在向你的安卓/苹果手机发送实时锁屏弹窗...";
         stEl.style.color = "var(--accent-cyan)";
@@ -7209,11 +7368,13 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
           for(const k of ['gameSignatures','learnedIds','ftbLearnedIds'])state[k]={...state[k],...parsed[k]};
           reconcileBooked();
           if (parsed.treeBundle) state.treeBundle = Object.assign({}, DEFAULT_TREE_BUNDLE, parsed.treeBundle);
+          invalidateSavedMarkets();
           saveState();
           renderAll();
           SoundEngine.play("fanfare");
           setGistMsg("已成功加载云端最新赛程、账本与树权重！", true);
           showToast("Gist 云端数据拉取成功！");
+          pullCloudAndLiveFeeds(false);
         } catch (err) {
           setGistMsg("云端拉取失败 (" + err.message + ")，当前继续使用本地内置数据零中断运行。", false);
           showToast("未能拉取 Gist：" + err.message);
@@ -7348,6 +7509,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       if(x)continue;
       const m=fixtureFor(g);
       if(!m||m.manual||m.isCustom||present.has(m))continue;
+      clearQuote(m,ft);m.fromFeed=true;
       const stopped=g.state==='closed';
       const closed=stopped||m.finished||m.inPlay||g.state==='started'||g.state==='unconfirmed';
       Object.assign(m,{code:cleanText(g.code),saleYmd:g.saleYmd,matchYmd:g.matchYmd,time:cleanText(g.time),
@@ -7366,7 +7528,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     box.className='match-item';box.dataset.boardKey=marketKey(m);
     const title=document.createElement('div'),teams=document.createElement('div'),prices=document.createElement('div');
     title.className='match-top';teams.className='match-teams';prices.className='mono-num';
-    const flag=quoteExpired(m)?'已过期':saleStopped(m)?'已停售':m.conflict?'待核对':m.quoteSource?m.quoteSource:
+    const flag=quoteExpired(m)?'已过期':saleStopped(m)?'已停售':m.conflict?'待核对':m.quoteSource?m.quoteSource+' · 观望':
       m.state==='started'?'已开赛':m.state==='waiting'?'待报价':'状态待确认';
     title.textContent=[m.code,m.league,formattedFixture(m),flag].join(' · ');
     teams.textContent='客 '+m.away+' VS '+m.home+' 主';
@@ -7423,6 +7585,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       const flagged = quoteExpired(match) ? "已过期" : saleStopped(match) ? "已停售" : match.conflict ? "待核对" : "";
       line.dataset.marketKey=marketKey(match);
       line.textContent = [match.code,match.time,teams.join(" VS "),flagged].filter(Boolean).join("  ")+"　"+poolText(match);
+      if(match.analysis?.reason)line.textContent+=' · 观望（'+match.analysis.reason+'）';
       appendOtherSP(line,match);rows.appendChild(line);
     }
     const pending=(cf.marketSchedule||[]).filter(m=>m.saleYmd===day&&['waiting','unconfirmed','started','closed'].includes(m.state));
@@ -7768,45 +7931,24 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     }
     return normKey(t.displayName||t.abbreviation);
   }
-  const ftStats=n=>state.ftbTeams?.[canonTeamCode(n,'FTB')]||{elo:1500,off:1,def:1};
-  function applyGate(c,bucket,fixture) {
-    const g=state.dynamicGates?.[bucket];
-    c.rawProb=c.prob;c.bucket=bucket;c.gate=g?.currentGate||.045;
-    c.prob=clamp(c.rawProb*(g?.confMult||1),0,1);
-    c.breakeven=1/c.sp; c.ev=c.prob*c.sp-1;
-    c.quoted=!fixture.available||fixture.available.includes(c.code);
-    c.passes=c.quoted&&c.ev>=c.gate&&!fixture.closed&&!fixture.noPrice&&!quoteExpired(fixture)&&!saleStopped(fixture);
-    c.singleOk=fixture.singles?fixture.singles.includes(c.code):Boolean(fixture.singleAll||c.code.startsWith('WNM_'));
-  }
-  const rankPick=(a,b)=>Number(b.passes)-Number(a.passes)||Number(b.quoted!==false)-Number(a.quoted!==false)||b.ev-a.ev;
+
+
   function marketRule(m,pick,ft){
-    const [kind,arg]=pick.code.split('_');
-    const key=pick.code.slice(4),b=WNM_BUCKETS.find(i=>i.key===key);
-    const ruleKind=ft?'FTB_'+kind:kind==='WNM'?'BKT_WNM':kind==='HDC'?'BKT_HDC':kind==='HILO'?'BKT_TOT':'BKT_ML';
-    return {ruleKind,pickSide:kind==='WNM'?b.side:({A:'away',H:'home',D:'draw',O:'over',U:'under'})[arg],
-      line:kind==='HDC'?Number(m.spHdcLine):kind==='HHAD'?Number(m.rqLine):kind==='HILO'?Number(m.spTotLine):0,
-      bucket:pick.bucket,margin:kind==='WNM'?key:'',market:pick.code,eventId:m.eventId||'',matchYmd:matchDate(m),matchId:m.id,
+    const rule=scoreRule(pick.code,m),key=rule.margin;
+    return {...rule,projection:pick.projection,passes:pick.passes,
+
+
+      bucket:pick.bucket,margin:key,market:pick.code,eventId:m.eventId||'',matchYmd:matchDate(m),matchId:m.id,
       homeKey:ft?canonTeamCode(m.homeName,'FTB'):m.home,awayKey:ft?canonTeamCode(m.awayName,'FTB'):m.away,
       reference:!m.official&&!m.manual,quoteSource:m.quoteSource,saleYmd:saleDate(m),
-      closed:!!m.closed||saleStopped(m),noPrice:!!m.noPrice||quoteExpired(m)||pick.quoted===false};
+      closed:!!m.closed||saleStopped(m),noPrice:!pick.passes||!!m.noPrice||quoteExpired(m)||pick.quoted===false};
   }
-  function grade(r,l,h) {
-    const ft=r.sport==='FTB', home=ft?l:h,away=ft?h:l,d=home-away;
-    if(![l,h].every(x=>Number.isInteger(x)&&x>=0&&x<=(ft?99:500))||(!ft&&(l===h||!l||!h)))return null;
-    if(r.ruleKind==='BKT_TOT')return l+h===r.line?null:r.pickSide==='over'?l+h>r.line:l+h<r.line;
-    if(r.ruleKind==='BKT_WNM'){const b=WNM_BUCKETS.find(i=>i.key===r.margin);return b?d>b.lo&&d<b.hi:null;}
-    if(!['BKT_HDC','BKT_ML','FTB_HHAD','FTB_HAD'].includes(r.ruleKind))return null;
-    const gap=d+Number(r.line||0);
-    if(!ft&&gap===0)return null;
-    return r.pickSide===(gap===0?'draw':gap>0?'home':'away');
-  }
+
+
   function example(r){
-    const ft=r.sport==='FTB';
-    if(ft)return '';
-    let t=r.ruleKind==='BKT_TOT'?Math.floor(r.line/2):105;
-    for(let k=0;k<100;k++)for(const [a,b] of [[t+k+1,t],[t,t+k+1],[t-k-1,t]])
-      if(grade(r,a,b))return '例如客队 '+a+' 比主队 '+b+'。';
-    return '';
+    return r.projection?'预测比分 '+r.projection+'。':'';
+
+
   }
   function identity(r){return [r.sport,r.matchYmd||r.matchId,r.awayKey,r.homeKey].join('_');}
   function archiveId(r){return ['P',identity(r),r.matchId||r.eventId,r.market,r.line,r.sp].join('_').replace(/[^\w.-]/g,'_');}
@@ -7821,7 +7963,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
   }
   function autoLockTopRecommendations(ftbTop,bktTop){
     ensureArchiveState();const n=state.aiRecArchive.length;
-    for(const it of [...ftbTop,...bktTop])if(it&&!it.closed&&!it.noPrice)lock(it);
+    for(const it of [...ftbTop,...bktTop])if(it?.passes&&!it.closed&&!it.noPrice&&currentLeg(it))lock(it);
     if(n!==state.aiRecArchive.length){saveState();updateArchivePendingBadge();}
   }
   function learnScore(r,l,h) {
@@ -7950,11 +8092,10 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     if(!home||!away||!g.matchYmd||!ft&&(!state.teams[g.homeKey]||!state.teams[g.awayKey]))return null;
     const base={id:String(g.eventId||('SP_'+g.sport+'_'+(g.officialId||g.saleYmd+'_'+g.code?.slice(-3)))).replace(/[^\w-]/g,''),code:'未配号',sport:g.sport,league:cleanText(g.league),
       time:cleanText(g.time),matchYmd:g.matchYmd,venue:'赛程',note:'只有赛程和比分。详情中的模型基准值不可作为官方报价。',singleAll:false,noPrice:true,fromFeed:true};
-    if(ft)m={...base,homeName:home,awayName:away,spHad:[2.4,3.3,3],sharpHad:[2.4,3.3,3],alphaH:1,betaH:1,alphaA:1,betaA:1,steam30m:0,rqLine:-1,spHhad:[3,3.5,2]};
-    else m={...base,away:g.awayKey,home:g.homeKey,restDiff:0,sharpMlAway:1.91,sharpMlHome:1.91,sharpHdcHome:1.91,sharpHdcAway:1.91,
-      sharpOver:1.91,sharpUnder:1.91,sharpTotLine:g.sharpTotLine||224.5,sharpHdcLine:g.sharpHdcLine||0,
-      spMlAway:1.75,spMlHome:1.75,spHdcAway:1.75,spHdcHome:1.75,spTotLine:g.sharpTotLine||224.5,spHdcLine:g.sharpHdcLine||0,
-      spOver:1.75,spUnder:1.75,wnmSpHome:[4,5,6,8,12,20],wnmSpAway:[4,5,6,8,12,20]};
+    m=ft?{...base,homeName:home,awayName:away}:{...base,away:g.awayKey,home:g.homeKey};
+    clearQuote(m,ft);
+
+
     list.push(m);return m;
   }
   const signedLine = n => n>0?'+'+n:String(n);
@@ -7966,51 +8107,105 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     if(onlyHandicap(m))m.noPrice=true;
     if(m.saleEnd&&Date.parse(m.saleEnd)<=Date.now())m.saleClosed=m.closed=true;
     if(missing||quoteExpired(m)){
+      clearQuote(m,!!m.homeName);
       m.noPrice=true;m.available=[];m.singles=[];m.singleAll=false;m.withdrawn=true;
       m.note='上次盘口已过期或本次未返回，等待云端重新确认。';
     }
   }
+  let confirmedSession=false;
+  function invalidateSavedMarkets(){
+    confirmedSession=false;
+    for(const m of [...state.matches,...state.ftbMatches]){
+      if(m.manual||m.isCustom)continue;
+      if(m.quoteSource||m.official||m.fromFeed||m.boardFixture){
+        clearQuote(m,!!m.homeName);
+        m.withdrawn=true;m.note='等待本次云端核对。';
+      }
+    }
+  }
   function installMarket(x){
     const m=fixtureFor(x); if(!m)return;
-    m.pendingSP=false;
-    const snapshot=()=>JSON.stringify(x.sport==='FTB'?[m.spHad,m.rqLine,m.spHhad]:
+    const ft=x.sport==='FTB',a=x.analysis;
+    const snapshot=()=>JSON.stringify(ft?[m.spHad,m.rqLine,m.spHhad]:
       [m.spMlAway,m.spMlHome,m.spHdcLine,m.spHdcAway,m.spHdcHome,m.spTotLine,m.spOver,m.spUnder]);
-    const allowed=[],single=[],before=m.quoteSource&&!m.withdrawn?snapshot():'';
-    const source=cleanText(x.quoteSource||'中国体彩');
-    const take=(pool,values,fields,sides,apply)=>{
-      if(values.length!==sides.length||!values.every(a=>a>1&&Number.isFinite(a)))return;
-      if(fields.length)fields.forEach((k,i)=>m[k]=values[i]);
-      apply?.();
-      for(const side of sides){const key=pool+'_'+side;allowed.push(key);if(x.singles?.includes(pool))single.push(key);}
-    };
-    if(x.sport==='FTB'){
-      take('HAD',[x.spH,x.spD,x.spA],[],'HDA',()=>{m.spHad=[x.spH,x.spD,x.spA];if(m.fromFeed)m.sharpHad=m.spHad.slice()});
-      if(Number.isInteger(x.rqLine)&&x.rqLine)take('HHAD',x.spHhad||[0],[],'HDA',()=>{m.spHhad=x.spHhad;m.rqLine=x.rqLine});
-    }else{
-      take('MNL',[x.spHome,x.spAway],['spMlHome','spMlAway'],'HA');
-      if(x.spHdcLine)take('HDC',[x.spHdcHome,x.spHdcAway],['spHdcHome','spHdcAway'],'HA',()=>m.spHdcLine=x.spHdcLine);
-      if(x.spTotLine)take('HILO',[x.spOver,x.spUnder],['spOver','spUnder'],'OU',()=>m.spTotLine=x.spTotLine);
-    }
-    // Match the guest and home six-bin columns; keep the existing selection model.
-    const margins=x.otherSP?.WNM;
-    m.hasRealMargins=!!margins&&!x.disputedExtras?.includes('WNM')&&['1','0'].every(prefix=>
-      [1,2,3,4,5,6].every(i=>Number.isFinite(margins[prefix+i])&&margins[prefix+i]>1));
-    if(m.hasRealMargins){
-      m.wnmSpAway=[1,2,3,4,5,6].map(i=>margins['1'+i]);
-      m.wnmSpHome=[1,2,3,4,5,6].map(i=>margins['0'+i]);
-    }
-    const current=snapshot();
-    if(before&&current!==before&&!quoteExpired(x)&&!x.conflict)addIntel({id:'line_'+m.id+current,category:'line',title:cleanText(x.code)+' 盘口变化',summary:before+' → '+current,sport:x.sport==='FTB'?'football':'basketball',source});
-    const saleClosed=saleStopped(x), partial=x.sport==='FTB'&&!allowed.includes('HAD_H')&&allowed.includes('HHAD_H');
-    Object.assign(m,{code:cleanText(x.code),time:cleanText(x.time||m.time),matchYmd:x.matchYmd,saleYmd:x.saleYmd,
-      available:allowed,singles:single,singleAll:allowed.length>0&&allowed.length===single.length,manual:false,
-      quoteSource:source,official:source==='中国体彩'&&allowed.length>0,noPrice:!allowed.length||!!x.conflict,
-      saleEnd:x.saleEnd,saleClosed,conflict:!!x.conflict,withdrawn:false,expiresAt:x.expiresAt,
-      note:source+(x.unconfirmedByPrimary?' · 官方列表未返回此场，待核对。':x.conflict?' · 两源数据不一致，待核对。':saleClosed?' · 已停售，仅供复盘。':partial?' · 胜平负未报价，仅展示让球盘。':' · 仅使用已返回玩法。其他栏位为模型参考。')});
-    m.closed=!!(m.finished||m.inPlay||saleClosed||kick(m)<=bjDate().slice(0,16).replace('T',' '));
+    const before=confirmedMarkets.has(m)?snapshot():'';
+    const valid=a?.version===1&&a.stamp===quoteFacts(x);
+    const oldEvent=m.eventId;
+    applyQuote(m,x,valid?a.inputs:null);
+    m.fromFeed=true;m.venue='赛程';m.league=cleanText(x.league);
+    const sides=teamsIn(m,ft);
+    if(valid&&((oldEvent&&a.inputs.eventId&&oldEvent!==a.inputs.eventId)||
+        sides.homeKey!==x.homeKey||sides.awayKey!==x.awayKey))m.conflict=true;
+    if(!m.eventId&&valid&&a.inputs.eventId)m.eventId=a.inputs.eventId;
+    m.saleClosed=saleStopped(x);
+    m.closed=!!(m.finished||m.inPlay||m.saleClosed||kick(m)<=bjDate().slice(0,16).replace('T',' '));
+    if(valid&&!m.conflict)confirmedMarkets.set(m,{snapshot:marketValues(m),audit:a});
+    m.note=cleanText(x.quoteSource)+' · '+(m.conflict?'报价或主客对应有冲突，观望。':m.saleClosed?'已停售，仅供复盘。':
+      !valid?'等待云端重新核对。':a.reason?'观望 · '+a.reason:'比分与当前玩法已核对。');
+    if(before&&snapshot()!==before&&!quoteExpired(x)&&!m.conflict)addIntel({id:'line_'+m.id+snapshot(),category:'line',
+      title:cleanText(x.code)+' 盘口变化',summary:before+' → '+snapshot(),sport:ft?'football':'basketball',source:m.quoteSource});
     expireMarket(m);
     return m;
   }
+  function watchText(m,p){
+    return m.code+' · 观望 · '+(p.reason||'等待核对');
+  }
+  function watchCard(card,m,p){
+    for(const node of [...card.children].slice(0,-1))node.remove();
+    const note=document.createElement('div');
+    note.className='ticket-callout-box';
+    note.textContent=watchText(m,p);
+    card.prepend(note);
+  }
+  function hideUnverifiedScore(m,ft){
+    if(m.manual||m.isCustom)return;
+    const verified=confirmedMarkets.get(m);
+    const unavailable=dataIssue(m,ft,Date.now())||!verified||verified.snapshot!==marketValues(m);
+    if(!unavailable)return;
+    const header=$id('matchDetailHeader');
+    const score=header.querySelector('.bc-proj-score');
+    if(score)score.textContent=m.score||'—';
+    const label=header.querySelector('.bc-proj-lbl');
+    if(label)label.textContent=m.score?'已同步比分':'观望';
+    for(const el of header.querySelectorAll('.bc-proj-sub,.prob-tug-wrap,.bc-team-sub .mono-num'))el.hidden=true;
+    for(const el of header.querySelectorAll('.bc-team-sub'))if(el.querySelector('.role-tag'))el.replaceChildren(el.querySelector('.role-tag'));
+    $id('matchKpiStrip').textContent='数据不足或状态未确认，暂停预测。';
+    const pools=$id('threePoolsContainer');
+    pools.querySelectorAll('.oc-prob,.oc-ev').forEach(el=>el.remove());
+    if(!ft){
+      const available=m.available||[];
+      pools.querySelectorAll('.pool-card').forEach((el,i)=>{
+        if(!available.includes(['MNL_H','HDC_H','HILO_O'][i]))el.textContent=['胜负','让分','大小分'][i]+' · 待报价';
+      });
+    }else{
+      const crs=pools.querySelectorAll('.pool-card')[2];
+      if(crs)crs.textContent='比分预测 · 观望';
+    }
+    $id('wnmPoolCard').textContent=ft?'总进球预测 · 观望':'胜分差预测 · 观望';
+  }
+  function currentLeg(item){
+    if(!item?.matchId||!item.market)return false;
+    const m=(item.sport==='FTB'?state.ftbMatches:state.matches).find(x=>x.id===item.matchId);
+    if(!m)return false;
+    const p=item.sport==='FTB'?computeFootballPickSummary(m).best:computeMatchQuant(m).bestPrimary;
+    if(!p.passes)return false;
+    const rule=scoreRule(p.code,m);
+    return item.market===p.code&&item.sp===p.sp&&item.line===rule.line&&item.matchYmd===m.matchYmd&&
+      item.saleYmd===m.saleYmd&&item.code===m.code&&item.pickSide===rule.pickSide&&item.ruleKind===rule.ruleKind&&
+      item.projection===p.projection&&item.eventId===m.eventId;
+  }
+  function stillApproved(m,p){
+    const ok=currentLeg(legSnapshot(m,p));
+    if(!ok)showToast('已转为观望，请刷新场次。');
+    return ok;
+  }
+  function isolateManual(m,ft){
+    const stop=m.saleClosed||m.closed||m.conflict||saleStopped(m);
+    clearQuote(m,ft);
+    m.manual=true;m.pendingSP=false;m.closed=!!stop;m.note='手动试算，等待云端核对。';
+  }
+
+
   function addIntel(it){
     if(it?.id&&!state.cloudIntel.some(x=>x.id===it.id)){
       state.cloudIntel.unshift({time:bjDate().slice(0,16).replace('T',' '),unread:true,...it});
@@ -8029,10 +8224,13 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       m.eventId=g.eventId;m.time=cleanText(g.time);m.matchYmd=g.matchYmd;
       m.finished=!!g.completed;m.inPlay=g.phase!=='pre';m.closed=m.inPlay||!!m.saleClosed||kick(m)<=bjDate().slice(0,16).replace('T',' ');
       m.score=g.completed||g.phase==='in'?l+':'+h:'';
-      if(!ft&&g.spAway>1&&g.spHome>1&&!m.manual){
-        m.sharpMlAway=g.spAway;m.sharpMlHome=g.spHome;
-        if(g.sharpTotLine>0){m.sharpTotLine=g.sharpTotLine;m.sharpHdcLine=g.sharpHdcLine;}
+      // Calendar and foreground score refreshes must never mutate accepted odds.
+      if(!m.quoteSource&&!m.manual&&!m.isCustom&&!m.boardFixture&&!m.fromFeed){
+        clearQuote(m,ft);m.fromFeed=true;m.code='未配号';m.note='仅赛程，等待云端报价。';
       }
+
+
+
       if(m.score)addIntel({id:'score_'+g.eventId+'_'+g.phase+'_'+g.sa+'_'+g.sh,sport:ft?'football':'basketball',category:'score',
         title:(ft?g.home:g.away)+' '+m.score+' '+(ft?g.away:g.home),summary:g.league+(g.completed?' · 完场':' · 进行中'),source:'ESPN'});
     }
@@ -8130,13 +8328,15 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       for(const g of cf.games||[])ingest(g);
       const present=new Set();
       const quotes=[...(cf.sportteryFootball||[]),...(cf.sportteryBasketball||[])];
+      confirmedSession=false;
       for(const x of quotes)if(x.sport)present.add(installMarket(x));
       installBoard(cf,quotes,present);
       for(const m of [...state.matches,...state.ftbMatches])if(!present.has(m))expireMarket(m,true);
       state.cloudFtbXp=cf.ftbXpCount||0;
       $id('cloudFeedSourceTag').textContent='云端 · '+(cf.beijing_time||cf.updated_at);
+      confirmedSession=cf.decisionVersion===1;
       updateCloudSummary(cf);cloudFetched=true;
-    }catch(err){$id('clockStatusText').textContent='暂时无法读取云端，沿用已存数据';}
+    }catch(err){confirmedSession=false;for(const m of [...state.matches,...state.ftbMatches])confirmedMarkets.delete(m);$id('clockStatusText').textContent='暂时无法读取云端，沿用已存数据';}
     $id('btnCloudPollStatus').classList.toggle('offline',!cloudFetched);
     publishFeedState();
     const result=await pollEspn('',true);
@@ -8393,8 +8593,12 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     Object.keys(state.multiCart).forEach(rk => {
       const entry = state.multiCart[rk];
       if (!entry) return;
-      const resolved = entry.snapshot||resolveCartItemByRef(rk);
-      if(resolved&&[...state.matches,...state.ftbMatches].some(m=>m.id===resolved.matchId&&(m.closed||m.noPrice||quoteExpired(m)||saleStopped(m))))resolved.closed=true;
+      const resolved=entry.snapshot;
+      if(resolved&&!currentLeg(resolved)){
+        if(confirmedSession)delete state.multiCart[rk];
+        return;
+      }
+
       if (resolved) {
         resolved.stake = Math.max(2, Math.round((Number(entry.stake) || resolved.defaultStake) / 2) * 2);
         out.push(resolved);
@@ -8845,6 +9049,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
   // Boot
   const entryMode=state.masterMode;
   loadInitialState();
+  invalidateSavedMarkets();
   try{
     const saved=JSON.parse(sessionStorage.getItem(STORAGE_KEY+".secrets")||"{}");
     state.gistToken=saved.gistToken||"";
