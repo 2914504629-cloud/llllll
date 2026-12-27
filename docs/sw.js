@@ -1,5 +1,5 @@
 // Scope limited to this project. Private requests and live JSON always use the network.
-const key='llllll-desk-12.1';
+const key='llllll-desk-13.0';
 const files=['./','./index.html','./football.html','./basketball.html','./manifest.json',
   './football.webmanifest','./basketball.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 const urls=new Set(files.map(path=>new URL(path,self.registration.scope).href));

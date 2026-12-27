@@ -19,7 +19,7 @@ applyQuote(m,base,input(base));
 assert.deepEqual(m.sharpHad,[7,4.65,1.28]);
 assert.equal(m.steam30m,0);
 assert.equal(m.alphaA,1);
-function candidate(code,ev=.09){return {code,ev,gate:.045,rawProb:.6,passes:false,quoted:true}}
+function candidate(code,ev=.09){return {code,ev,gate:.045,rawProb:.6,prob:.6,breakeven:.55,passes:false,quoted:true}}
 function testDirection(f,code,score,prob,ok,other){
   const c=candidate(code);
   const candidates=other?[c,other]:[c];
@@ -87,4 +87,29 @@ for(const line of [-2,-1,1,2]){
   assert.ok(z.topScores[0].a>z.topScores[0].h);
   if(z.best.passes)assert.equal(grade(scoreRule(z.best.code,fm),...z.projection),true);
 }
-console.log('Decision guard cases passed');
+assert.equal(grade(scoreRule('WNM_H26P',b),55,145),true);
+assert.equal(grade(scoreRule('WNM_A26P',b),140,50),true);
+assert.equal(go({spHdcLine:null}).pick,'');
+for(const damaged of [{spHhad:[]},{rqLine:0},{spD:null},{verifiedPools:['HAD']},{conflict:true}]){
+  const result=evaluate({...base,...damaged},[fg],[{...base,state:'priced'}],{},now,fp);
+  assert.equal(result.pick,'');
+  assert.equal(result.score.length,0);
+}
+const {scoreDistribution}=require('./decision.cjs');
+let n=0;
+for(const line of [-14.5,-2.5,2.5,16.5])for(const total of [161.5,209.5,240.5])
+  for(const h of [.03,.29,.5,.72,.97]){
+    const dist=scoreDistribution(-line,total,12,16,h,line,total);
+    const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8);
+    near(dist.homeWinProb,h);
+    near(dist.awayWinProb,1-h);
+    near(dist.homeHdcProb+dist.awayHdcProb,1);
+    near(dist.overProb+dist.underProb,1);
+    near(dist.margins.slice(0,6).reduce((a,b)=>a+b,0),1-h);
+    near(dist.margins.slice(6).reduce((a,b)=>a+b,0),h);
+    const a=go({spHdcLine:line,spTotLine:total},[{...g,sharpHdcLine:line,sharpTotLine:total,
+      spHome:1/h,spAway:1/(1-h)}]);
+    if(a.pick)assert.equal(grade(a.rule,...a.score),true);
+    n++;
+  }
+console.log('Decision guard cases passed, including',n,'joint grids');

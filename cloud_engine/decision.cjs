@@ -90,13 +90,13 @@
     { key: "A11_15",side: "away", label: "客胜11-15", lo: -15.5, hi: -10.5,idx: 2 },
     { key: "A16_20",side: "away", label: "客胜16-20", lo: -20.5, hi: -15.5,idx: 3 },
     { key: "A21_25",side: "away", label: "客胜21-25", lo: -25.5, hi: -20.5,idx: 4 },
-    { key: "A26P",  side: "away", label: "客胜26+",   lo: -85.0, hi: -25.5,idx: 5 },
+    { key: "A26P",  side: "away", label: "客胜26+",   lo: -Infinity, hi: -25.5,idx: 5 },
     { key: "H1_5",  side: "home", label: "主胜1-5",   lo: 0.5,   hi: 5.5,  idx: 0 },
     { key: "H6_10", side: "home", label: "主胜6-10",  lo: 5.5,   hi: 10.5, idx: 1 },
     { key: "H11_15",side: "home", label: "主胜11-15", lo: 10.5,  hi: 15.5, idx: 2 },
     { key: "H16_20",side: "home", label: "主胜16-20", lo: 15.5,  hi: 20.5, idx: 3 },
     { key: "H21_25",side: "home", label: "主胜21-25", lo: 20.5,  hi: 25.5, idx: 4 },
-    { key: "H26P",  side: "home", label: "主胜26+",   lo: 25.5,  hi: 85.0, idx: 5 }
+    { key: "H26P",  side: "home", label: "主胜26+",   lo: 25.5,  hi: Infinity, idx: 5 }
   ];
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -238,15 +238,17 @@
     if(m.pendingSP)return '待报价';
     if(m.withdrawn)return '报价已撤回或过期';
     if(!m.quoteSource)return '仅供参考，缺少本场实时报价';
-    if(!(Date.parse(m.fetchedAt)<=now+60000&&Date.parse(m.fetchedAt)>now-3600000&&
+    const certified=confirmedMarkets.get(m);
+    if(!(certified?.engine&&certified.archived)&&!(Date.parse(m.fetchedAt)<=now+60000&&Date.parse(m.fetchedAt)>now-3600000&&
         Date.parse(m.expiresAt)>now&&Date.parse(m.saleEnd)>now&&
         Date.parse(m.matchYmd+'T'+m.time.slice(-5)+':00+08:00')>now))return '报价已截止、过期或时间未确认';
     if(m.noPrice)return '缺少有效报价';
     const i=m.inputs;
     if(!i)return '本场数据尚未核对';
     if(i.issue)return i.issue;
-    const required=ft?['HAD']:['MNL','HDC','HILO'];
-    if(!required.every(p=>m.available.includes(p+'_'+(p==='HILO'?'O':'H'))&&i.verified.includes(p)))
+    const required=ft?['HAD','HHAD']:['MNL','HDC','HILO'];
+    const checked=certified?.engine&&certified.archived&&certified.studyPools||i.verified;
+    if(!required.every(p=>m.available.includes(p+'_'+(p==='HILO'?'O':'H'))&&checked.includes(p)))
       return '玩法缺项或未交叉核实';
     const hist=i.history;
     if(hist?.issue)return hist.issue;
@@ -277,6 +279,7 @@
     const likely=ft?[1,0,-1][probabilities.indexOf(max)]:[1,-1][probabilities.indexOf(max)];
     if(!why&&(!Number.isFinite(max)||!score.every(Number.isInteger)||(!ft&&(!side||l<1||r<1))||
         probabilities.filter(v=>v===max).length!==1||likely!==side))why='比分与胜负概率方向不一致';
+    if(!why&&max-probabilities.slice().sort((a,b)=>b-a)[1]<.025)why='胜负概率优势不明显';
     if(!why&&ft&&tie)why='比分并列';
     if(!why&&ft&&m.inputs.ref?.had){
       const odds=m.inputs.ref.had,low=Math.min(...odds);
@@ -291,7 +294,8 @@
     if(!why&&ranked.length>1&&Math.abs(pick.ev-ranked[1].ev)<1e-9)why='多个方向并列';
     if(!why){
       const pool=pick.code.split('_')[0];
-      if(!m.inputs.verified.includes(pool))why='该玩法尚未核对';
+      if(!(certified.engine&&certified.archived&&certified.studyPools||m.inputs.verified).includes(pool))why='该玩法尚未核对';
+      else if(!Number.isFinite(pick.prob-pick.breakeven)||pick.prob-pick.breakeven<.025)why='预估胜率优势不足';
       else if((pool==='HDC'||pool==='HILO')&&pick.rawProb<=.5)why='首选玩法与概率方向不一致';
       else if(grade(scoreRule(pick.code,m),l,r)!==true)why='预测比分不支持首选玩法';
     }
@@ -357,10 +361,11 @@
     dcH /= totalMass; dcD /= totalMass; dcA /= totalMass;
 
     // G-001 + G-008 Prior-anchored fusion + 30-min steam velocity boost
+    const formWeight=.14*(fm.inputs?.formScale||1);
     const rawTuneH = (tun.aOut ? 0.045 : 0) - (tun.hOut ? 0.045 : 0);
     const tuneShiftH = 0.08 * Math.tanh(rawTuneH / 0.08);
-    let fH = clamp(0.86 * pH0 + 0.14 * dcH + (fm.rqLine < 0 ? fm.steam30m : -fm.steam30m * 0.4) + tuneShiftH, 0.04, 0.92);
-    let fA = clamp(0.86 * pA0 + 0.14 * dcA + (fm.rqLine > 0 ? fm.steam30m : 0) - tuneShiftH * 0.85, 0.04, 0.92);
+    let fH = clamp((1-formWeight)*pH0 + formWeight*dcH + (fm.rqLine < 0 ? fm.steam30m : -fm.steam30m * 0.4) + tuneShiftH, 0.04, 0.92);
+    let fA = clamp((1-formWeight)*pA0 + formWeight*dcA + (fm.rqLine > 0 ? fm.steam30m : 0) - tuneShiftH * 0.85, 0.04, 0.92);
     let fD = Math.max(0.08, 1 - fH - fA);
     const normS = fH + fD + fA;
     fH /= normS; fD /= normS; fA /= normS;
@@ -422,6 +427,45 @@
     const reason=decide(fm,cands,projection,[fH,fD,fA],scoreCells[0].p===scoreCells[1].p);
     cands.sort(rankPick);
     return { projection,reason,best: cands[0], cands, lamH, lamA, pH0, pD0, pA0, fH, fD, fA, hhadProbs, ttgBins, topScores: scoreCells.slice(0, 6) };
+  }
+
+  function scoreDistribution(center,total,sd,st,home,line,limit){
+    // The largest absolute margin must still leave each team at least a point.
+    const mu=clamp(Number(total)||200,40,440);
+    const radius=Math.min(100,Math.floor(mu*.55));
+    const m=clamp(center||0,-radius+1,radius-1);
+    const t=[0,1].map(parity=>{
+      let z=0,over=0,under=0,mean=0;
+      for(let n=Math.max(radius+2,Math.floor(mu-6*st));n<=mu+6*st;n++){
+        if(n%2!==parity)continue;
+        const mass=normPdf(n,mu,st);
+        z+=mass;mean+=mass*n;
+        if(n>limit)over+=mass;
+        if(n<limit)under+=mass;
+      }
+      return {over:over/z,under:under/z,mean:mean/z};
+    });
+    const out={margins:Array(12).fill(0),homeHdcProb:0,awayHdcProb:0,homeWinProb:0,
+               awayWinProb:0,overProb:0,underProb:0,expectedTotal:0,fusedMarginMean:0};
+    for(const sign of [-1,1]){
+      let z=0;
+      const weights=[];
+      for(let k=1;k<=radius;k++){
+        const w=normPdf(sign*k,m,sd);
+        weights.push(w);z+=w;
+      }
+      const target=sign===1?home:1-home;
+      for(let k=1;k<=radius;k++){
+        const w=target*weights[k-1]/z, d=sign*k, a=t[k%2];
+        if(d>0)out.homeWinProb+=w;else out.awayWinProb+=w;
+        if(d+line>0)out.homeHdcProb+=w;
+        if(d+line<0)out.awayHdcProb+=w;
+        out.margins[(sign===1?6:0)+Math.min(5,Math.floor((k-1)/5))]+=w;
+        out.fusedMarginMean+=w*d;out.expectedTotal+=w*a.mean;
+        out.overProb+=w*a.over;out.underProb+=w*a.under;
+      }
+    }
+    return out;
   }
 
   function computeMatchQuant(m) {
@@ -520,33 +564,13 @@
     const form=m.inputs?.history;
     if(Number.isFinite(form?.meanHome)&&Number.isFinite(form?.meanAway)){
       const chance=normCdf((form.meanHome-form.meanAway)/sigmaMargin);
-      homeWinProb+=clamp(.10*(chance-homeWinProb),-.035,.035);
+      homeWinProb+=clamp(.10*(m.inputs.formScale||1)*(chance-homeWinProb),-.035,.035);
     }
     if (typeof tun.extHomeProb === "number" && !isNaN(tun.extHomeProb) && tun.extHomeProb > 0 && tun.extHomeProb < 1) {
       homeWinProb = clamp(0.75 * homeWinProb + 0.25 * tun.extHomeProb, 0.03, 0.97);
     }
-    const awayWinProb = 1 - homeWinProb;
-
-    // Implied calibrated expected margin center consistent with homeWinProb
-    // Approximate inverse normal around prior margin
-    const sharpImpliedMargin = -m.sharpHdcLine + (priorHomeHdcSharp - 0.5) * 8.2;
-    const fusedMarginMean = 0.58 * sharpImpliedMargin + 0.42 * (baseMargin + rawMarginShift * 0.80) + treeDeltaLogit * 4.2;
-
-    // 4. G-009 Calibrated Point Spread (HDC) Cover Probabilities on Sporttery's actual spHdcLine!
-    // Note: spHdcLine is attached to HOME team (e.g. -6.5 means Home must win by >=7, i.e., margin > 6.5; +3.5 means Home covers if margin > -3.5)
-    const thresholdMargin = -m.spHdcLine;
-    let rawHomeCover = 1 - normCdf((thresholdMargin - fusedMarginMean) / sigmaMargin);
-    // G-009 Adjustment:
-    // (a) Deep favorite tempo protection: if Home lays >= 7.5 pts, late bench clearing reduces cover rate by ~2.1%
-    // (b) Endgame intentional foul push: around -4.5 to -6.5, trailing team fouling slightly boosts 6+ margin by +1.1%
-    let g009Shift = 0;
-    if (m.spHdcLine <= -7.5) g009Shift = -0.021;
-    else if (m.spHdcLine >= 7.5) g009Shift = +0.021;
-    else if (m.spHdcLine >= -6.5 && m.spHdcLine <= -4.5) g009Shift = +0.009;
-    else if (m.spHdcLine >= 4.5 && m.spHdcLine <= 6.5) g009Shift = -0.009;
-    const homeHdcProb = clamp(rawHomeCover + g009Shift, 0.04, 0.96);
-    const awayHdcProb = 1 - homeHdcProb;
-
+    const marginCenter=.58*(-m.sharpHdcLine+(priorHomeHdcSharp-.5)*8.2)
+      +.42*(baseMargin+rawMarginShift*.80)+treeDeltaLogit*4.2;
     // 5. Total Points (HILO) True Probabilities with OT Tail & Total Oblivious Trees
     let totTreeSum = 0;
     const totTrees = tb.tot_cat_trees || DEFAULT_TREE_BUNDLE.tot_cat_trees;
@@ -555,46 +579,20 @@
 
     const liveTotShift = (rawMuH + rawMuA) - baseTot;
     // Account for Sporttery line lag vs sharp line (each 1 pt difference ~ 2.55% around median)
-    const lineLagLogit = ((m.sharpTotLine - m.spTotLine) / sigmaTotal) * 1.65;
-    const boundedTotTunerShift = 0.08 * Math.tanh(((liveTotShift / sigmaTotal) * 0.38) / 0.08);
-    const overProb = clamp(sigmoid(logit(priorOverSharp) + lineLagLogit + totDeltaLogit) + boundedTotTunerShift, 0.05, 0.95);
-    const underProb = 1 - overProb;
-    const expectedTotal = (0.62 * m.sharpTotLine + 0.38 * (otInflatedBaseTot + liveTotShift));
-
-    // 6. WNM 12-Interval Winning Margin Calibrated Distribution (G-009 Endgame Intentional Foul Bimodal Adjustment)
-    // Raw normal mass over the 12 buckets (excluding [-0.5, +0.5] tie mass which bifurcates in OT!)
-    let rawBuckets = WNM_BUCKETS.map(b => {
-      let mass = Math.max(0.0005, normCdf((b.hi - fusedMarginMean) / sigmaMargin) - normCdf((b.lo - fusedMarginMean) / sigmaMargin));
-      // G-009 intentional foul shift: ~11% of 1-5 close games get stretched into 6-10 via late free throws, while OT tie mass lands mostly in 1-5 & 6-10
-      return { meta: b, mass };
-    });
-    // Transfer 11% of 1-5 mass into 6-10 for endgame foul stretching + add OT resolution share
-    const awayMassIndices = [0, 1, 2, 3, 4, 5];
-    const homeMassIndices = [6, 7, 8, 9, 10, 11];
-    const foulShiftA = rawBuckets[0].mass * 0.11;
-    rawBuckets[0].mass = rawBuckets[0].mass - foulShiftA + otProb * 0.36;
-    rawBuckets[1].mass = rawBuckets[1].mass + foulShiftA + otProb * 0.14;
-    const foulShiftH = rawBuckets[6].mass * 0.11;
-    rawBuckets[6].mass = rawBuckets[6].mass - foulShiftH + otProb * 0.36;
-    rawBuckets[7].mass = rawBuckets[7].mass + foulShiftH + otProb * 0.14;
-
-    // Normalize Away buckets to sum exactly to awayWinProb, and Home buckets to sum exactly to homeWinProb!
-    const sumA = awayMassIndices.reduce((acc, idx) => acc + rawBuckets[idx].mass, 0);
-    const sumH = homeMassIndices.reduce((acc, idx) => acc + rawBuckets[idx].mass, 0);
-    const wnmList = rawBuckets.map((rb, i) => {
-      const prob = rb.meta.side === "away"
-        ? (rb.mass / Math.max(1e-6, sumA)) * awayWinProb
-        : (rb.mass / Math.max(1e-6, sumH)) * homeWinProb;
-      const sp = rb.meta.side === "away" ? m.wnmSpAway[rb.meta.idx] : m.wnmSpHome[rb.meta.idx];
-      const ev = prob * sp - 1;
-      return {
-        key: rb.meta.key,
-        side: rb.meta.side,
-        label: rb.meta.label,
-        prob,
-        sp,
-        ev
-      };
+    const totalCenter=.62*m.sharpTotLine+.38*(otInflatedBaseTot+liveTotShift)
+      +sigmaTotal*(logit(priorOverSharp)+totDeltaLogit)/1.65;
+    // P(margin, total) = P(margin) P(total | parity). Equal parity guarantees
+    // integer scores. Exclude ties after OT. Integrate the joint distribution
+    // analytically over each parity instead of building thousands of DOM cells.
+    const dist=scoreDistribution(marginCenter,totalCenter,sigmaMargin,sigmaTotal,homeWinProb,
+                                 m.spHdcLine,m.spTotLine);
+    const {fusedMarginMean,expectedTotal,homeHdcProb,awayHdcProb,overProb,underProb}=dist;
+    homeWinProb=dist.homeWinProb;
+    const awayWinProb=dist.awayWinProb;
+    const wnmList=WNM_BUCKETS.map((b,i)=>{
+      const prob=dist.margins[i];
+      const sp=(b.side==='away'?m.wnmSpAway:m.wnmSpHome)[b.idx];
+      return {key:b.key,side:b.side,label:b.label,prob,sp,ev:prob*sp-1};
     });
 
     // 7. Collect All Candidate Plays & Find Best Play for Match Verdict
@@ -633,10 +631,12 @@
 
 // Command-line adapter. Only structured feed data is passed on stdin.
 const state={tuner:{},ftbTuner:{},teams:INITIAL_TEAMS,dynamicGates:{}};
-function context(x,g,v,listed,profile,now){
+function context(x,g,v,listed,profile,now,archived=false){
   const ft=x.sport==='FTB', h=x.homeKey,a=x.awayKey;
   const elo=ft?v.ftbEloOffsets:v.teamEloOffsets;
   const ratings=ft?v.ftbRatings:v.bktRatings;
+  const scale=v.validatedScales?.[x.sport];
+  const formScale=[.5,1,1.5].includes(scale)?scale:1;
   const today=new Date(now+8*3600000).toISOString().slice(0,10);
   const history=profile&&profile.homeKey===h&&profile.awayKey===a&&(
     (profile.source==='ESPN'&&g&&profile.league===g.league&&profile.eventId===g.eventId&&
@@ -660,12 +660,12 @@ function context(x,g,v,listed,profile,now){
     const delta=clamp(mean-(center+(k===h?1:-1)*2.45/2),-8,8);
     const r=k===h?history.home:history.away;
     return {name:t.name,short:t.short,rec:r.w+'胜'+r.l+'负',mins:48,elo:1500+(e||0),
-            off:center+.25*delta+.5*(p?.off||0),def:113.2+.5*(p?.defense||0),pace:100,efg:.5};
+            off:center+.25*formScale*delta+.5*(p?.off||0),def:113.2+.5*(p?.defense||0),pace:100,efg:.5};
   };
   let issue='';
   if(!listed||listed.state!=='priced'||listed.time!==x.time||listed.matchYmd!==x.matchYmd||
      listed.homeKey!==h||listed.awayKey!==a)issue='独立赛程或主客队尚未匹配';
-  else if(!g||g.phase!=='pre'||g.completed||g.time!==x.time||!g.eventId)
+  else if(!g||(!archived&&(g.phase!=='pre'||g.completed))||g.time!==x.time||!g.eventId)
     issue=history?.issue||'缺少同一场赛前数据';
   else if(!ft&&g.seasonType===1)issue='季前赛，观望';
   const verified=x.quoteSource==='中国体彩'?[...x.pools,...Object.keys(x.otherSP||{})]:
@@ -673,25 +673,33 @@ function context(x,g,v,listed,profile,now){
   const ref=ft?(g&&[g.spHome,g.spDraw,g.spAway].every(validSP)?{had:[g.spHome,g.spDraw,g.spAway]}:null):
     g&&validSP(g.spHome)&&validSP(g.spAway)&&g.sharpTotLine>0&&Number.isFinite(g.sharpHdcLine)&&g.sharpHdcLine!==0?
     {home:g.spHome,away:g.spAway,total:g.sharpTotLine,line:g.sharpHdcLine}:null;
-  return {home:team(h),away:team(a),verified,ref,issue,history,gates:v.dynamicGates,eventId:g?.eventId||''};
+  return {home:team(h),away:team(a),verified,ref,issue,history,formScale,gates:v.dynamicGates,eventId:g?.eventId||''};
 }
-function evaluate(x,games,board,v,now,profile){
+function evaluate(x,games,board,v,now,profile,replay=null){
   const gamesFor=games.filter(g=>['sport','matchYmd','homeKey','awayKey'].every(k=>g[k]===x[k]));
   const listed=board.filter(b=>['sport','saleYmd','code'].every(k=>b[k]===x[k]));
   const g=gamesFor.length===1?gamesFor[0]:null;
-  const inputs=context(x,g,v,listed.length===1?listed[0]:null,profile,now);
+  const inputs=context(x,g,v,listed.length===1?listed[0]:null,profile,now,!!replay);
+  // Archive-only simulations never enter the feed or authorize a phone ticket.
+  const studyPools=replay?.study?replay.pools:null;
   const ft=x.sport==='FTB';
   const m=ft?{homeName:x.home,awayName:x.away}:{home:x.homeKey,away:x.awayKey};
   applyQuote(m,x,inputs);
+  if(replay)confirmedMarkets.set(m,{engine:true,archived:true,studyPools,now,snapshot:marketValues(m)});
   const audit={version:1,inputs,stamp:quoteFacts(x),score:[],pick:'',reason:dataIssue(m,ft,now)};
   if(audit.reason)return audit;
-  confirmedMarkets.set(m,{engine:true,now,snapshot:marketValues(m)});
+  confirmedMarkets.set(m,{engine:true,archived:!!replay,studyPools,now,snapshot:marketValues(m)});
   const model=ft?computeFootballPickSummary(m):computeMatchQuant(m);
   const best=ft?model.best:model.bestPrimary;
   audit.score=model.projection;
   audit.reason=best.reason;
   audit.bestEV=best.ev;
   audit.requiredEV=best.gate;
+  if(replay){
+    audit.outcome=ft?[model.fH,model.fD,model.fA]:[model.homeWinProb,model.awayWinProb];
+    audit.marketProbabilities=(ft?model.cands:model.candidates).filter(c=>c.quoted)
+      .map(c=>[c.code,c.rawProb,scoreRule(c.code,m)]);
+  }
   if(best.passes)Object.assign(audit,{pick:best.code,rule:scoreRule(best.code,m),sp:best.sp,prob:best.prob,
     ev:best.ev,bucket:best.bucket,gate:best.gate,label:best.label,pool:best.pool});
   return audit;
@@ -700,4 +708,4 @@ if(require.main===module){
   const {quotes,games,board,vault,now,profiles}=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
   process.stdout.write(JSON.stringify(quotes.map((x,i)=>evaluate(x,games,board,vault,now,profiles?.[i]))));
 }
-module.exports={evaluate,grade,scoreRule,decide,marketValues,confirmedMarkets,applyQuote,computeFootballPickSummary};
+module.exports={scoreDistribution,evaluate,grade,scoreRule,decide,marketValues,confirmedMarkets,applyQuote,computeFootballPickSummary};

@@ -1433,6 +1433,23 @@ button:active {transform:scale(.985)}
 .cloud-odds li {padding:8px 0;border-top:1px solid var(--border-subtle);font-variant-numeric:tabular-nums}
 .review-drawer,.drawer-card {overscroll-behavior:contain}
 
+.cloud-week {margin-bottom:14px;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+.cloud-week summary {cursor:pointer;min-height:44px}
+.cloud-week summary strong {font-size:17px}
+.cloud-week summary span {display:block;margin-top:2px}
+.cloud-week[open] summary {margin-bottom:10px}
+.cloud-week summary span,.cloud-week p,.cloud-week label,.cloud-week small {font-size:13px;color:var(--text-muted)}
+.cloud-week .week-controls {display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-block:14px}
+.cloud-week .week-controls label {flex:1 1 150px;max-width:250px}
+.cloud-week .week-controls select {display:block;margin-top:4px;min-height:44px;font-size:16px;border-color:var(--text-muted)}
+.cloud-week .week-stats {display:flex;gap:4px 18px;flex-wrap:wrap}
+.cloud-week .week-stats strong {font-size:15px}
+.cloud-week .week-note {margin:6px 0 12px}
+.cloud-week .week-match {font-size:16px;color:var(--sport-ink)}
+.cloud-week .week-top,.cloud-week .week-score {display:flex;gap:4px 12px;justify-content:space-between;align-items:center}
+.cloud-week .week-score {padding-top:8px;border-top:1px dashed var(--border-strong)}
+
+
 /* Frame — one title row, date navigation, market controls and a single sheet stack */
 :root {--edge:clamp(12px,3.4vw,52px);--inset:env(safe-area-inset-bottom,0px);--tabs:0px;--dock:0px;--veil:rgba(24,23,21,.32)}
 *,*::before,*::after {box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
@@ -1825,9 +1842,53 @@ input[id^=ed] {padding-inline:4px}
 textarea {white-space:pre-wrap;overflow-wrap:anywhere}
 .order-content {grid-template-columns:minmax(0,1fr)}
 .ticket-why {margin-top:6px;font-size:12px;line-height:1.65;color:var(--text-muted)}
+
+  /* Keep the paper panels, separate their contents with rules. */
+  *,*::before,*::after {font-variant-numeric:tabular-nums!important}
+  #matchListContainer {gap:0}
+  #matchListContainer .match-item {border:0;border-bottom:1px solid var(--border-subtle);border-radius:0;
+      background:transparent;box-shadow:none;padding:9px 6px 9px 12px}
+  #matchListContainer .match-item:is(:hover,:focus-visible,.aurora-active) {background:var(--bg-elevated)}
+  #matchListContainer .match-teams {margin-block:5px}
+  .detail-panel :is(.pool-card,.kpi-box,.outcome-cell),.cloud-week .archive-slip,
+  #plainHomeworkGrid .sport-column {background:transparent;border:0;box-shadow:none;border-radius:0}
+  #plainHomeworkGrid .sport-column {padding:4px 0 0}
+  .detail-panel :is(.pool-card,.kpi-box),.cloud-week .archive-slip {border-top:1px solid var(--border-strong);padding:12px 4px}
+  .detail-panel .outcome-cell {padding-inline:4px}
+  .detail-panel .outcome-cell+.outcome-cell {border-left:1px solid var(--border-subtle)}
+  .detail-panel .outcome-cell.pos-ev {color:var(--sport-ink,var(--text-main));font-weight:650;background:var(--bg-elevated)}
+  .ticket-why summary,.analysis-fold summary {min-height:38px;padding:8px 0;cursor:pointer;color:var(--text-main);font-weight:600}
+  .analysis-fold {border-top:1px solid var(--border-subtle);margin-bottom:8px}
+  .analysis-fold summary {min-height:44px;font-size:14px;line-height:1.8}
+  .ticket-why {margin:0;font-size:13px}
+  .cloud-week a {display:inline-block;color:var(--accent-green);text-underline-offset:3px}
+  #yesterdayKpiStrip .kpi-box {border:0;border-top:1px solid var(--border-subtle);border-radius:0;background:transparent}
+  .sync-strip {position:fixed;z-index:2100;inset-inline:12px;bottom:calc(18px + env(safe-area-inset-bottom) + var(--dock,0px));
+    margin-inline:auto;width:fit-content;max-width:min(520px,calc(100% - 24px));display:flex;align-items:center;gap:10px;
+    padding:10px 14px;font:500 14px/1.45 var(--font-sans);color:var(--text-main);background:var(--bg-card);
+    border:1px solid var(--border-strong);border-radius:10px;box-shadow:var(--paper-shadow);pointer-events:none}
+  .sync-strip[hidden],.sync-strip button[hidden] {display:none}
+  .sync-strip button {pointer-events:auto;min-height:42px;min-width:48px;padding:5px 8px;flex:none}
+  .sync-strip small {display:block;color:var(--text-muted);font-size:12px}
+  .sync-strip[data-state=error] {border-inline-start:3px solid var(--accent-red)}
+  @keyframes syncTurn {to {transform:rotate(360deg)}}
+  .sync-strip[data-state=loading]::before,button.sync-trigger::before {
+    content:"";display:inline-block;height:15px;width:15px;box-sizing:border-box;border-radius:50%;border:2px solid currentColor;
+    border-inline-end-color:transparent;animation:syncTurn .75s linear infinite;flex:none;vertical-align:middle}
+  button.sync-trigger {cursor:progress;opacity:1}
+  button.sync-trigger:not(.cloud-beacon):not(.btn-giant-oneclick)::before {margin-inline-end:5px}
+  .sync-trigger :is(.ico,#cloudLiveDot) {display:none}
+  @media(max-width:768px) {.sync-strip {bottom:calc(88px + env(safe-area-inset-bottom) + var(--dock,0px));font-size:13px}}
+  @media(prefers-reduced-motion:reduce) {.sync-strip[data-state=loading]::before,button.sync-trigger::before {animation:none}}
 </style>
 </head>
 <body class="human-simple-mode">
+  <aside class="sync-strip" id="syncStrip" hidden>
+    <div role="status" aria-live="polite" aria-atomic="true"><div id="syncStage"></div><small id="syncStamp"></small></div>
+    <button type="button" class="btn btn-sm" id="syncRetry" hidden>重试</button>
+    <button type="button" class="btn btn-sm" id="syncHide" hidden>关闭</button>
+  </aside>
+
 <div class="app-shell">
     <header class="mast" id="topbarRoot">
       <div class="brand-wrap"><div class="brand-logo" aria-hidden="true">
@@ -1873,6 +1934,20 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
 
       <div class="kpi-strip" id="yesterdayKpiStrip" style="margin-top:12px;margin-bottom:0;"></div>
     </div>
+
+
+    <details id="cloudWeek" class="page-card cloud-week">
+      <summary><strong class="editorial-serif">近 7 天云端推荐</strong><span id="weekCount">正在读取云端记录…</span></summary>
+      <p id="weekSource" role="status"></p>
+      <p>按北京时间锁定日归档。这里保留当时的判断和赔率，仅供复盘。更早的留单仍可在下方查看。 <a href="https://github.com/2914504629-cloud/llllll/blob/main/HISTORY_REPORT.md" target="_blank" rel="noopener">查看 90 天回测</a></p>
+      <div class="week-controls">
+        <label>锁定日期<select class="input-dark" id="weekDay"><option value="">全部 7 天</option></select></label>
+        <label>球种<select class="input-dark" id="weekSport"><option value="">全部球种</option><option value="FTB">足球</option><option value="BKT">篮球</option></select></label>
+      </div>
+      <div id="weekStats" role="status" class="week-stats"></div>
+      <p class="week-note">只统计云端已核分记录。每单按 1 单位与锁定赔率模拟，未计入串关及单关限制。个人账本独立保存。</p>
+      <div id="weekList" class="archive-grid"></div>
+    </details>
 
     <!-- Part 1: Retained Pending Recommendations (Kept Until Final Result Arrives!) -->
     <div class="page-card" style="margin-bottom:14px;">
@@ -2080,9 +2155,11 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
 
         <!-- Expert Quant Panels -->
         <div id="matchVerdictCard" class="verdict-banner expert-only-block"></div>
+        <details class="expert-only-block analysis-fold"><summary>概率、盘口与比分分布</summary>
         <div class="kpi-strip expert-only-block" id="matchKpiStrip"></div>
         <div class="pools-grid expert-only-block" id="threePoolsContainer"></div>
         <div class="pool-card expert-only-block" id="wnmPoolCard" style="margin-bottom:12px;"></div>
+        </details>
 
         <!-- Accordion 1: Bounded Pre-Match Lineup & B2B Tuner -->
         <div style="margin-bottom:8px;">
@@ -3100,13 +3177,13 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     { key: "A11_15",side: "away", label: "客胜11-15", lo: -15.5, hi: -10.5,idx: 2 },
     { key: "A16_20",side: "away", label: "客胜16-20", lo: -20.5, hi: -15.5,idx: 3 },
     { key: "A21_25",side: "away", label: "客胜21-25", lo: -25.5, hi: -20.5,idx: 4 },
-    { key: "A26P",  side: "away", label: "客胜26+",   lo: -85.0, hi: -25.5,idx: 5 },
+    { key: "A26P",  side: "away", label: "客胜26+",   lo: -Infinity, hi: -25.5,idx: 5 },
     { key: "H1_5",  side: "home", label: "主胜1-5",   lo: 0.5,   hi: 5.5,  idx: 0 },
     { key: "H6_10", side: "home", label: "主胜6-10",  lo: 5.5,   hi: 10.5, idx: 1 },
     { key: "H11_15",side: "home", label: "主胜11-15", lo: 10.5,  hi: 15.5, idx: 2 },
     { key: "H16_20",side: "home", label: "主胜16-20", lo: 15.5,  hi: 20.5, idx: 3 },
     { key: "H21_25",side: "home", label: "主胜21-25", lo: 20.5,  hi: 25.5, idx: 4 },
-    { key: "H26P",  side: "home", label: "主胜26+",   lo: 25.5,  hi: 85.0, idx: 5 }
+    { key: "H26P",  side: "home", label: "主胜26+",   lo: 25.5,  hi: Infinity, idx: 5 }
   ];
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -3248,15 +3325,17 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     if(m.pendingSP)return '待报价';
     if(m.withdrawn)return '报价已撤回或过期';
     if(!m.quoteSource)return '仅供参考，缺少本场实时报价';
-    if(!(Date.parse(m.fetchedAt)<=now+60000&&Date.parse(m.fetchedAt)>now-3600000&&
+    const certified=confirmedMarkets.get(m);
+    if(!(certified?.engine&&certified.archived)&&!(Date.parse(m.fetchedAt)<=now+60000&&Date.parse(m.fetchedAt)>now-3600000&&
         Date.parse(m.expiresAt)>now&&Date.parse(m.saleEnd)>now&&
         Date.parse(m.matchYmd+'T'+m.time.slice(-5)+':00+08:00')>now))return '报价已截止、过期或时间未确认';
     if(m.noPrice)return '缺少有效报价';
     const i=m.inputs;
     if(!i)return '本场数据尚未核对';
     if(i.issue)return i.issue;
-    const required=ft?['HAD']:['MNL','HDC','HILO'];
-    if(!required.every(p=>m.available.includes(p+'_'+(p==='HILO'?'O':'H'))&&i.verified.includes(p)))
+    const required=ft?['HAD','HHAD']:['MNL','HDC','HILO'];
+    const checked=certified?.engine&&certified.archived&&certified.studyPools||i.verified;
+    if(!required.every(p=>m.available.includes(p+'_'+(p==='HILO'?'O':'H'))&&checked.includes(p)))
       return '玩法缺项或未交叉核实';
     const hist=i.history;
     if(hist?.issue)return hist.issue;
@@ -3287,6 +3366,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     const likely=ft?[1,0,-1][probabilities.indexOf(max)]:[1,-1][probabilities.indexOf(max)];
     if(!why&&(!Number.isFinite(max)||!score.every(Number.isInteger)||(!ft&&(!side||l<1||r<1))||
         probabilities.filter(v=>v===max).length!==1||likely!==side))why='比分与胜负概率方向不一致';
+    if(!why&&max-probabilities.slice().sort((a,b)=>b-a)[1]<.025)why='胜负概率优势不明显';
     if(!why&&ft&&tie)why='比分并列';
     if(!why&&ft&&m.inputs.ref?.had){
       const odds=m.inputs.ref.had,low=Math.min(...odds);
@@ -3301,7 +3381,8 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     if(!why&&ranked.length>1&&Math.abs(pick.ev-ranked[1].ev)<1e-9)why='多个方向并列';
     if(!why){
       const pool=pick.code.split('_')[0];
-      if(!m.inputs.verified.includes(pool))why='该玩法尚未核对';
+      if(!(certified.engine&&certified.archived&&certified.studyPools||m.inputs.verified).includes(pool))why='该玩法尚未核对';
+      else if(!Number.isFinite(pick.prob-pick.breakeven)||pick.prob-pick.breakeven<.025)why='预估胜率优势不足';
       else if((pool==='HDC'||pool==='HILO')&&pick.rawProb<=.5)why='首选玩法与概率方向不一致';
       else if(grade(scoreRule(pick.code,m),l,r)!==true)why='预测比分不支持首选玩法';
     }
@@ -3367,10 +3448,11 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     dcH /= totalMass; dcD /= totalMass; dcA /= totalMass;
 
     // G-001 + G-008 Prior-anchored fusion + 30-min steam velocity boost
+    const formWeight=.14*(fm.inputs?.formScale||1);
     const rawTuneH = (tun.aOut ? 0.045 : 0) - (tun.hOut ? 0.045 : 0);
     const tuneShiftH = 0.08 * Math.tanh(rawTuneH / 0.08);
-    let fH = clamp(0.86 * pH0 + 0.14 * dcH + (fm.rqLine < 0 ? fm.steam30m : -fm.steam30m * 0.4) + tuneShiftH, 0.04, 0.92);
-    let fA = clamp(0.86 * pA0 + 0.14 * dcA + (fm.rqLine > 0 ? fm.steam30m : 0) - tuneShiftH * 0.85, 0.04, 0.92);
+    let fH = clamp((1-formWeight)*pH0 + formWeight*dcH + (fm.rqLine < 0 ? fm.steam30m : -fm.steam30m * 0.4) + tuneShiftH, 0.04, 0.92);
+    let fA = clamp((1-formWeight)*pA0 + formWeight*dcA + (fm.rqLine > 0 ? fm.steam30m : 0) - tuneShiftH * 0.85, 0.04, 0.92);
     let fD = Math.max(0.08, 1 - fH - fA);
     const normS = fH + fD + fA;
     fH /= normS; fD /= normS; fA /= normS;
@@ -3432,6 +3514,45 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     const reason=decide(fm,cands,projection,[fH,fD,fA],scoreCells[0].p===scoreCells[1].p);
     cands.sort(rankPick);
     return { projection,reason,best: cands[0], cands, lamH, lamA, pH0, pD0, pA0, fH, fD, fA, hhadProbs, ttgBins, topScores: scoreCells.slice(0, 6) };
+  }
+
+  function scoreDistribution(center,total,sd,st,home,line,limit){
+    // The largest absolute margin must still leave each team at least a point.
+    const mu=clamp(Number(total)||200,40,440);
+    const radius=Math.min(100,Math.floor(mu*.55));
+    const m=clamp(center||0,-radius+1,radius-1);
+    const t=[0,1].map(parity=>{
+      let z=0,over=0,under=0,mean=0;
+      for(let n=Math.max(radius+2,Math.floor(mu-6*st));n<=mu+6*st;n++){
+        if(n%2!==parity)continue;
+        const mass=normPdf(n,mu,st);
+        z+=mass;mean+=mass*n;
+        if(n>limit)over+=mass;
+        if(n<limit)under+=mass;
+      }
+      return {over:over/z,under:under/z,mean:mean/z};
+    });
+    const out={margins:Array(12).fill(0),homeHdcProb:0,awayHdcProb:0,homeWinProb:0,
+               awayWinProb:0,overProb:0,underProb:0,expectedTotal:0,fusedMarginMean:0};
+    for(const sign of [-1,1]){
+      let z=0;
+      const weights=[];
+      for(let k=1;k<=radius;k++){
+        const w=normPdf(sign*k,m,sd);
+        weights.push(w);z+=w;
+      }
+      const target=sign===1?home:1-home;
+      for(let k=1;k<=radius;k++){
+        const w=target*weights[k-1]/z, d=sign*k, a=t[k%2];
+        if(d>0)out.homeWinProb+=w;else out.awayWinProb+=w;
+        if(d+line>0)out.homeHdcProb+=w;
+        if(d+line<0)out.awayHdcProb+=w;
+        out.margins[(sign===1?6:0)+Math.min(5,Math.floor((k-1)/5))]+=w;
+        out.fusedMarginMean+=w*d;out.expectedTotal+=w*a.mean;
+        out.overProb+=w*a.over;out.underProb+=w*a.under;
+      }
+    }
+    return out;
   }
 
   function computeMatchQuant(m) {
@@ -3530,33 +3651,13 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     const form=m.inputs?.history;
     if(Number.isFinite(form?.meanHome)&&Number.isFinite(form?.meanAway)){
       const chance=normCdf((form.meanHome-form.meanAway)/sigmaMargin);
-      homeWinProb+=clamp(.10*(chance-homeWinProb),-.035,.035);
+      homeWinProb+=clamp(.10*(m.inputs.formScale||1)*(chance-homeWinProb),-.035,.035);
     }
     if (typeof tun.extHomeProb === "number" && !isNaN(tun.extHomeProb) && tun.extHomeProb > 0 && tun.extHomeProb < 1) {
       homeWinProb = clamp(0.75 * homeWinProb + 0.25 * tun.extHomeProb, 0.03, 0.97);
     }
-    const awayWinProb = 1 - homeWinProb;
-
-    // Implied calibrated expected margin center consistent with homeWinProb
-    // Approximate inverse normal around prior margin
-    const sharpImpliedMargin = -m.sharpHdcLine + (priorHomeHdcSharp - 0.5) * 8.2;
-    const fusedMarginMean = 0.58 * sharpImpliedMargin + 0.42 * (baseMargin + rawMarginShift * 0.80) + treeDeltaLogit * 4.2;
-
-    // 4. G-009 Calibrated Point Spread (HDC) Cover Probabilities on Sporttery's actual spHdcLine!
-    // Note: spHdcLine is attached to HOME team (e.g. -6.5 means Home must win by >=7, i.e., margin > 6.5; +3.5 means Home covers if margin > -3.5)
-    const thresholdMargin = -m.spHdcLine;
-    let rawHomeCover = 1 - normCdf((thresholdMargin - fusedMarginMean) / sigmaMargin);
-    // G-009 Adjustment:
-    // (a) Deep favorite tempo protection: if Home lays >= 7.5 pts, late bench clearing reduces cover rate by ~2.1%
-    // (b) Endgame intentional foul push: around -4.5 to -6.5, trailing team fouling slightly boosts 6+ margin by +1.1%
-    let g009Shift = 0;
-    if (m.spHdcLine <= -7.5) g009Shift = -0.021;
-    else if (m.spHdcLine >= 7.5) g009Shift = +0.021;
-    else if (m.spHdcLine >= -6.5 && m.spHdcLine <= -4.5) g009Shift = +0.009;
-    else if (m.spHdcLine >= 4.5 && m.spHdcLine <= 6.5) g009Shift = -0.009;
-    const homeHdcProb = clamp(rawHomeCover + g009Shift, 0.04, 0.96);
-    const awayHdcProb = 1 - homeHdcProb;
-
+    const marginCenter=.58*(-m.sharpHdcLine+(priorHomeHdcSharp-.5)*8.2)
+      +.42*(baseMargin+rawMarginShift*.80)+treeDeltaLogit*4.2;
     // 5. Total Points (HILO) True Probabilities with OT Tail & Total Oblivious Trees
     let totTreeSum = 0;
     const totTrees = tb.tot_cat_trees || DEFAULT_TREE_BUNDLE.tot_cat_trees;
@@ -3565,46 +3666,20 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
 
     const liveTotShift = (rawMuH + rawMuA) - baseTot;
     // Account for Sporttery line lag vs sharp line (each 1 pt difference ~ 2.55% around median)
-    const lineLagLogit = ((m.sharpTotLine - m.spTotLine) / sigmaTotal) * 1.65;
-    const boundedTotTunerShift = 0.08 * Math.tanh(((liveTotShift / sigmaTotal) * 0.38) / 0.08);
-    const overProb = clamp(sigmoid(logit(priorOverSharp) + lineLagLogit + totDeltaLogit) + boundedTotTunerShift, 0.05, 0.95);
-    const underProb = 1 - overProb;
-    const expectedTotal = (0.62 * m.sharpTotLine + 0.38 * (otInflatedBaseTot + liveTotShift));
-
-    // 6. WNM 12-Interval Winning Margin Calibrated Distribution (G-009 Endgame Intentional Foul Bimodal Adjustment)
-    // Raw normal mass over the 12 buckets (excluding [-0.5, +0.5] tie mass which bifurcates in OT!)
-    let rawBuckets = WNM_BUCKETS.map(b => {
-      let mass = Math.max(0.0005, normCdf((b.hi - fusedMarginMean) / sigmaMargin) - normCdf((b.lo - fusedMarginMean) / sigmaMargin));
-      // G-009 intentional foul shift: ~11% of 1-5 close games get stretched into 6-10 via late free throws, while OT tie mass lands mostly in 1-5 & 6-10
-      return { meta: b, mass };
-    });
-    // Transfer 11% of 1-5 mass into 6-10 for endgame foul stretching + add OT resolution share
-    const awayMassIndices = [0, 1, 2, 3, 4, 5];
-    const homeMassIndices = [6, 7, 8, 9, 10, 11];
-    const foulShiftA = rawBuckets[0].mass * 0.11;
-    rawBuckets[0].mass = rawBuckets[0].mass - foulShiftA + otProb * 0.36;
-    rawBuckets[1].mass = rawBuckets[1].mass + foulShiftA + otProb * 0.14;
-    const foulShiftH = rawBuckets[6].mass * 0.11;
-    rawBuckets[6].mass = rawBuckets[6].mass - foulShiftH + otProb * 0.36;
-    rawBuckets[7].mass = rawBuckets[7].mass + foulShiftH + otProb * 0.14;
-
-    // Normalize Away buckets to sum exactly to awayWinProb, and Home buckets to sum exactly to homeWinProb!
-    const sumA = awayMassIndices.reduce((acc, idx) => acc + rawBuckets[idx].mass, 0);
-    const sumH = homeMassIndices.reduce((acc, idx) => acc + rawBuckets[idx].mass, 0);
-    const wnmList = rawBuckets.map((rb, i) => {
-      const prob = rb.meta.side === "away"
-        ? (rb.mass / Math.max(1e-6, sumA)) * awayWinProb
-        : (rb.mass / Math.max(1e-6, sumH)) * homeWinProb;
-      const sp = rb.meta.side === "away" ? m.wnmSpAway[rb.meta.idx] : m.wnmSpHome[rb.meta.idx];
-      const ev = prob * sp - 1;
-      return {
-        key: rb.meta.key,
-        side: rb.meta.side,
-        label: rb.meta.label,
-        prob,
-        sp,
-        ev
-      };
+    const totalCenter=.62*m.sharpTotLine+.38*(otInflatedBaseTot+liveTotShift)
+      +sigmaTotal*(logit(priorOverSharp)+totDeltaLogit)/1.65;
+    // P(margin, total) = P(margin) P(total | parity). Equal parity guarantees
+    // integer scores. Exclude ties after OT. Integrate the joint distribution
+    // analytically over each parity instead of building thousands of DOM cells.
+    const dist=scoreDistribution(marginCenter,totalCenter,sigmaMargin,sigmaTotal,homeWinProb,
+                                 m.spHdcLine,m.spTotLine);
+    const {fusedMarginMean,expectedTotal,homeHdcProb,awayHdcProb,overProb,underProb}=dist;
+    homeWinProb=dist.homeWinProb;
+    const awayWinProb=dist.awayWinProb;
+    const wnmList=WNM_BUCKETS.map((b,i)=>{
+      const prob=dist.margins[i];
+      const sp=(b.side==='away'?m.wnmSpAway:m.wnmSpHome)[b.idx];
+      return {key:b.key,side:b.side,label:b.label,prob,sp,ev:prob*sp-1};
     });
 
     // 7. Collect All Candidate Plays & Find Best Play for Match Verdict
@@ -4233,9 +4308,9 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
             <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dg-badge ${m.singleAll ? "" : "dg-wnm-only"}">${m.noPrice?"待确认":m.singleAll ? "单关" : "核对单关"}</span><button type="button" class="btn btn-sm btn-cart-pick ${(state.multiCart && state.multiCart['BKT:' + m.id]) ? 'picked' : ''}" ${!isPos||m.closed||m.noPrice?"disabled":""} data-cart-toggle="BKT:${m.id}" style="min-height:34px;padding:4px 8px;font-size:12px;">${(state.multiCart && state.multiCart['BKT:' + m.id]) ? "已选" : "+合买"}</button></span>
           </div>
           <div class="match-teams">
-            <span><span class="role-tag role-away">客</span>${q.tA.short} <small class="mono-num" style="color:var(--text-dim);font-weight:500;">${q.tA.rec}</small></span>
+            <span><span class="role-tag role-away">客</span>${q.tA.short} <small class="mono-num" style="color:var(--text-dim);font-weight:500;">${m.inputs?.away?.rec||''}</small></span>
             <span class="mono-num" style="color:var(--text-dim);font-size:11px;">VS</span>
-            <span><small class="mono-num" style="color:var(--text-dim);font-weight:500;">${q.tH.rec}</small> ${q.tH.short} <span class="role-tag role-home" style="margin-left:3px;margin-right:0;">主</span></span>
+            <span><small class="mono-num" style="color:var(--text-dim);font-weight:500;">${m.inputs?.home?.rec||''}</small> ${q.tH.short} <span class="role-tag role-home" style="margin-left:3px;margin-right:0;">主</span></span>
           </div>
           <div class="match-verdict-row">
             <span class="mono-num" style="color:var(--text-dim);font-size:11px;">${m.conflict?"盘口待核对":m.noPrice?"暂缺有效盘口":`主队 ${m.spHdcLine > 0 ? "+" + m.spHdcLine : m.spHdcLine||"—"} · 总 ${m.spTotLine||"—"}`}</span>
@@ -4303,7 +4378,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
 
           <div class="bc-center">
             <div class="bc-proj-lbl">模型预期终场比分</div>
-            <div class="bc-proj-score">${Math.round(q.expAwayPts)} : ${Math.round(q.expHomePts)}</div>
+            <div class="bc-proj-score">${q.projection[0]} : ${q.projection[1]}</div>
             <div class="bc-proj-sub">预期总分 <span class="mono-num">${q.expectedTotal.toFixed(1)}</span> · 主队让分 <span class="mono-num">${selMatch.spHdcLine > 0 ? "+" + selMatch.spHdcLine : selMatch.spHdcLine}</span></div>
           </div>
 
@@ -6123,8 +6198,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     let shopWords = "";
     let winRule = "";
     let exampleScore = "";
-    const expA = Math.round(q.expAwayPts);
-    const expH = Math.round(q.expHomePts);
+    const [expA,expH]=q.projection;
 
     if (play.code === "MNL_H") {
       shopWords = `${m.code} 胜负 · 买【主胜（${homeName}赢）】`;
@@ -6510,7 +6584,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         sport: "BKT", id: m.id, code: m.code, league: m.league,
         singleOk: (q.bestPrimary.singleOk),
         leftTeam: q.tA.short, rightTeam: q.tH.short, leftRole: "客", rightRole: "主",
-        projBadge: "预期 " + Math.round(q.expAwayPts) + ":" + Math.round(q.expHomePts),
+        projBadge: "预期 " + q.projection[0] + ":" + q.projection[1],
         timeShort:m.time,fixtureTime:formattedFixture(m),...marketRule(m,q.bestPrimary,false),passes:q.bestPrimary.passes,
         ev: q.bestPrimary.ev, prob: q.bestPrimary.prob, breakeven: q.bestPrimary.breakeven,
         sp: q.bestPrimary.sp, shopWords: h.shopWords, winRule: h.winRule.replace(/\*\*/g, ""),
@@ -6566,7 +6640,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
 
           <div class="ticket-rule-note">
             <strong>命中条件　</strong>${item.winRule} ${example(item)}
-            <div class="ticket-why"><strong>为什么入选　</strong>按这组赔率，每 100 次要中 ${Math.ceil(item.breakeven*100)} 次才够本。模型估计约中 ${Math.round(item.prob*100)} 次。${item.reference?'这是参考测算，请先核对官方盘。':''}</div>
+            <details class="ticket-why"><summary>为什么入选</summary><p>按这组赔率，每 100 次要中 ${Math.ceil(item.breakeven*100)} 次才够本。模型估计约中 ${Math.round(item.prob*100)} 次。${item.reference?'这是参考测算，请先核对官方盘。':''}</p></details>
           </div>
 
           <div class="ticket-actions">
@@ -7397,7 +7471,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     }
 
     const btnEspn=$id('btnFetchLiveEspn');
-    if(btnEspn)btnEspn.onclick=()=>pullCloudAndLiveFeeds(true);
+    if(btnEspn)btnEspn.onclick=()=>pullCloudAndLiveFeeds(true,'btnFetchLiveEspn');
   }
   const SEED_CLOUD_INTEL=[];
   let cloudPollTimer = null;
@@ -7657,7 +7731,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         cloudPollCountdownSec = 60;
         pullCloudAndLiveFeeds(false);
       }
-      if (lbl && state.cloudAutoPoll) lbl.textContent = `同步 ${cloudPollCountdownSec}s`;
+      if (lbl && state.cloudAutoPoll && !$id('btnCloudPollStatus').disabled) lbl.textContent = `同步 ${cloudPollCountdownSec}s`;
     }, 1000);
   }
 
@@ -7728,7 +7802,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       };
     }
     const btnPull = document.getElementById("btnForceRealtimePull");
-    if (btnPull) btnPull.onclick = () => pullCloudAndLiveFeeds(true);
+    if (btnPull) btnPull.onclick = () => pullCloudAndLiveFeeds(true,'btnForceRealtimePull');
     const btnRead = document.getElementById("btnMarkIntelRead");
     if (btnRead) {
       btnRead.onclick = () => {
@@ -7957,7 +8031,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
   /* =========================================================================
    * v10.0 RETAINED PICKS ARCHIVE + BILINGUAL AUTO-GRADER + YESTERDAY REFLECTION
    * ========================================================================= */
-  const TEAM_DICT={"BKT":{"SAS":["马刺","圣安东尼奥马刺","SA","SPURS","San Antonio Spurs","Spurs"],"LAL":["湖人","洛杉矶湖人","LAKERS","Los Angeles Lakers","Lakers"],"HOU":["火箭","休斯敦火箭","Houston Rockets","Rockets"],"MIN":["森林狼","明尼苏达森林狼","TIMBERWOLVES","Minnesota Timberwolves","Timberwolves"],"MEM":["灰熊","孟菲斯灰熊","GRIZZLIES","Memphis Grizzlies","Grizzlies"],"DAL":["独行侠","达拉斯独行侠","MAVERICKS","Dallas Mavericks","Mavericks","小牛","达拉斯小牛"],"DEN":["掘金","丹佛掘金","NUGGETS","Denver Nuggets","Nuggets"],"POR":["开拓者","波特兰开拓者","TRAIL BLAZERS","BLAZERS","Portland Trail Blazers","Blazers"],"OKC":["雷霆","俄克拉荷马城雷霆","THUNDER","Oklahoma City Thunder","Thunder"],"GSW":["勇士","金州勇士","GS","WARRIORS","Golden State Warriors","Warriors"],"PHX":["太阳","菲尼克斯太阳","PHO","SUNS","Phoenix Suns","Suns"],"UTA":["爵士","犹他爵士","UTAH","JAZZ","Utah Jazz","Jazz"],"NOP":["鹈鹕","新奥尔良鹈鹕","NO","PELICANS","New Orleans Pelicans","Pelicans"],"LAC":["快船","洛杉矶快船","CLIPPERS","LA Clippers","Clippers","Los Angeles Clippers"],"SAC":["国王","萨克拉门托国王","Sacramento Kings","Kings"],"BOS":["凯尔特人","波士顿凯尔特人","CELTICS","Boston Celtics","Celtics"],"MIA":["热火","迈阿密热火","HEAT","Miami Heat","Heat"],"PHI":["76人","费城76人","76ERS","SIXERS","Philadelphia 76ers","76ers"],"ATL":["老鹰","亚特兰大老鹰","HAWKS","Atlanta Hawks","Hawks"],"DET":["活塞","底特律活塞","PISTONS","Detroit Pistons","Pistons"],"ORL":["魔术","奥兰多魔术","MAGIC","Orlando Magic","Magic"],"NYK":["尼克斯","纽约尼克斯","NY","KNICKS","New York Knicks","Knicks"],"CLE":["骑士","克利夫兰骑士","Cleveland Cavaliers","Cavaliers"],"CHI":["公牛","芝加哥公牛","BULLS","Chicago Bulls","Bulls"],"IND":["步行者","印第安纳步行者","PACERS","Indiana Pacers","Pacers"],"TOR":["猛龙","多伦多猛龙","RAPTORS","Toronto Raptors","Raptors"],"CHA":["黄蜂","夏洛特黄蜂","HORNETS","Charlotte Hornets","Hornets"],"BKN":["篮网","布鲁克林篮网","NETS","Brooklyn Nets","Nets"],"WAS":["奇才","华盛顿奇才","WSH","WIZARDS","Washington Wizards","Wizards"],"MIL":["雄鹿","密尔沃基雄鹿","Milwaukee Bucks","Bucks"],"JOVB":["尤文图特","约文图特"],"BASKON":["巴斯克尼亚","巴斯克"],"HAMT":["汉堡塔楼","汉堡"],"ALBAB":["ALBA柏林","阿尔巴","柏林阿尔巴"],"BURGOS":["圣帕罗布哥斯","布尔戈斯"],"JENA":["耶拿科学城","耶拿"],"LLEIDA":["莱里达","列伊达"],"BAMBERG":["保罗沙","班堡"],"WURZ":["维尔茨堡","维尔茨堡奥利弗"],"OBRA":["奥布拉多","奥布拉多伊罗"],"UCAM":["穆尔西亚","穆尔西亚天主大学","穆尔天主"],"GIRONAB":["吉罗纳","赫罗纳"],"VALB":["瓦伦西亚","巴伦西亚"],"BARB":["巴塞罗那","巴萨"],"RMAB":["皇家马德里","皇马"],"CORUNAB":["拉科鲁尼亚","拉科"]},"FTB":{"IPS":["伊普斯维奇","Ipswich Town","伊普斯","IPSWICH","IPSWICH TOWN"],"BRE":["布伦特福德","Brentford","布伦特","BRENTFORD"],"TOT":["热刺","Tottenham Hotspur","Tottenham","托特纳姆","托特纳姆热刺","TOTTENHAM","TOTTENHAM HOTSPUR","SPURS_EPL"],"BOU":["伯恩茅斯","AFC Bournemouth","Bournemouth","BOURNEMOUTH","AFC BOURNEMOUTH"],"HUL":["赫尔城","Hull City","HULL","HULL CITY"],"LIV":["利物浦","Liverpool","LIVERPOOL"],"ARS":["阿森纳","Arsenal","ARSENAL"],"CHE":["切尔西","Chelsea","CHELSEA"],"AVL":["阿斯顿维拉","Aston Villa","维拉","ASTON VILLA"],"FUL":["富勒姆","Fulham","FULHAM"],"BHA":["布莱顿","Brighton & Hove Albion","Brighton","BRIGHTON"],"MCI":["曼城","Manchester City","Man City","MANCHESTER CITY","MAN CITY"],"EVE":["埃弗顿","Everton","EVERTON"],"MUN":["曼联","Manchester United","Man United","曼彻斯特联"],"NEW":["纽卡斯尔","Newcastle United","纽卡斯尔联","纽卡斯"],"INT":["国际米兰","Internazionale","Inter Milan","Inter","国米"],"COM":["科莫","Como","Como 1907"],"RMA":["皇马","Real Madrid","皇家马德里"],"BAR":["巴萨","Barcelona","巴塞罗那","FC Barcelona"],"CRY":["水晶宫","Crystal Palace"],"LEE":["利兹联","Leeds United"],"NFO":["诺丁汉森林","Nottingham Forest","诺丁汉"],"SUN":["桑德兰","Sunderland"],"WHU":["西汉姆联","West Ham United","西汉姆"],"WOL":["狼队","Wolverhampton Wanderers","Wolves"],"BUR":["伯恩利","Burnley"],"LEI":["莱斯特城","Leicester City"],"SOU":["南安普敦","Southampton","南安普顿"],"COV":["考文垂","Coventry City"],"MID":["米德尔斯堡","Middlesbrough"],"ATM":["马竞","Atletico Madrid","Atlético de Madrid","马德里竞技","马竞技"],"ATH":["毕尔巴鄂","Athletic Club","Athletic Bilbao","毕尔巴鄂竞技"],"BET":["贝蒂斯","Real Betis","皇家贝蒂斯"],"RSO":["皇家社会","Real Sociedad"],"VIL":["比利亚雷亚尔","Villarreal","比利亚雷"],"SEV":["塞维利亚","Sevilla"],"VAL":["瓦伦西亚","Valencia","巴伦西亚"],"GIR":["赫罗纳","Girona"],"GET":["赫塔费","Getafe"],"ESP":["西班牙人","Espanyol"],"OSA":["奥萨苏纳","Osasuna"],"CEL":["塞尔塔","Celta Vigo","Celta de Vigo"],"RAY":["巴列卡诺","Rayo Vallecano"],"MLL":["马略卡","Mallorca"],"ALA":["阿拉维斯","Alaves","Deportivo Alaves"],"ELC":["埃尔切","Elche"],"LEV":["莱万特","Levante"],"OVI":["奥维耶多","Real Oviedo"],"BAY":["拜仁","Bayern Munich","拜仁慕尼黑","FC Bayern München","MUNB"],"BVB":["多特蒙德","Borussia Dortmund","多特"],"B04":["勒沃库森","Bayer Leverkusen","Bayer 04 Leverkusen","勒沃库","LEV04"],"RBL":["莱比锡","RB Leipzig","莱比锡红牛"],"SGE":["法兰克福","Eintracht Frankfurt"],"VFB":["斯图加特","VfB Stuttgart"],"SCF":["弗赖堡","SC Freiburg","弗莱堡"],"MAI":["美因茨","Mainz","Mainz 05","1. FSV Mainz 05"],"BMG":["门兴","Borussia Monchengladbach","门兴格拉德巴赫"],"TSG":["霍芬海姆","TSG Hoffenheim","Hoffenheim"],"WOB":["沃尔夫斯堡","VfL Wolfsburg","沃尔夫"],"FCU":["柏林联合","1. FC Union Berlin","Union Berlin"],"SVW":["不来梅","Werder Bremen","云达不来梅"],"FCA":["奥格斯堡","FC Augsburg","Augsburg"],"KOE":["科隆","1. FC Koln","Cologne"],"HSV":["汉堡","Hamburg","Hamburger SV"],"STP":["圣保利","St. Pauli","FC St. Pauli"],"HDH":["海登海姆","Heidenheim","1. FC Heidenheim"],"MILAN":["AC米兰","AC Milan","米兰","Milan"],"JUV":["尤文图斯","Juventus","尤文"],"NAP":["那不勒斯","Napoli"],"ROM":["罗马","AS Roma","Roma"],"LAZ":["拉齐奥","Lazio"],"ATA":["亚特兰大","Atalanta"],"FIO":["佛罗伦萨","Fiorentina"],"BOL":["博洛尼亚","Bologna"],"TORINO":["都灵","Torino"],"UDI":["乌迪内斯","Udinese"],"GEN":["热那亚","Genoa"],"CAG":["卡利亚里","Cagliari"],"PAR":["帕尔马","Parma"],"VER":["维罗纳","Hellas Verona"],"LEC":["莱切","Lecce"],"SASU":["萨索洛","Sassuolo"],"PIS":["比萨","Pisa"],"CRE":["克雷莫纳","Cremonese"],"PSG":["巴黎圣日耳曼","Paris Saint-Germain","大巴黎","巴黎圣曼"],"MAR":["马赛","Marseille","Olympique de Marseille"],"LYO":["里昂","Lyon","Olympique Lyonnais"],"MON":["摩纳哥","AS Monaco","Monaco"],"LIL":["里尔","Lille"],"NIC":["尼斯","Nice"],"REN":["雷恩","Rennes"],"RCL":["朗斯","Lens"],"STR":["斯特拉斯堡","Strasbourg"],"BST":["布雷斯特","Brest"],"NAN":["南特","Nantes"],"TOU":["图卢兹","Toulouse"],"AUX":["欧塞尔","Auxerre"],"HAV":["勒阿弗尔","Le Havre"],"ANG":["昂热","Angers"],"MET":["梅斯","Metz"],"PFC":["巴黎FC","Paris FC"],"LOR":["洛里昂","Lorient"],"MACFC":["麦克阿瑟FC","麦克阿瑟","Macarthur FC"],"ADELAIDE":["阿德莱德联","阿德莱德","阿德莱德联队","Adelaide United FC","Adelaide United"],"CCMAR":["中央海岸水手","中央海岸","中岸水手","Central Coast Mariners FC","Central Coast Mariners"],"SYDFC":["悉尼FC","悉尼","Sydney FC"],"MELCITY":["墨尔本城","墨尔本城市","Melbourne City FC","Melbourne City"],"AUKFC":["奥克兰FC","奥克兰","Auckland FC"],"BRIROAR":["布里斯班狮吼","布里斯班","Brisbane Roar FC","Brisbane Roar"],"MELVIC":["墨尔本胜利","墨胜利","Melbourne Victory"],"NEWJETS":["纽卡斯尔喷气机","纽喷气机","Newcastle Jets"],"PERGL":["珀斯光荣","珀斯","Perth Glory FC","Perth Glory"],"WELPH":["惠灵顿凤凰","惠灵顿","Wellington Phoenix"],"WSW":["西悉尼流浪者","西悉尼","西悉尼漫步者","Western Sydney Wanderers FC","Western Sydney Wanderers"],"SCLARA":["圣克拉拉","Santa Clara"],"ESTAM":["阿马多拉之星","阿马多拉","Estrela","Estrela Amadora"],"GILV":["吉维森特","吉尔维森特","Gil Vicente"],"AROU":["阿罗卡","Arouca"],"FCPORTO":["波尔图","FC Porto"],"NACPT":["葡国民","马德拉国民","葡萄牙国民","C.D. Nacional","Nacional"],"BRAGAPT":["布拉加","Braga"],"MARPT":["马里迪莫","马里迪域","Maritimo"],"ACVIS":["维塞乌","维塞乌学院","Académico de Viseu"],"ALVERCA":["艾华卡","阿尔韦卡","Alverca"],"SLB":["本菲卡","Benfica"],"CASAPIA":["卡萨皮亚","卡萨比亚","Casa Pia"],"ESTORIL":["埃斯托里尔","埃斯托里","Estoril"],"FAMPT":["法马利康","法马利卡奥","FC Famalicao"],"MOREIR":["摩雷伦斯","莫雷拉人","Moreirense"],"RIOAVE":["里奥阿维","阿维河","Rio Ave"],"SCPPT":["葡萄牙体育","里斯本竞技","里斯本","Sporting CP"],"GUIMPT":["吉马良斯","Vitória de Guimaraes"]}};
+  const TEAM_DICT={"BKT":{"SAS":["马刺","圣安东尼奥马刺","SA","SPURS","San Antonio Spurs","Spurs"],"LAL":["湖人","洛杉矶湖人","LAKERS","Los Angeles Lakers","Lakers"],"HOU":["火箭","休斯敦火箭","Houston Rockets","Rockets"],"MIN":["森林狼","明尼苏达森林狼","TIMBERWOLVES","Minnesota Timberwolves","Timberwolves"],"MEM":["灰熊","孟菲斯灰熊","GRIZZLIES","Memphis Grizzlies","Grizzlies"],"DAL":["独行侠","达拉斯独行侠","MAVERICKS","Dallas Mavericks","Mavericks","小牛","达拉斯小牛"],"DEN":["掘金","丹佛掘金","NUGGETS","Denver Nuggets","Nuggets"],"POR":["开拓者","波特兰开拓者","TRAIL BLAZERS","BLAZERS","Portland Trail Blazers","Blazers"],"OKC":["雷霆","俄克拉荷马城雷霆","THUNDER","Oklahoma City Thunder","Thunder"],"GSW":["勇士","金州勇士","GS","WARRIORS","Golden State Warriors","Warriors"],"PHX":["太阳","菲尼克斯太阳","PHO","SUNS","Phoenix Suns","Suns"],"UTA":["爵士","犹他爵士","UTAH","JAZZ","Utah Jazz","Jazz"],"NOP":["鹈鹕","新奥尔良鹈鹕","NO","PELICANS","New Orleans Pelicans","Pelicans"],"LAC":["快船","洛杉矶快船","CLIPPERS","LA Clippers","Clippers","Los Angeles Clippers"],"SAC":["国王","萨克拉门托国王","Sacramento Kings","Kings"],"BOS":["凯尔特人","波士顿凯尔特人","CELTICS","Boston Celtics","Celtics"],"MIA":["热火","迈阿密热火","HEAT","Miami Heat","Heat"],"PHI":["76人","费城76人","76ERS","SIXERS","Philadelphia 76ers","76ers"],"ATL":["老鹰","亚特兰大老鹰","HAWKS","Atlanta Hawks","Hawks"],"DET":["活塞","底特律活塞","PISTONS","Detroit Pistons","Pistons"],"ORL":["魔术","奥兰多魔术","MAGIC","Orlando Magic","Magic"],"NYK":["尼克斯","纽约尼克斯","NY","KNICKS","New York Knicks","Knicks"],"CLE":["骑士","克利夫兰骑士","Cleveland Cavaliers","Cavaliers"],"CHI":["公牛","芝加哥公牛","BULLS","Chicago Bulls","Bulls"],"IND":["步行者","印第安纳步行者","PACERS","Indiana Pacers","Pacers"],"TOR":["猛龙","多伦多猛龙","RAPTORS","Toronto Raptors","Raptors"],"CHA":["黄蜂","夏洛特黄蜂","HORNETS","Charlotte Hornets","Hornets"],"BKN":["篮网","布鲁克林篮网","NETS","Brooklyn Nets","Nets"],"WAS":["奇才","华盛顿奇才","WSH","WIZARDS","Washington Wizards","Wizards"],"MIL":["雄鹿","密尔沃基雄鹿","Milwaukee Bucks","Bucks"],"JOVB":["尤文图特","约文图特"],"BASKON":["巴斯克尼亚","巴斯克"],"HAMT":["汉堡塔楼","汉堡"],"ALBAB":["ALBA柏林","阿尔巴","柏林阿尔巴"],"BURGOS":["圣帕罗布哥斯","布尔戈斯"],"JENA":["耶拿科学城","耶拿"],"LLEIDA":["莱里达","列伊达"],"BAMBERG":["保罗沙","班堡"],"WURZ":["维尔茨堡","维尔茨堡奥利弗"],"OBRA":["奥布拉多","奥布拉多伊罗"],"UCAM":["穆尔西亚","穆尔西亚天主大学","穆尔天主"],"GIRONAB":["吉罗纳","赫罗纳"],"VALB":["瓦伦西亚","巴伦西亚"],"BARB":["巴塞罗那","巴萨"],"RMAB":["皇家马德里","皇马"],"CORUNAB":["拉科鲁尼亚","拉科"]},"FTB":{"IPS":["伊普斯维奇","Ipswich Town","伊普斯","IPSWICH","IPSWICH TOWN"],"BRE":["布伦特福德","Brentford","布伦特","BRENTFORD"],"TOT":["热刺","Tottenham Hotspur","Tottenham","托特纳姆","托特纳姆热刺","TOTTENHAM","TOTTENHAM HOTSPUR","SPURS_EPL"],"BOU":["伯恩茅斯","AFC Bournemouth","Bournemouth","BOURNEMOUTH","AFC BOURNEMOUTH"],"HUL":["赫尔城","Hull City","HULL","HULL CITY"],"LIV":["利物浦","Liverpool","LIVERPOOL"],"ARS":["阿森纳","Arsenal","ARSENAL"],"CHE":["切尔西","Chelsea","CHELSEA"],"AVL":["阿斯顿维拉","Aston Villa","维拉","ASTON VILLA"],"FUL":["富勒姆","Fulham","FULHAM"],"BHA":["布莱顿","Brighton & Hove Albion","Brighton","BRIGHTON"],"MCI":["曼城","Manchester City","Man City","MANCHESTER CITY","MAN CITY"],"EVE":["埃弗顿","Everton","EVERTON"],"MUN":["曼联","Manchester United","Man United","曼彻斯特联"],"NEW":["纽卡斯尔","Newcastle United","纽卡斯尔联","纽卡斯"],"INT":["国际米兰","Internazionale","Inter Milan","Inter","国米"],"COM":["科莫","Como","Como 1907"],"RMA":["皇马","Real Madrid","皇家马德里"],"BAR":["巴萨","Barcelona","巴塞罗那","FC Barcelona"],"CRY":["水晶宫","Crystal Palace"],"LEE":["利兹联","Leeds United"],"NFO":["诺丁汉森林","Nottingham Forest","诺丁汉"],"SUN":["桑德兰","Sunderland"],"WHU":["西汉姆联","West Ham United","西汉姆"],"WOL":["狼队","Wolverhampton Wanderers","Wolves"],"BUR":["伯恩利","Burnley"],"LEI":["莱斯特城","Leicester City"],"SOU":["南安普敦","Southampton","南安普顿"],"COV":["考文垂","Coventry City"],"MID":["米德尔斯堡","Middlesbrough"],"ATM":["马竞","Atletico Madrid","Atlético de Madrid","马德里竞技","马竞技"],"ATH":["毕尔巴鄂","Athletic Club","Athletic Bilbao","毕尔巴鄂竞技"],"BET":["贝蒂斯","Real Betis","皇家贝蒂斯"],"RSO":["皇家社会","Real Sociedad"],"VIL":["比利亚雷亚尔","Villarreal","比利亚雷"],"SEV":["塞维利亚","Sevilla"],"VAL":["瓦伦西亚","Valencia","巴伦西亚"],"GIR":["赫罗纳","Girona"],"GET":["赫塔费","Getafe","赫塔菲"],"ESP":["西班牙人","Espanyol"],"OSA":["奥萨苏纳","Osasuna"],"CEL":["塞尔塔","Celta Vigo","Celta de Vigo"],"RAY":["巴列卡诺","Rayo Vallecano"],"MLL":["马略卡","Mallorca"],"ALA":["阿拉维斯","Alaves","Deportivo Alaves"],"ELC":["埃尔切","Elche"],"LEV":["莱万特","Levante"],"OVI":["奥维耶多","Real Oviedo"],"BAY":["拜仁","Bayern Munich","拜仁慕尼黑","FC Bayern München","MUNB"],"BVB":["多特蒙德","Borussia Dortmund","多特"],"B04":["勒沃库森","Bayer Leverkusen","Bayer 04 Leverkusen","勒沃库","LEV04"],"RBL":["莱比锡","RB Leipzig","莱比锡红牛","RB莱比锡","莱红牛"],"SGE":["法兰克福","Eintracht Frankfurt"],"VFB":["斯图加特","VfB Stuttgart"],"SCF":["弗赖堡","SC Freiburg","弗莱堡"],"MAI":["美因茨","Mainz","Mainz 05","1. FSV Mainz 05"],"BMG":["门兴","Borussia Monchengladbach","门兴格拉德巴赫"],"TSG":["霍芬海姆","TSG Hoffenheim","Hoffenheim"],"WOB":["沃尔夫斯堡","VfL Wolfsburg","沃尔夫"],"FCU":["柏林联合","1. FC Union Berlin","Union Berlin"],"SVW":["不来梅","Werder Bremen","云达不来梅","云达不莱梅"],"FCA":["奥格斯堡","FC Augsburg","Augsburg"],"KOE":["科隆","1. FC Koln","Cologne"],"HSV":["汉堡","Hamburg","Hamburger SV"],"STP":["圣保利","St. Pauli","FC St. Pauli"],"HDH":["海登海姆","Heidenheim","1. FC Heidenheim"],"MILAN":["AC米兰","AC Milan","米兰","Milan"],"JUV":["尤文图斯","Juventus","尤文"],"NAP":["那不勒斯","Napoli"],"ROM":["罗马","AS Roma","Roma"],"LAZ":["拉齐奥","Lazio"],"ATA":["亚特兰大","Atalanta"],"FIO":["佛罗伦萨","Fiorentina"],"BOL":["博洛尼亚","Bologna"],"TORINO":["都灵","Torino"],"UDI":["乌迪内斯","Udinese"],"GEN":["热那亚","Genoa"],"CAG":["卡利亚里","Cagliari"],"PAR":["帕尔马","Parma"],"VER":["维罗纳","Hellas Verona"],"LEC":["莱切","Lecce"],"SASU":["萨索洛","Sassuolo"],"PIS":["比萨","Pisa"],"CRE":["克雷莫纳","Cremonese"],"PSG":["巴黎圣日耳曼","Paris Saint-Germain","大巴黎","巴黎圣曼"],"MAR":["马赛","Marseille","Olympique de Marseille"],"LYO":["里昂","Lyon","Olympique Lyonnais"],"MON":["摩纳哥","AS Monaco","Monaco"],"LIL":["里尔","Lille"],"NIC":["尼斯","Nice"],"REN":["雷恩","Rennes"],"RCL":["朗斯","Lens"],"STR":["斯特拉斯堡","Strasbourg","斯特拉斯"],"BST":["布雷斯特","Brest"],"NAN":["南特","Nantes"],"TOU":["图卢兹","Toulouse"],"AUX":["欧塞尔","Auxerre"],"HAV":["勒阿弗尔","Le Havre","Le Havre AC"],"ANG":["昂热","Angers"],"MET":["梅斯","Metz"],"PFC":["巴黎FC","Paris FC"],"LOR":["洛里昂","Lorient"],"MACFC":["麦克阿瑟FC","麦克阿瑟","Macarthur FC"],"ADELAIDE":["阿德莱德联","阿德莱德","阿德莱德联队","Adelaide United FC","Adelaide United"],"CCMAR":["中央海岸水手","中央海岸","中岸水手","Central Coast Mariners FC","Central Coast Mariners"],"SYDFC":["悉尼FC","悉尼","Sydney FC"],"MELCITY":["墨尔本城","墨尔本城市","Melbourne City FC","Melbourne City"],"AUKFC":["奥克兰FC","奥克兰","Auckland FC"],"BRIROAR":["布里斯班狮吼","布里斯班","Brisbane Roar FC","Brisbane Roar"],"MELVIC":["墨尔本胜利","墨胜利","Melbourne Victory"],"NEWJETS":["纽卡斯尔喷气机","纽喷气机","Newcastle Jets"],"PERGL":["珀斯光荣","珀斯","Perth Glory FC","Perth Glory"],"WELPH":["惠灵顿凤凰","惠灵顿","Wellington Phoenix"],"WSW":["西悉尼流浪者","西悉尼","西悉尼漫步者","Western Sydney Wanderers FC","Western Sydney Wanderers"],"SCLARA":["圣克拉拉","Santa Clara"],"ESTAM":["阿马多拉之星","阿马多拉","Estrela","Estrela Amadora"],"GILV":["吉维森特","吉尔维森特","Gil Vicente"],"AROU":["阿罗卡","Arouca"],"FCPORTO":["波尔图","FC Porto"],"NACPT":["葡国民","马德拉国民","葡萄牙国民","C.D. Nacional","Nacional"],"BRAGAPT":["布拉加","Braga"],"MARPT":["马里迪莫","马里迪域","Maritimo"],"ACVIS":["维塞乌","维塞乌学院","Académico de Viseu"],"ALVERCA":["艾华卡","阿尔韦卡","Alverca","阿尔维卡"],"SLB":["本菲卡","Benfica"],"CASAPIA":["卡萨皮亚","卡萨比亚","Casa Pia"],"ESTORIL":["埃斯托里尔","埃斯托里","Estoril"],"FAMPT":["法马利康","法马利卡奥","FC Famalicao"],"MOREIR":["摩雷伦斯","莫雷拉人","Moreirense"],"RIOAVE":["里奥阿维","阿维河","Rio Ave"],"SCPPT":["葡萄牙体育","里斯本竞技","里斯本","Sporting CP"],"GUIMPT":["吉马良斯","Vitória de Guimaraes"],"RACINGSANTANDER":["桑坦德竞技","Racing Santander","桑坦德"],"TROYES":["特鲁瓦","Troyes"],"SCHALKE04":["沙尔克04","Schalke 04"],"DEPORTIVO":["拉科鲁尼亚","Deportivo","Deportivo La Coruña","拉科"],"MONZA":["蒙扎","Monza","AC Monza"],"VENEZIA":["威尼斯","Venezia"],"LEMANS":["勒芒","Le Mans"],"FROSINONE":["弗罗西诺内","Frosinone","弗洛西诺"],"SCPADERBORN07":["帕德博恩","SC Paderborn 07"],"SVELVERSBERG":["埃尔沃斯贝格","SV Elversberg","埃沃斯堡"],"MALAGA":["马拉加","Málaga"]}};
   const normKey=s=>String(s||'').normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]/gu,'').toUpperCase();
   const aliases=Object.fromEntries(Object.entries(TEAM_DICT).map(([key,data])=>[key,new Map(Object.entries(data).flatMap(([id,names])=>[id,...names].map(x=>[normKey(x),id]))) ]));
   function canonTeamCode(name,sp='BKT'){const k=normKey(name);return aliases[sp]?.get(k)||k;}
@@ -8197,7 +8271,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
   function hideUnverifiedScore(m,ft){
     if(m.manual||m.isCustom)return;
     const verified=confirmedMarkets.get(m);
-    const unavailable=dataIssue(m,ft,Date.now())||!verified||verified.snapshot!==marketValues(m);
+    const unavailable=dataIssue(m,ft,Date.now())||!verified||verified.snapshot!==marketValues(m)||!confirmedSession;
     if(!unavailable)return;
     const header=$id('matchDetailHeader');
     const score=header.querySelector('.bc-proj-score');
@@ -8321,7 +8395,12 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         }
       }));
     }
-    const results=await Promise.allSettled(jobs);
+    let done=0;
+    const results=await Promise.allSettled(jobs.map(job=>job.finally(()=>{
+      done++;
+      if(news)cloudProgress('正在核对比分与消息 · '+done+' / '+jobs.length);
+      else if(syncRun?.cloud===false)syncing('正在读取赛程 · '+done+' / '+jobs.length);
+    })));
     let fallback=false;
     if(ymd&&(!events.size||results.some(r=>r.status==='rejected'))){
       const {games,available}=await archivedDate(ymd);
@@ -8329,12 +8408,62 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       for(const [key,g] of games)if(!events.has(key))events.set(key,g);
     }
     for(const g of events.values())ingest(g);
-    return {count:events.size,ok:fallback||results.some(r=>r.status==='fulfilled'),fallback};
+    return {count:events.size,ok:fallback||results.some(r=>r.status==='fulfilled'),fallback,partial:!fallback&&results.some(r=>r.status==='rejected')};
   }
-  let pulling=null;
-  function pullCloudAndLiveFeeds(manual){
+  let pulling=null,syncRun=null,syncHideTimer=0,cloudStamp='',pullPhase='';
+  const syncButtons=['btnOneClickMagic','btnCloudPollStatus','btnForceRealtimePull','btnFetchLiveEspn',
+    'btnFetchSelectedDateLive','btnAutoCheckFinalScores'];
+  function syncView(mode,message,stamp=''){
+    const strip=$id('syncStrip');
+    strip.hidden=false;
+    strip.dataset.state=mode;
+    $id('syncStage').textContent=message;
+    $id('syncStamp').textContent=stamp;
+    $id('syncRetry').hidden=mode!=='error';
+    $id('syncHide').hidden=mode==='loading';
+  }
+  function syncing(phase){
+    if(syncRun)syncView('loading',phase,cloudStamp?'云端快照 '+cloudStamp:'正在联网，请稍候');
+  }
+  function cloudProgress(phase){
+    pullPhase=phase;
+    if(syncRun?.cloud)syncing(phase);
+  }
+  async function withSync(id,work){
+    if(syncRun)return;
+    clearTimeout(syncHideTimer);
+    const trigger=$id(id),buttons=syncButtons.map($id).filter(b=>b&&!b.disabled);
+    syncRun={cloud:id!=='btnFetchSelectedDateLive'};
+    for(const b of buttons)b.disabled=true;
+    trigger.setAttribute('aria-busy','true');
+    trigger.classList.add('sync-trigger');
+    if(id==='btnCloudPollStatus')$id('cloudPollCountdown').textContent='同步中';
+    syncing(syncRun.cloud?(pullPhase||'正在读取云端赔率'):'正在读取当日赛程');
+    $id('syncHide').onclick=()=>{$id('syncStrip').hidden=true;};
+    $id('syncRetry').onclick=()=>trigger.click();
+    try{
+      // The first paint must not wait for a JSON parse, recalculation or a joined auto poll.
+      await new Promise(resolve=>setTimeout(resolve,20));
+      const outcome=await work();
+      const when='北京时间 '+bjDate().slice(11,19);
+      const stamp=id==='btnFetchSelectedDateLive'?'':(cloudStamp?' · 云端快照 '+cloudStamp:'');
+      syncView(outcome.ok?'done':'error',outcome.text,when+stamp);
+      if(outcome.ok)syncHideTimer=setTimeout(()=>{$id('syncStrip').hidden=true;},6500);
+    }catch(error){
+      syncView('error','同步未完成，请检查网络后重试',cloudStamp?'上次云端快照 '+cloudStamp:'已保留原有记录');
+    }finally{
+      for(const b of buttons)b.disabled=false;
+      trigger.classList.remove('sync-trigger');
+      trigger.setAttribute('aria-busy','false');
+      if(id==='btnCloudPollStatus')$id('cloudPollCountdown').textContent='同步';
+      syncRun=null;
+    }
+  }
+  function pullCloudAndLiveFeeds(manual,id='btnCloudPollStatus'){
+    if(manual)return withSync(id,()=>pullCloudAndLiveFeeds(false));
     if(pulling)return pulling;
-    pulling=refreshFeeds(manual).finally(()=>{pulling=null;});
+    pulling=refreshFeeds().catch(()=>({ok:false,text:'云端读取失败，请重试'}))
+      .finally(()=>{pulling=null;pullPhase='';});
     return pulling;
   }
   function publishFeedState(){
@@ -8353,12 +8482,101 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     const editing=document.activeElement?.matches('input,textarea,select')||document.querySelector('[role=dialog] input:focus,.multi-sheet-backdrop.open,.review-drawer-backdrop.open,.layer.open');
     if(!editing&&tourIdx<0)renderAll();
   }
-  async function refreshFeeds(manual){
+
+  // Read-only public snapshot, independent of local grading and Gist imports.
+  let cloudWeek=null,weekOffline=false;
+  function weekLockTime(value){
+    const s=String(value||'');
+    if(/^\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d)?$/.test(s))return s.slice(0,16).replace('T',' ');
+    if(/(Z|[+-]\d\d:?\d\d)$/.test(s)&&Number.isFinite(Date.parse(s)))return bjDate(s).slice(0,16).replace('T',' ');
+    return '';
+  }
+  const weekStorage='sporttery.llllll.week.v1';
+  function saveWeek(snapshot){
+    cloudWeek=snapshot;
+    try{localStorage.setItem(weekStorage,JSON.stringify({beijing_time:snapshot.stamp,retainedArchive:snapshot.rows}));}catch{}
+  }
+  function loadWeek(){
+    try{
+      const cached=JSON.parse(localStorage.getItem(weekStorage)||'null');
+      if(cached&&weekLockTime(cached.beijing_time)){
+        cloudWeek=publicWeekSnapshot(cached);
+        if(cloudWeek){weekOffline=true;saveWeek(cloudWeek);}
+      }
+    }catch{}
+  }
+  function publicWeekSnapshot(feed){
+    const source=feed.recentRecommendations?.rows??feed.retainedArchive;
+    if(!Array.isArray(source))return null;
+    const now=todayCN(),first=moveDay(now,-6);
+    const rows=new Map();
+    for(const item of source){
+      if(!item?.id||!['FTB','BKT'].includes(item.sport))continue;
+      const locked=weekLockTime(item.lockedDate);
+      if(!locked||locked.slice(0,10)<first||locked.slice(0,10)>now)continue;
+      const finished=/^\d+:\d+$/.test(item.finalScore||'')&&['won','lost'].includes(item.status);
+      const verified=finished&&grade(item,...item.finalScore.split(':').map(Number))===(item.status==='won');
+      if(!rows.has(item.id)||verified)
+        rows.set(item.id,{...item,locked,status:verified?item.status:'pending'});
+    }
+    return {stamp:weekLockTime(feed.beijing_time||feed.updated_at),rows:[...rows.values()]};
+  }
+
+  function renderCloudWeek(){
+    const day=$id('weekDay'),sport=$id('weekSport'),today=todayCN();
+    const dates=Array.from({length:7},(_,i)=>moveDay(today,-i));
+    if(day.dataset.today!==today){
+      const selection=day.value;
+      day.replaceChildren(new Option('全部 7 天',''),...dates.map(d=>new Option(d,d)));
+      day.value=dates.includes(selection)?selection:'';
+      day.dataset.today=today;
+    }
+    const records=(cloudWeek?.rows||[]).filter(r=>dates.includes(r.locked.slice(0,10)));
+    const retry=weekOffline?'云端同步失败，请点顶部「同步」重试。':'';
+    $id('weekCount').textContent=cloudWeek?
+      dates[6].slice(5)+' 至 '+today.slice(5)+' · '+records.length+' 单 · '+(weekOffline?'上次记录':$id('cloudWeek').open?'收起复盘':'展开查看复盘'):
+      retry||'正在读取云端记录…';
+    $id('weekSource').textContent=retry+(cloudWeek?.stamp?'云端快照 '+cloudWeek.stamp+'（北京时间）':'');
+    const rows=records.filter(r=>(!day.value||r.locked.startsWith(day.value))&&(!sport.value||r.sport===sport.value))
+      .sort((a,b)=>b.locked.localeCompare(a.locked));
+    const settled=rows.filter(r=>r.status!=='pending'),wins=settled.filter(r=>r.status==='won');
+    const n=settled.length;
+    const percent=v=>(100*v).toFixed(1)+'%';
+    const roi=n&&settled.every(r=>validSP(r.sp))?percent(wins.reduce((sum,r)=>sum+r.sp,0)/n-1):'—';
+    $id('weekStats').innerHTML=rows.length?`
+      <span>${n?'命中':'已核分'} <strong>${n?wins.length+' / '+n:'0'}</strong></span>
+      <span>命中率 <strong>${n?percent(wins.length/n):'—'}</strong></span>
+      <span>模拟收益率 <strong>${roi}</strong></span>
+      <span>待开奖 <strong>${rows.length-n}</strong></span>`:'';
+    const list=$id('weekList');
+    if(!rows.length){
+      list.textContent=cloudWeek?(records.length?'未找到符合筛选条件的记录，可切换日期或球种。':'近 7 天暂无云端推荐，符合条件后会自动留存。'):'';
+      return;
+    }
+    list.innerHTML=rows.map(r=>{
+      const ft=r.sport==='FTB',esc=escapeNewsText;
+      const projected=Array.isArray(r.projection)&&r.projection.length===2&&r.projection.every(Number.isInteger)?r.projection.join(':'):'—';
+      const status={pending:'待开奖',won:'命中',lost:'未命中'}[r.status];
+      const pick=String(r.shopWords||'').replace(/^周[一二三四五六日]\d{3}\s*/,'');
+      return `<article class="archive-slip st-${r.status} ${ft?'is-ftb':'is-bkt'}">
+        <div class="week-top"><small>${esc(r.locked)} 锁定</small><strong>${status}</strong></div>
+        <small>${ft?'足球':'篮球'} · ${esc(r.code)} · 开赛日 ${esc(r.matchYmd||'—')}</small>
+        <strong class="editorial-serif week-match">${ft?'主':'客'} ${esc(r.leftTeam)} vs ${esc(r.rightTeam)} ${ft?'客':'主'}</strong>
+        <div>${esc(pick||'玩法未记录')} · 赔率 ${validSP(r.sp)?r.sp.toFixed(2):'—'}</div>
+        <div class="week-score"><span>预测 <b class="mono-num">${projected}</b></span>
+          <span>完场 <b class="mono-num">${r.status==='pending'?'—':esc(r.finalScore)}</b></span></div>
+      </article>`;
+    }).join('');
+  }
+
+  async function refreshFeeds(){
+    cloudProgress("正在读取云端赔率");
     ensureCloudIntelState();ensureArchiveState();
-    let cloudFetched=false;
+    let cloudFetched=false,cloudTimedOut=false;
     try{
       const cf=await fetchJSON('./daily_live_feed.json?t='+Date.now());
       if(!cf.updated_at&&!cf.beijing_time)throw Error('Missing timestamp');
+      const snapshot=publicWeekSnapshot(cf);
       state.aiRecArchive=mergeRecords(state.aiRecArchive,cf.retainedArchive);
       for(const it of cf.latestIntel||[])addIntel(it);
       for(const g of cf.completedScores||[])ingest(g,false);
@@ -8373,43 +8591,68 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       $id('cloudFeedSourceTag').textContent='云端 · '+(cf.beijing_time||cf.updated_at);
       confirmedSession=cf.decisionVersion===2;
       updateCloudSummary(cf);cloudFetched=true;
-    }catch(err){confirmedSession=false;for(const m of [...state.matches,...state.ftbMatches])confirmedMarkets.delete(m);$id('clockStatusText').textContent='暂时无法读取云端，沿用已存数据';}
+      cloudStamp=weekLockTime(cf.beijing_time||cf.updated_at);
+      if(snapshot)saveWeek(snapshot);
+      weekOffline=!snapshot;
+    }catch(err){cloudTimedOut=err.name==='AbortError';confirmedSession=false;for(const m of [...state.matches,...state.ftbMatches])confirmedMarkets.delete(m);$id('clockStatusText').textContent='暂时无法读取云端，沿用已存数据';}
+    if(!cloudFetched)weekOffline=true;
     $id('btnCloudPollStatus').classList.toggle('offline',!cloudFetched);
     publishFeedState();
+    cloudProgress('正在核对比分与消息');
     const result=await pollEspn('',true);
     publishFeedState();
     if(!result.ok&&cloudFetched)$id('cloudFeedSourceTag').textContent+=' · 使用云端 ESPN 快照';
-    if(manual)showToast((cloudFetched?'云端同步完成':'云端暂不可用')+(result.ok?' · ESPN 返回 '+result.count+' 场':cloudFetched?' · 使用云端 ESPN 快照':' · ESPN 暂不可用'));
+    if(!cloudFetched)return {ok:false,text:cloudTimedOut?'云端读取超时，请重试':'云端赔率未更新，请重试'};
+    if(!confirmedSession)return {ok:false,fetched:true,text:'云端数据版本待核对，暂时观望'};
+    if(cloudStamp&&Date.now()-Date.parse(cloudStamp.replace(' ','T')+':00+08:00')>=3600000)
+      return {ok:false,fetched:true,text:'云端快照超过一小时，等待刷新'};
+    if(!result.ok||result.partial)return {ok:false,fetched:true,text:'已同步云端，部分实时比分暂用快照'};
+    return {ok:true,text:'云端已同步 · 比分源返回 '+result.count+' 场'};
   }
-  async function fetchLiveMatchesForSelectedDate(){
+  function fetchLiveMatchesForSelectedDate(){
     const ymd=state.selectedDateYmd==='ALL'||!state.selectedDateYmd?todayCN():state.selectedDateYmd;
-    const b=$id('btnFetchSelectedDateLive');b.disabled=true;
-    try{
+    return withSync('btnFetchSelectedDateLive',async()=>{
       const result=await pollEspn(ymd);
-      state.selectedDateYmd=ymd;publishFeedState();renderAll();
-      showToast(result.ok?(result.fallback?'云端档案 · ':'')+ymd+' · '+getWeekdayNameFromYmd(ymd)+' · 匹配 '+countMatchesForDateYmd(ymd)+' 场':'此日期尚无可用档案，已保留本机赛程');
-    }finally{b.disabled=false;}
+      if(!state.selectedDateYmd||state.selectedDateYmd==='ALL')state.selectedDateYmd=ymd;
+      publishFeedState();
+      return {ok:result.ok&&!result.partial,text:!result.ok?'赛程读取失败，保留原记录':
+        (result.fallback?'云端档案 · ':result.partial?'部分赛程未返回 · ':'')+ymd+' · 匹配 '+countMatchesForDateYmd(ymd)+' 场'};
+    });
   }
-  async function runOneClickAutoFetch(){
-    const b=$id('btnOneClickMagic');b.disabled=true;
-    try{
-      await pullCloudAndLiveFeeds(false);
-      const ymd=state.selectedDateYmd;
-      if(ymd&&ymd!=='ALL')return await fetchLiveMatchesForSelectedDate();
-      const results=await Promise.all([pollEspn(todayCN()),pollEspn(moveDay(todayCN(),1))]);
-      publishFeedState();renderAll();
-      showToast(results.some(x=>x.ok)?'已核对今明两天的 NBA 和欧洲五大联赛赛程':'本次未收到实时赛程，已保留云端和本机数据');
-    }finally{b.disabled=false;}
+  function runOneClickAutoFetch(){
+    const ymd=state.selectedDateYmd;
+    return withSync('btnOneClickMagic',async()=>{
+      const cloud=await pullCloudAndLiveFeeds(false);
+      // Keep the calendar usable during a cloud-feed outage.
+      syncing('正在核对'+(ymd&&ymd!=='ALL'?ymd:'今明两天')+'的赛程');
+      const dates=ymd&&ymd!=='ALL'?[ymd]:[todayCN(),moveDay(todayCN(),1)];
+      const results=await Promise.all(dates.map(d=>pollEspn(d)));
+      publishFeedState();
+      if(!cloud.ok)return cloud;
+      if(results.some(r=>!r.ok||r.partial))return {ok:false,text:'云端已更新，部分赛程未返回'};
+      const count=dates.reduce((n,d)=>n+countMatchesForDateYmd(d),0);
+      return {ok:true,text:(results.some(r=>r.fallback)?'已核对云端档案':'赛程同步完成')+' · 匹配 '+count+' 场'};
+    });
   }
-  async function autoCheckPendingArchiveScores(manual){
-    await pullCloudAndLiveFeeds(false);
-    const dates=[...new Set(state.aiRecArchive.filter(a=>a.status==='pending'&&a.matchYmd&&a.matchYmd<=todayCN()).map(a=>a.matchYmd))];
-    for(const day of dates)await pollEspn(day);
-    publishFeedState();renderYesterdayTab();
-    if(manual)showToast('核对完成，未取得正式赛果的记录继续保留。');
+  function autoCheckPendingArchiveScores(manual){
+    const check=async()=>{
+      const cloud=await pullCloudAndLiveFeeds(false);
+      const dates=[...new Set(state.aiRecArchive.filter(a=>a.status==='pending'&&a.matchYmd&&a.matchYmd<=todayCN()).map(a=>a.matchYmd))];
+      let missing=false;
+      for(const [i,day] of dates.entries()){
+        syncing('正在核对完场比分 · '+(i+1)+' / '+dates.length);
+        const result=await pollEspn(day);
+        if(!result.ok||result.partial)missing=true;
+      }
+      publishFeedState();renderYesterdayTab();
+      if(!cloud.ok)return cloud;
+      return {ok:!missing,text:missing?'部分比分未返回，请重试':'已核对完场比分 · 未完赛的记录继续保留'};
+    };
+    return manual?withSync('btnAutoCheckFinalScores',check):check();
   }
   function renderYesterdayTab() {
     ensureArchiveState();
+    renderCloudWeek();
     updateArchivePendingBadge();
 
     const pendings = state.aiRecArchive.filter(x => x.status === "pending");
@@ -8532,6 +8775,8 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
   }
 
   function bindYesterdayArchiveEvents() {
+    $id('weekDay').onchange=$id('weekSport').onchange=renderCloudWeek;
+    $id('cloudWeek').ontoggle=renderCloudWeek;
     const btnCheck = document.getElementById("btnAutoCheckFinalScores");
     if (btnCheck) btnCheck.onclick = () => autoCheckPendingArchiveScores(true);
 
@@ -9028,11 +9273,8 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       }
       if(['Enter',' '].includes(e.key)&&e.target.matches('.match-item,.jargon,.intel-card')){ e.preventDefault();e.target.click(); }
     });
-    $id('btnCloudPollStatus').onclick=async()=>{
-      const el=$id('btnCloudPollStatus');
-      if(el.ariaBusy==='true') return;
-      el.ariaBusy='true';
-      try{await pullCloudAndLiveFeeds(true);}finally{el.ariaBusy='false';}
+    $id('btnCloudPollStatus').onclick=()=>{
+      return pullCloudAndLiveFeeds(true);
     };
     $id('btnPollToggle').addEventListener('click',()=>{$id('btnPollToggle').textContent=state.cloudAutoPoll?'暂停自动轮询':'开启自动轮询';});
     $id('btnPollToggle').textContent=state.cloudAutoPoll?'暂停自动轮询':'开启自动轮询';
@@ -9107,6 +9349,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
   bindSelfReflectionEvents();
   ensureSelfReflectState();
   ensureArchiveState();
+  loadWeek();
   bindYesterdayArchiveEvents();
   bindV11DateAndMultiEvents();
   bindFrame();

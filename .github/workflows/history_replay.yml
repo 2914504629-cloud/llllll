@@ -1,0 +1,57 @@
+name: Archived prices, rolling evaluation and validation
+
+on:
+  schedule:
+    - cron: '13 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+# Keep history requests out of the ten-minute collection loop.
+concurrency:
+  group: sporttery-history
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 10
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install archive readers
+        run: pip install -q requests 'beautifulsoup4>=4.12,<5'
+      - name: Verify settlement, odds, time boundaries and distribution guards
+        run: python -B cloud_engine/test_engine.py
+      - name: Archive completed sales days and run the same decision engine in chronological order
+        run: |
+          python -B cloud_engine/market_backtest.py --refresh
+          cat HISTORY_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish only historical files and guarded parameters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Sporttery-Cloud-Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add cloud_engine/history docs/history_report.json HISTORY_REPORT.md
+          if ! git diff --staged --quiet; then
+            git commit -m "Update historical SP, results and validation report"
+            git pull --rebase origin main
+            git push origin main
+            sleep 6
+            queued=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status != "errored") | .commit' || true)
+            if [ "$queued" != "$(git rev-parse HEAD)" ]; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+            fi
+          fi

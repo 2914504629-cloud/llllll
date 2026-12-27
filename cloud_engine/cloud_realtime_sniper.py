@@ -215,7 +215,7 @@ def settle(p,g,stamp):
 
 def evaluate_quotes(quotes, games, board, vault, now, profiles=None):
     """Run the exact same decision engine as each standalone page, once per feed."""
-    keys=('ftbEloOffsets','teamEloOffsets','ftbRatings','bktRatings','dynamicGates')
+    keys=('ftbEloOffsets','teamEloOffsets','ftbRatings','bktRatings','dynamicGates','validatedScales')
     data=dict(quotes=quotes,games=list(games),board=board,vault={k:vault.get(k,{}) for k in keys},
               profiles=profiles,now=int(now.timestamp()*1000))
     result=subprocess.run(['node',str(ROOT/'cloud_engine/decision.cjs')],
@@ -244,7 +244,18 @@ def predictions(x, g, vault, now):
     r=q['rule']
     side,line=r['pickSide'],r['line']
     ft=x['sport']=='FTB'
-    if q['ev']<q['gate'] or q['sp']<=1 or r['sport']!=x['sport']:
+    if (q['ev']<max(.045,q['gate']) or q['sp']<=1 or r['sport']!=x['sport']
+            or q['prob']-1/q['sp']<.025):
+        return
+    # Independently apply the same settlement rule to the projected score.
+    score=q.get('score')
+    if not isinstance(score,list) or len(score)!=2 or not all(type(n) is int and n>=0 for n in score):
+        return
+    sh,sa=score if ft else reversed(score)
+    if not ft and (sh==sa or min(sh,sa)<1):
+        return
+    check=dict(r,status='pending',eventId=g['eventId'])
+    if not settle(check,dict(g,completed=True,sh=sh,sa=sa),now) or check['status']!='won':
         return
     yield dict(id=f"C_{g['eventId']}_{q['pick']}_{line}",sport=x['sport'],eventId=g['eventId'],
                lockedDate=now,matchYmd=x['matchYmd'],homeKey=x['homeKey'],awayKey=x['awayKey'],
@@ -435,6 +446,8 @@ def main(check_odds=False):
     # A cold history refresh can cross a sales deadline. Recheck the clock
     # without moving the original price timestamp or extending its lifetime.
     decision_time=datetime.now(CN)
+    from replay_policy import read_scales
+    v['validatedScales']=read_scales(ROOT/'cloud_engine/history/policy.json',decision_time.date())
     evaluate_quotes(quotes,games.values(),schedule,v,decision_time,profiles)
     for x in quotes:
         if any(p['status']=='pending' and same(x,p) for p in journal):
@@ -457,8 +470,11 @@ def main(check_odds=False):
               latestIntel=news[:90],games=list(games.values()),completedScores=list(v['completedScores'].values()),
               retainedArchive=journal,dynamicGates=v['dynamicGates'],xpCount=v.get('xpCount',0),ftbXpCount=v.get('ftbXpCount',0),
               teamEloOffsets=v.get('teamEloOffsets',{}),ftbEloOffsets=v.get('ftbEloOffsets',{}))
+    from observations import capture,week
+    feed.update(recentRecommendations=week(journal,decision_time.date()),validatedScales=v['validatedScales'])
     for path,obj in [(VAULT,v),(FEED,feed)]:
         path.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    capture([feed],VAULT.parent/'observed')
     print(stamp,'markets',health['football'],health['basketball'],'games',len(games),'intel',len(news),
           'xp',feed['xpCount'],feed['ftbXpCount'],'errors',{k:s for k,s in health.items() if s!='ok'})
 

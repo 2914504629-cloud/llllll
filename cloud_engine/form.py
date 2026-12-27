@@ -31,6 +31,11 @@ def eligible(g):
     return all(len(g[k])==3 and g[k].isascii() and g[k].isalpha() for k in ('homeKey','awayKey'))
 
 
+def archived_team(league,key):
+    # Older ESPN files fell back to the ambiguous MON abbreviation in Serie A.
+    return {('意甲','MON'):'MONZA',('法甲','LEHAVREAC'):'HAV'}.get((league,key),key)
+
+
 def finals(rows):
     """Discard disputed finals, including the same fixture under two event IDs."""
     ids,fixtures={},{}
@@ -42,7 +47,8 @@ def finals(rows):
             day=date.fromisoformat(g['matchYmd'])
         except (TypeError,ValueError):
             continue
-        fixture=(g['sport'],g['league'],day,g['homeKey'],g['awayKey'])
+        fixture=(g['sport'],g['league'],day,archived_team(g['league'],g['homeKey']),
+                 archived_team(g['league'],g['awayKey']))
         key=(g['sport'],g['eventId'])
         old=ids.setdefault(key,fixture)
         if old!=fixture:

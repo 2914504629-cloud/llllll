@@ -1,5 +1,6 @@
 """Offline unit checks for matching, grading and the published data schema."""
 import unittest
+from test_replay import ReplayChecks
 import subprocess
 import requests
 from pathlib import Path
@@ -108,6 +109,8 @@ class Checks(unittest.TestCase):
         self.assertEqual(len(ps),1)
         self.assertEqual(ps[0]['pickSide'],'home')
         self.assertGreater(ps[0]['projection'][1],ps[0]['projection'][0])
+        wrong=dict(row,analysis=dict(row['analysis'],score=ps[0]['projection'][::-1]))
+        self.assertFalse(list(predictions(wrong,g,{},'2026-12-25 18:00')))
         self.assertFalse(list(predictions(row,g,{},'2026-12-25 19:01')))
         self.assertFalse(list(predictions(row,g,{},'2026-12-26 02:00')))
 
