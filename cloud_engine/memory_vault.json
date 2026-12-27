@@ -1,5 +1,5 @@
 {
-  "xpCount": 27,
+  "xpCount": 28,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -12,7 +12,8 @@
     "NBA_401910190": true,
     "NBA_401910191": true,
     "NBA_401910192": true,
-    "NBA_401910193": true
+    "NBA_401910193": true,
+    "NBA_401910194": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -74,7 +75,9 @@
     "CHI": -9.256,
     "DET": 9.256,
     "DAL": 6.744,
-    "PHX": -6.744
+    "PHX": -6.744,
+    "LAC": -3.24,
+    "MEM": 3.24
   },
   "ftbEloOffsets": {
     "LIV": 9.992,
@@ -94,7 +97,7 @@
     "MCI": 9.098
   },
   "ftbXpCount": 21,
-  "updated_at": "2026-12-27T05:50:16.227254+00:00",
+  "updated_at": "2026-12-27T05:57:33.875366+00:00",
   "predictionJournal": [],
   "completedScores": {
     "NBA_401909097": {
@@ -457,6 +460,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910194": {
+      "eventId": "NBA_401910194",
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 11:30",
+      "league": "NBA",
+      "homeKey": "LAC",
+      "awayKey": "MEM",
+      "home": "快船",
+      "away": "灰熊",
+      "sh": 100,
+      "sa": 122,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -624,6 +646,14 @@
     "PHX": {
       "off": -0.12,
       "defense": 0.12
+    },
+    "LAC": {
+      "off": -0.196,
+      "defense": 0.14
+    },
+    "MEM": {
+      "off": 0.14,
+      "defense": -0.196
     }
   }
 }
