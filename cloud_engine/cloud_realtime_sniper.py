@@ -10,6 +10,7 @@ import re
 import unicodedata
 import requests
 from odds import resolve
+from fixture_board import collect_board, reconcile_board
 
 ROOT = Path(__file__).resolve().parents[1]
 VAULT = ROOT / 'cloud_engine/memory_vault.json'
@@ -330,9 +331,12 @@ def main(check_odds=False):
         if age<300 and still_current(previous,now):
             print('SP check skipped: healthy snapshot less than five minutes old.')
             return
-    prices,odds_sources,health=collect_odds(now)
+    with ThreadPoolExecutor(max_workers=2) as tasks:
+        fixture_job=tasks.submit(collect_board,now,canon_team)
+        prices,odds_sources,health=collect_odds(now)
+        schedule=reconcile_board(fixture_job.result(),prices,odds_sources,now)
     if check_odds:
-        if age<1200 and same_odds(previous,prices,odds_sources):
+        if age<1200 and previous.get('marketSchedule')==schedule and same_odds(previous,prices,odds_sources):
             print('SP unchanged: retaining the original timestamp and skipping publication.')
             return
         print('SP changed or full refresh overdue. Publishing one consistent snapshot.')
@@ -419,6 +423,7 @@ def main(check_odds=False):
     v['completedScores']={k:g for k,g in history.items() if g['matchYmd']>=(now-timedelta(days=28)).date().isoformat()}
     v['alertedPicks']={k:t for k,t in messages.items() if str(t)>=(now-timedelta(days=30)).date().isoformat()}
     feed=dict(updated_at=v['updated_at'],beijing_time=stamp,sources=health,oddsSources=odds_sources,
+              marketSchedule=schedule,marketDay=now.date().isoformat(),
               sportteryFootball=prices['football'],sportteryBasketball=prices['basketball'],
               latestIntel=news[:90],games=list(games.values()),completedScores=list(v['completedScores'].values()),
               retainedArchive=journal,dynamicGates=v['dynamicGates'],xpCount=v.get('xpCount',0),ftbXpCount=v.get('ftbXpCount',0),

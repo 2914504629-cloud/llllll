@@ -4,6 +4,7 @@ from copy import deepcopy
 from datetime import datetime
 from unittest.mock import patch, Mock
 from odds import CN, FIVE, BAO, PRIMARY, download, resolve
+from fixture_board import parse_board, reconcile_board
 from cloud_realtime_sniper import (TEAMS, canon_team, evolve, settle, scoreboard,
                                    calibrate, predictions, same, parse_official, same_odds, snapshot_age, collect_odds,
                                    still_current)
@@ -196,6 +197,65 @@ class MarketChecks(unittest.TestCase):
         self.assertEqual(rows['basketball'][0]['quoteSource'],BAO)
         self.assertEqual(health['footballOfficial'],'HTTP 567')
         self.assertEqual((health['basketball'],health['football']),('ok','ok'))
+
+    def test_extra_price_groups(self):
+        block='<tr class="bet-more-wrap">'+''.join(
+            f'<p class="sbetbtn" data-type="jqs" data-value="{i}" data-sp="{i+2}.1"></p>'
+            for i in range(8))+'</tr>'
+        _,rows=self.read(self.football+block)
+        self.assertEqual(next(iter(rows.values()))['otherSP']['TTG']['7'],9.1)
+        _,rows=self.read(self.football+block.replace('9.1','--'))
+        self.assertFalse(next(iter(rows.values()))['otherSP'])
+        li='<input id="sps_80" value="1 2|1 2|1 2|'+' '.join(str(i) for i in range(2,14))+'">'
+        _,rows=self.read(self.basketball.replace('</tr>',li+'</tr>'),BAO)
+        values=next(iter(rows.values()))['otherSP']['WNM']
+        self.assertEqual([values['11'],values['16'],values['01'],values['06']],[2,7,8,13])
+
+
+class BoardChecks(unittest.TestCase):
+    now=datetime(2026,12,27,10,10,tzinfo=CN)
+    day=now.date()
+    html="""<a class="date on" href="/basketballlive_lqjc-20261227.html">今天</a>
+    <div class="m-team"><div class="left">
+    <div class="row1"><span>周日315</span><span class="competition">NBA</span>
+    <span>12-28 04:30</span><span class="status">未开赛</span></div>
+    <div class="row2"><span class="name">雷霆</span></div>
+    <div class="row3"><span class="name">火箭</span></div></div></div>"""
+
+    def test_numbered_without_sp(self):
+        rows=parse_board(self.html,'BKT',self.day,canon_team)
+        row=rows[0]
+        self.assertEqual((row['saleYmd'],row['matchYmd'],row['homeKey'],row['awayKey']),
+                         ('2026-12-27','2026-12-28','HOU','OKC'))
+        info=dict(football={},basketball={})
+        board={('BKT',self.day):('ok',rows)}
+        prices=dict(football=[],basketball=[])
+        listing=reconcile_board(board,prices,info,self.now)
+        self.assertEqual((listing[0]['state'],prices['basketball']),('waiting',[]))
+        c=info['basketball']['bySaleDate']['2026-12-27']
+        self.assertEqual((c['listed'],c['priced'],c['missing'],c['crossMidnight']),(1,0,['周日315'],1))
+        prices['basketball'].append(dict(row,closed=False))
+        self.assertEqual(reconcile_board(board,prices,info,self.now)[0]['state'],'priced')
+        prices['basketball'][0].update(homeKey='OKC',awayKey='HOU')
+        self.assertEqual(reconcile_board(board,prices,info,self.now)[0]['state'],'disputed')
+        self.assertTrue(prices['basketball'][0]['fixtureMismatch'])
+
+    def test_wrong_day_duplicates_and_year(self):
+        with self.assertRaises(ValueError):
+            parse_board(self.html.replace('20261227','20261226'),'BKT',self.day,canon_team)
+        self.assertFalse(parse_board(self.html.replace('周日','周一'),'BKT',self.day,canon_team))
+        self.assertFalse(parse_board(self.html+self.html.replace('雷霆','勇士'),'BKT',self.day,canon_team))
+        html=self.html.replace('1227','1231').replace('周日','周四').replace('12-28','01-01')
+        self.assertEqual(parse_board(html,'BKT',self.day.replace(day=31),canon_team)[0]['matchYmd'],'2027-01-01')
+
+    def test_football_order(self):
+        html="""<a class="date on" href="/footballlive_zqjc-20261227.html">今天</a>
+          <li class="td"><div class="th"><span class="col">周日005</span>
+          <span class="competition">英超</span><span class="time1">12-28 00:30</span>
+          <span class="type">未开赛</span><span class="home"><span class="name">曼联</span></span>
+          <span class="away"><span class="name">诺丁汉森林</span></span></div></li>"""
+        x=parse_board(html,'FTB',self.day,canon_team)[0]
+        self.assertEqual((x['code'],x['homeKey'],x['awayKey'],x['matchYmd']),('周日005','MUN','NFO','2026-12-28'))
 
 
 if __name__=='__main__':

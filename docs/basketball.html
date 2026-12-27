@@ -4039,11 +4039,14 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
       if (state.slateFilter === "fiba") return q.isFiba40;
       return true;
     });
+    const boardRows=(state.boardExtras||[]).filter(m=>matchPassesDateFilter(m,false)&&
+      (state.slateFilter==='all'||state.slateFilter==='fiba'&&m.league!=='NBA'||state.slateFilter==='nba'&&m.league==='NBA'||
+       state.slateFilter==='single'&&m.singles?.length&&!saleStopped(m)&&!m.conflict&&!quoteExpired(m)));
     if (filtered.length&&!filtered.some(x=>x.id===state.selectedMatchId)) state.selectedMatchId=filtered[0].id;
     $id('detailPanelRoot').hidden=!filtered.length;
     if(!filtered.length) {state.mobilePane="list";syncMobilePaneClass();}
     $id('btnMobShowDetail').disabled=!filtered.length;
-    document.getElementById("slateCountNum").textContent = filtered.length;
+    document.getElementById("slateCountNum").textContent = filtered.length+boardRows.length;
 
     const listEl = document.getElementById("matchListContainer");
     listEl.innerHTML = filtered.map(m => {
@@ -4070,9 +4073,15 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
           </div>
         </div>
       `;
-    }).join("") || `<div style="padding:18px;text-align:center;color:var(--text-muted);">当前筛选条件下暂无篮球赛事，切换「全部」查看完整赛程。</div>`;
+    }).join("") + boardRows.map(boardCard).join("") || `<div style="padding:18px;text-align:center;color:var(--text-muted);">当前筛选条件下暂无篮球赛事，切换「全部」查看完整赛程。</div>`;
 
-    listEl.querySelectorAll(".match-item").forEach(card => {
+    if(state.boardDay&&state.selectedDateYmd===state.boardDay){
+      const byId=new Map(filtered.map(m=>[String(m.id),m.code]));
+      const code=el=>byId.get(el.dataset.mid)||el.dataset.boardKey?.split('/').pop()||'';
+      const ordered=[...listEl.children].sort((a,b)=>code(a).localeCompare(code(b)));
+      listEl.append(...ordered);
+    }
+    listEl.querySelectorAll(".match-item[data-mid]").forEach(card => {
       card.addEventListener("click", (ev) => {
         if (ev.target.closest("button")) return;
         const mid = card.getAttribute("data-mid");
@@ -4083,6 +4092,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
         spawnRipple(ev);
         syncMobilePaneClass();
         renderSlateAndDetail();
+        renderPlainHomeworkAndHumanCard();
       });
     });
 
@@ -4500,7 +4510,19 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
       };
     }
 
+    if(selMatch.pendingSP&&!selMatch.manual){
+      verdictEl.textContent=selMatch.note;
+      document.getElementById('threePoolsContainer').textContent='胜负、让分与大小分待报价。';
+    }
+    if(!selMatch.manual&&(selMatch.pendingSP||selMatch.withdrawn||selMatch.quoteSource&&!selMatch.hasRealMargins)){
+      document.querySelectorAll('#wnmPoolCard .wnm-cell').forEach(c=>{
+        c.className='wnm-cell';
+        if(c.children[1])c.children[1].textContent='待报价';
+        if(c.children[3])c.children[3].textContent='—';
+      });
+    }
     const quickBookBtn = document.getElementById("btnQuickBookBest");
+    if(quickBookBtn&&selMatch.pendingSP&&!selMatch.manual)quickBookBtn.disabled=true;
     if (quickBookBtn) {
       quickBookBtn.onclick = (ev) => {
         bookTicketToLedger(`${selMatch.code} ${q.tA.short}vs${q.tH.short} ${bp.pool}·${bp.label}`, bp.sp, bp.prob, stake, ev,[legSnapshot(selMatch,bp)]);
@@ -6218,13 +6240,13 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         ${isBuy ? `<button type="button" class="btn btn-sm btn-ivory" id="btnFtbCopyTicket">${SVG_COPY} 复制报单口令</button>` : ""}
       </div>
     `;
-    const quoteOnly=onlyHandicap(sel);
-    if(quoteOnly){
+    const quoteOnly=onlyHandicap(sel),awaiting=sel.pendingSP&&!sel.manual;
+    if(quoteOnly||awaiting){
       const card=document.getElementById('humanPlainMatchCard');
       for(const node of [...card.children].slice(0,-1))node.style.display='none';
       const summary=document.createElement('div');
       summary.className='ticket-callout-box';
-      summary.textContent='主队让球 '+signedLine(sel.rqLine)+' · '+sel.spHhad.map(n=>n.toFixed(2)).join(' / ')+'。暂缺胜平负报价，仅展示让球赔率。';
+      summary.textContent=awaiting?sel.note:'主队让球 '+signedLine(sel.rqLine)+' · '+sel.spHhad.map(n=>n.toFixed(2)).join(' / ')+'。暂缺胜平负报价，仅展示让球赔率。';
       card.prepend(summary);
       document.getElementById('btnQuickBookFtb').disabled=true;
     }
@@ -6240,7 +6262,8 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     if (cpFtb) cpFtb.onclick = (ev) => { copyTextSafe(copyTxt); SoundEngine.play("cash"); spawnRipple(ev, "已复制口令"); showToast("已复制竞彩足球报单口令"); };
 
     document.getElementById("matchVerdictCard").innerHTML = `<strong>量化结论：${bp.pool} · ${bp.label} @${bp.sp.toFixed(2)}</strong>（模型真率 ${(bp.prob * 100).toFixed(1)}% vs 盈亏线 ${(bp.breakeven * 100).toFixed(1)}%，净 EV ${(bp.ev * 100).toFixed(2)}%）`;
-    if(quoteOnly)document.getElementById('matchVerdictCard').textContent='仅有让球报价，胜平负待更新，不自动留单。';
+    if(awaiting)document.getElementById('matchVerdictCard').textContent=sel.note;
+    else if(quoteOnly)document.getElementById('matchVerdictCard').textContent='仅有让球报价，胜平负待更新，不自动留单。';
     document.getElementById("matchKpiStrip").innerHTML = `
       <div class="kpi-box"><div class="kpi-label">主 / 客期望进球 (λ)</div><div class="kpi-val" style="color:var(--accent-green);">${fq.lamH.toFixed(2)} : ${fq.lamA.toFixed(2)}</div></div>
       <div class="kpi-box"><div class="kpi-label">胜 / 平 / 负 融合真率</div><div class="kpi-val" style="font-size:14px;">${pH}% / ${pD}% / ${pA}%</div></div>
@@ -6573,6 +6596,13 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         </div>
       `;
 
+      if(selMatch.pendingSP&&!selMatch.manual){
+        for(const node of [...humanCard.children].slice(0,-1))node.style.display='none';
+        const note=document.createElement('div');
+        note.className='ticket-callout-box';
+        note.textContent=selMatch.code+' · '+selMatch.note;
+        humanCard.prepend(note);
+      }
       const setQuickStar = (aOut, hOut) => {
         state.tuner[selMatch.id] = Object.assign(state.tuner[selMatch.id] || {}, {
           aStar: aOut, hStar: hOut, aEpm: aOut ? -4.5 : 0, hEpm: hOut ? -4.5 : 0
@@ -7279,6 +7309,70 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     });
   }
 
+  function marketKey(x){return [x.sport,x.saleYmd,x.code].join('/');}
+  function poolText(x){
+    const prices=a=>a.map(v=>v>1?Number(v).toFixed(2):'—').join(' / ');
+    if(x.sport==='FTB')return prices([x.spH,x.spD,x.spA])+(x.rqLine?' · 让球 '+signedLine(x.rqLine)+' '+prices(x.spHhad):'');
+    return prices([x.spAway,x.spHome])+
+      (x.spHdcLine?' · 让分 '+signedLine(x.spHdcLine)+' '+prices([x.spHdcAway,x.spHdcHome]):'')+
+      (x.spTotLine?' · 总分 '+x.spTotLine+' 大 '+prices([x.spOver])+' / 小 '+prices([x.spUnder]):'')+
+      (x.conflictValues?.spHdcLine?' · '+x.conflictSource+' 让分 '+signedLine(x.conflictValues.spHdcLine):'');
+  }
+  function appendOtherSP(line,x){
+    const labels={TTG:'总进球',HAFU:'半全场',CRS:'比分',WNM:'胜分差'};
+    const pools=Object.entries(x.otherSP||{}).filter(([k])=>Object.hasOwn(labels,k));
+    if(!pools.length)return;
+    const d=document.createElement('details'),caption=document.createElement('summary');
+    caption.textContent=pools.map(([k])=>labels[k]).join(' / ');d.append(caption);
+    const ranges=['1–5','6–10','11–15','16–20','21–25','26+'];
+    for(const [k,values] of pools){
+      const block=document.createElement('p');
+      const name=code=>k==='WNM'?(code[0]==='1'?'客胜':'主胜')+ranges[Number(code[1])-1]:
+        k==='HAFU'?code.replaceAll('3','胜').replaceAll('1','平').replaceAll('0','负'):k==='TTG'&&code==='7'?'7+':code;
+      block.textContent=labels[k]+(x.disputedExtras?.includes(k)?'（两源有差异）':'')+'　'+
+        Object.entries(values).map(([key,v])=>name(key)+' '+Number(v).toFixed(2)).join(' · ');
+      d.append(block);
+    }
+    line.append(d);
+  }
+  function installBoard(cf,quotes,present){
+    const extras=new Map(), quoted=new Map(quotes.map(x=>[marketKey(x),x]));
+    const listed=Array.isArray(cf.marketSchedule)?cf.marketSchedule:[];
+    for(const g of listed){
+      if(!g.saleYmd||!g.code||!g.matchYmd||!['FTB','BKT'].includes(g.sport))continue;
+      const k=marketKey(g),x=quoted.get(k),ft=g.sport==='FTB';
+      if(!ft&&(!state.teams[g.homeKey]||!state.teams[g.awayKey])){
+        if(!x||!state.teams[x.homeKey]||!state.teams[x.awayKey])extras.set(k,x||g);
+        continue;
+      }
+      if(x)continue;
+      const m=fixtureFor(g);
+      if(!m||m.manual||m.isCustom||present.has(m))continue;
+      const closed=m.finished||m.inPlay||g.state==='started'||g.state==='unconfirmed';
+      Object.assign(m,{code:cleanText(g.code),saleYmd:g.saleYmd,matchYmd:g.matchYmd,time:cleanText(g.time),
+        boardFixture:true,pendingSP:g.state==='waiting',noPrice:true,singleAll:false,available:[],singles:[],
+        closed:!!closed,official:false,quoteSource:'',withdrawn:false,saleClosed:false,saleEnd:'',conflict:false,expiresAt:'',
+        note:closed?'已开赛或状态待确认，仅供查看赛程。':'已核对销售日及赛程，暂未取得竞彩报价。模型参考值不用于自动留单。'});
+    }
+    for(const x of quotes)if(x.sport==='BKT'&&(!state.teams[x.homeKey]||!state.teams[x.awayKey]))extras.set(marketKey(x),x);
+    state.boardExtras=[...extras.values()];
+    state.hasMarketBoard=listed.length>0;
+    state.boardDay=cf.marketDay||'';
+    state.boardSports=[...new Set(listed.filter(x=>x.saleYmd===state.boardDay).map(x=>x.sport))];
+  }
+  function boardCard(m){
+    const box=document.createElement('div');
+    box.className='match-item';box.dataset.boardKey=marketKey(m);
+    const title=document.createElement('div'),teams=document.createElement('div'),prices=document.createElement('div');
+    title.className='match-top';teams.className='match-teams';prices.className='mono-num';
+    const flag=quoteExpired(m)?'已过期':saleStopped(m)?'已停售':m.conflict?'待核对':m.quoteSource?m.quoteSource:
+      m.state==='started'?'已开赛':m.state==='waiting'?'待报价':'状态待确认';
+    title.textContent=[m.code,m.league,formattedFixture(m),flag].join(' · ');
+    teams.textContent='客 '+m.away+' VS '+m.home+' 主';
+    prices.textContent=m.quoteSource?poolText(m):'仅赛程 · 暂无确认报价';
+    box.append(title,teams,prices);appendOtherSP(box,m);
+    return box.outerHTML;
+  }
   function updateCloudSummary(cf) {
     const ftb = Array.isArray(cf.sportteryFootball) ? cf.sportteryFootball : [];
     const bkt = Array.isArray(cf.sportteryBasketball) ? cf.sportteryBasketball : [];
@@ -7288,7 +7382,15 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     const all = [...ftb, ...bkt], details = cf.oddsSources || {};
     const providers = [...new Set(all.map(x=>x.quoteSource || '中国体彩'))].join('、');
     const status = (s, rows) => rows.length ? rows.length+" 场" : cf.sources?.[s]!=="ok" ? "暂不可用" : "暂无数据";
-    const summary = "足球" + status("football",ftb) + "，篮球" + status("basketball",bkt);
+    const day=cf.marketDay, dayCoverage=s=>details[s]?.bySaleDate?.[day];
+    const dayLabel=(s,quotes)=>{
+      const coverage=dayCoverage(s);
+      if(coverage?.status!=='ok')return '共'+status(s,quotes);
+      return coverage.priced+'/'+coverage.listed;
+    };
+    const hasBoard=day&&cf.marketSchedule?.length;
+    const summary = hasBoard?day.slice(5)+' 已报价 / 排期 · 足 '+dayLabel('football',ftb)+'，篮 '+dayLabel('basketball',bkt):
+      "足球" + status("football",ftb) + "，篮球" + status("basketball",bkt);
     const primary = [details.football?.primary,details.basketball?.primary];
     const explain = primary.every(Boolean) ? "官方直连 · 足 "+primary[0]+"，篮 "+primary[1]+"。" : "";
     const expired=all.some(quoteExpired);
@@ -7306,23 +7408,32 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       text+"。足球按主胜 / 平 / 客胜，篮球按客胜 / 主胜。让步均挂在主队。缺失项用横线标记。"+warning:
       "可在工具箱粘贴赔率，或等待下次云端更新。");
     const rows = document.getElementById("officialRows");
-    const price = v => Number(v) > 1 ? Number(v).toFixed(2) : "—";
+    if(hasBoard){
+      const scheduled=cf.marketSchedule.filter(m=>m.saleYmd===day);
+      const waiting=scheduled.filter(m=>m.state==='waiting').length;
+      const nba=scheduled.filter(m=>m.league==='NBA'&&m.matchYmd!==day).length;
+      info.textContent+=' 按北京时间销售日统计，含跨日 NBA '+nba+' 场。另列相邻销售日赛前报价。排期来自 jingcai.com，不能据此确认在售。';
+      if(waiting&&!expired)document.getElementById('oneClickStatusLine').textContent=waiting+' 场待报价 · 跨日 NBA 共 '+nba+' 场';
+    }
     rows.replaceChildren();
     function appendRow(match, football) {
       const line = document.createElement("li");
       const teams = football ? [match.home, match.away] : [match.away, match.home];
-      const odds = football ? [match.spH, match.spD, match.spA] : [match.spAway, match.spHome];
       const flagged = quoteExpired(match) ? "已过期" : saleStopped(match) ? "已停售" : match.conflict ? "待核对" : "";
-      const ext = football ? (match.rqLine ? " · 让球 "+signedLine(match.rqLine)+" "+match.spHhad.map(price).join(" / ") : "")
-        : (match.spHdcLine?" · 让分 "+signedLine(match.spHdcLine)+" "+[match.spHdcAway,match.spHdcHome].map(price).join(" / "):"")
-         +(match.spTotLine?" · 总分 "+match.spTotLine+" 大 "+price(match.spOver)+" / 小 "+price(match.spUnder):"");
-      const other=match.conflictValues?.spHdcLine;
-      const diff=other?" · "+match.conflictSource+" 让分 "+signedLine(other):"";
-      line.textContent = [match.code,match.time,teams.join(" VS "),flagged].filter(Boolean).join("  ")+"　"+odds.map(price).join(" / ")+ext+diff;
-      rows.appendChild(line);
+      line.dataset.marketKey=marketKey(match);
+      line.textContent = [match.code,match.time,teams.join(" VS "),flagged].filter(Boolean).join("  ")+"　"+poolText(match);
+      appendOtherSP(line,match);rows.appendChild(line);
     }
-    ftb.forEach(m => appendRow(m, true));
-    bkt.forEach(m => appendRow(m, false));
+    const pending=(cf.marketSchedule||[]).filter(m=>m.saleYmd===day&&['waiting','unconfirmed','started'].includes(m.state));
+    const keys=new Set(all.map(marketKey));
+    const today=[...all.filter(x=>x.saleYmd===day),...pending.filter(x=>!keys.has(marketKey(x)))].sort((a,b)=>a.code.localeCompare(b.code));
+    for(const x of [...today,...all.filter(x=>x.saleYmd!==day)]){
+      if(keys.has(marketKey(x))){appendRow(x,x.sport==='FTB');continue;}
+      const line=document.createElement('li'),teams=x.sport==='FTB'?[x.home,x.away]:[x.away,x.home];
+      line.dataset.marketKey=marketKey(x);
+      line.textContent=[x.code,x.time,teams.join(' VS '),x.state==='waiting'?'待报价':x.state==='started'?'已开赛':'状态待确认'].join('  ');
+      rows.append(line);
+    }
     if (typeof cf.xpCount === "number") state.cloudBktXp = cf.xpCount;
     const openLogs = [...document.querySelectorAll(".xp-fold")].map(el => el.open);
     renderAiExperiencePanel();
@@ -7832,6 +7943,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
   function fixtureFor(g){
     const ft=g.sport==='FTB',list=ft?state.ftbMatches:state.matches;
     let m=list.find(x=>sameFixture(teamsIn(x,ft),g));
+    if(!m&&ft&&g.saleYmd&&g.code)m=list.find(x=>x.fromFeed&&x.boardFixture&&x.saleYmd===g.saleYmd&&x.code===g.code&&x.matchYmd===g.matchYmd&&x.time===g.time);
     if(m)return m;
     const home=cleanText(g.home),away=cleanText(g.away);
     if(!home||!away||!g.matchYmd||!ft&&(!state.teams[g.homeKey]||!state.teams[g.awayKey]))return null;
@@ -7859,6 +7971,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
   }
   function installMarket(x){
     const m=fixtureFor(x); if(!m)return;
+    m.pendingSP=false;
     const snapshot=()=>JSON.stringify(x.sport==='FTB'?[m.spHad,m.rqLine,m.spHhad]:
       [m.spMlAway,m.spMlHome,m.spHdcLine,m.spHdcAway,m.spHdcHome,m.spTotLine,m.spOver,m.spUnder]);
     const allowed=[],single=[],before=m.quoteSource&&!m.withdrawn?snapshot():'';
@@ -7876,6 +7989,14 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       take('MNL',[x.spHome,x.spAway],['spMlHome','spMlAway'],'HA');
       if(x.spHdcLine)take('HDC',[x.spHdcHome,x.spHdcAway],['spHdcHome','spHdcAway'],'HA',()=>m.spHdcLine=x.spHdcLine);
       if(x.spTotLine)take('HILO',[x.spOver,x.spUnder],['spOver','spUnder'],'OU',()=>m.spTotLine=x.spTotLine);
+    }
+    // Match the guest and home six-bin columns; keep the existing selection model.
+    const margins=x.otherSP?.WNM;
+    m.hasRealMargins=!!margins&&!x.disputedExtras?.includes('WNM')&&['1','0'].every(prefix=>
+      [1,2,3,4,5,6].every(i=>Number.isFinite(margins[prefix+i])&&margins[prefix+i]>1));
+    if(m.hasRealMargins){
+      m.wnmSpAway=[1,2,3,4,5,6].map(i=>margins['1'+i]);
+      m.wnmSpHome=[1,2,3,4,5,6].map(i=>margins['0'+i]);
     }
     const current=snapshot();
     if(before&&current!==before&&!quoteExpired(x)&&!x.conflict)addIntel({id:'line_'+m.id+current,category:'line',title:cleanText(x.code)+' 盘口变化',summary:before+' → '+current,sport:x.sport==='FTB'?'football':'basketball',source});
@@ -8007,7 +8128,9 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       for(const g of cf.completedScores||[])ingest(g,false);
       for(const g of cf.games||[])ingest(g);
       const present=new Set();
-      for(const x of [...(cf.sportteryFootball||[]),...(cf.sportteryBasketball||[])])if(x.sport)present.add(installMarket(x));
+      const quotes=[...(cf.sportteryFootball||[]),...(cf.sportteryBasketball||[])];
+      for(const x of quotes)if(x.sport)present.add(installMarket(x));
+      installBoard(cf,quotes,present);
       for(const m of [...state.matches,...state.ftbMatches])if(!present.has(m))expireMarket(m,true);
       state.cloudFtbXp=cf.ftbXpCount||0;
       $id('cloudFeedSourceTag').textContent='云端 · '+(cf.beijing_time||cf.updated_at);
@@ -8550,16 +8673,20 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     return code===getWeekdayNameFromYmd(prev)?prev:date;
   }
   function matchPassesDateFilter(m,isFtb,sel=state.selectedDateYmd||'ALL') {
-    return sel==='ALL'||saleDate(m)===sel;
+    if(sel==='ALL')return true;
+    if(saleDate(m)!==sel)return false;
+    // Unnumbered live scores and supplied examples remain in the full calendar.
+    const sport=isFtb||m.homeName?'FTB':'BKT';
+    return sel!==state.boardDay||!state.boardSports?.includes(sport)||!!m.saleYmd||m.isCustom||m.manual;
   }
   function countMatchesForDateYmd(ymd) {
     const ftb = state.masterMode==='BKT_ONLY'?[]:state.ftbMatches;
-    const bkt = state.masterMode==='FTB_ONLY'?[]:state.matches;
-    return [...ftb,...bkt].filter(m=>ymd==='ALL'?!m.closed&&!m.noPrice:matchPassesDateFilter(m,false,ymd)).length;
+    const bkt = state.masterMode==='FTB_ONLY'?[]:[...state.matches,...(state.boardExtras||[])];
+    return [...ftb,...bkt].filter(m=>ymd==='ALL'?(state.hasMarketBoard?!m.closed&&!m.finished&&kick(m)>bjDate().slice(0,16).replace('T',' '):!m.closed&&!m.noPrice):matchPassesDateFilter(m,false,ymd)).length;
   }
   function fixtureTag(m){
     const score=m.score?' '+m.score:'';
-    return (m.finished?'完场':m.inPlay?'已开赛':m.saleClosed?'已停售':m.closed?'已开赛':m.withdrawn?'已过期':m.conflict?'待核对':onlyHandicap(m)?'仅让球':m.noPrice?'仅赛程':m.manual?'手动':m.official?'体彩':m.quoteSource||'参考')+score;
+    return (m.finished?'完场':m.inPlay?'已开赛':m.saleClosed?'已停售':m.closed?'已开赛':m.withdrawn?'已过期':m.conflict?'待核对':m.pendingSP&&!m.manual?'待报价':onlyHandicap(m)?'仅让球':m.noPrice?'仅赛程':m.manual?'手动':m.official?'体彩':m.quoteSource||'参考')+score;
   }
   function formattedFixture(m) {
     const d=matchDate(m);
@@ -8588,7 +8715,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     box.innerHTML=values.map((day,i)=>{
       const all=i===0;
       const rel=['','昨天','今天','明天'][i]||'';
-      const label=all?'全部在售':getWeekdayNameFromYmd(day);
+      const label=all?(state.hasMarketBoard?'全部赛程':'全部在售'):getWeekdayNameFromYmd(day);
       const count=countMatchesForDateYmd(day);
       const front=all?'':day.slice(5);
       return `<button type="button" class="date-day-btn ${pick===day?'active':''}" data-pick-ymd="${day}" aria-pressed="${pick===day}" aria-label="${label} ${rel} ${front} 共 ${count} 场" ${i<railAt||i>=railAt+railCount?'hidden':''}>
@@ -8709,6 +8836,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     if(!options.length)return;
     state[key]=options[(options.indexOf(state[key])+delta+options.length)%options.length];
     saveState(); ft?renderFootballSlateAndDetail():renderSlateAndDetail();
+    if(!ft)renderPlainHomeworkAndHumanCard();
   }
   if(location.protocol==='https:' && 'serviceWorker' in navigator){
     navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});

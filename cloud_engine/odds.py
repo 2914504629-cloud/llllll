@@ -23,6 +23,37 @@ POOLS = {'HAD': ('spH', 'spD', 'spA'), 'HHAD': ('spHhad', 'rqLine'),
          'MNL': ('spAway', 'spHome'), 'HDC': ('spHdcAway', 'spHdcHome', 'spHdcLine'),
          'HILO': ('spOver', 'spUnder', 'spTotLine')}
 EXPIRY_MIN = 60
+SCORE_KEYS = ('1:0 2:0 2:1 3:0 3:1 3:2 4:0 4:1 4:2 5:0 5:1 5:2 胜其它 '
+              '0:0 1:1 2:2 3:3 平其它 0:1 0:2 1:2 0:3 1:3 2:3 0:4 1:4 2:4 0:5 1:5 2:5 负其它').split()
+# 500 labels and the corresponding position in the mixed-market public table.
+MORE = {'FTB': [('TTG','jqs',list('01234567'),2),
+                ('HAFU','bqc',[a+'-'+b for a in '310' for b in '310'],3),
+                ('CRS','bf',SCORE_KEYS,4)],
+        'BKT': [('WNM','sfc',[a+str(i) for a in '10' for i in range(1,7)],3)]}
+
+
+def extra_sp(tr, sp, provider):
+    """Keep complete additional SP pools for display, separate from model inputs."""
+    data={}
+    if provider==FIVE:
+        more=tr.find_next_sibling('tr')
+        if not more or 'bet-more-wrap' not in more.get('class',[]):
+            return data
+        values={(p['data-type'],p['data-value']):number(p['data-sp'])
+                for p in more.select('p.sbetbtn[data-type][data-value][data-sp]')}
+    else:
+        tag=tr.select_one('input[id^="sps_"][value]')
+        parts=tag['value'].split('|') if tag else []
+    for pool,kind,keys,index in MORE[sp]:
+        if provider==FIVE:
+            odds=[values.get((kind,k),0) for k in keys]
+        elif len(parts)>index:
+            odds=[number(v) for v in parts[index].split()]
+        else:
+            continue
+        if len(keys)==len(odds) and all(1<x<10000 for x in odds):
+            data[pool]=dict(zip(keys,odds))
+    return data
 
 
 def number(v):
@@ -73,6 +104,7 @@ def parse_five(tr, sp):
         item['spHdcAway'], item['spHdcHome'] = read('rfsf', '21', 'HDC')
         item['spOver'], item['spUnder'] = read('dxf', '12', 'HILO')
         item.update(spHdcLine=number(a.get('data-rangfen')), spTotLine=number(a.get('data-yszf')))
+    item['otherSP']=extra_sp(tr,sp,FIVE)
     return item
 
 
@@ -102,6 +134,7 @@ def parse_bao(tr, sp):
         item['spOver'], item['spUnder'] = read('dxf')
         total = tr.select_one('span.dxf')
         item.update(spHdcLine=number(tr.get('rq')), spTotLine=number(total.get_text(strip=True) if total else 0))
+    item['otherSP']=extra_sp(tr,sp,BAO)
     return item
 
 
@@ -153,7 +186,7 @@ def normalize(row, sp, provider, now, canon):
         x.update(zip(fields, values))
         if ok:
             valid.append(pool)
-    if valid:
+    if valid or x.get('otherSP'):
         x.update(pools=valid, singles=[p for p in valid if p in x['singles']])
         return x
 
@@ -214,8 +247,12 @@ def resolve(sp, primary, status, now, canon):
                     common = set(x['pools']) & set(other['pools'])
                     x['saleEnd'] = min(x['saleEnd'], other['saleEnd'])
                     x['closed'] |= other['closed']
+                    more=x.get('otherSP',{})
+                    also=other.get('otherSP',{})
+                    x['verifiedExtras']=[p for p in more if more[p]==also.get(p)]
+                    x['disputedExtras']=[p for p in more if p in also and more[p]!=also[p]]
                     disputed = sorted(pool for pool in common if any(x[k] != other[k] for k in POOLS[pool]))
-                    if (not common or any(x[k] != other[k] for k in ('homeKey', 'awayKey', 'time', 'matchYmd'))
+                    if ((not common and not x['verifiedExtras']) or any(x[k] != other[k] for k in ('homeKey', 'awayKey', 'time', 'matchYmd'))
                             or disputed):
                         # Changed prices or ambiguous fixtures are display-only until the next check.
                         x['conflict'] = True
