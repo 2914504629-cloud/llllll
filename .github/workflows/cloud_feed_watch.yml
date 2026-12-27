@@ -2,7 +2,7 @@ name: Check for delayed Sporttery updates
 
 on:
   schedule:
-    # A new bounded window replaces the previous one. No recursive scheduling.
+    # Keep a successor queued even when scheduled events arrive late.
     - cron: '23 */3 * * *'
   workflow_dispatch:
     inputs:
@@ -11,10 +11,11 @@ on:
         type: boolean
         default: false
 
-# Only this workflow can replace its own older checks. Publication has a separate lock.
+# Scheduled refreshes replace only the pending successor. An explicit manual
+# restart retains its existing behaviour. Publication has a separate lock.
 concurrency:
   group: sporttery-feed-watch
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
 
 permissions:
   actions: write
@@ -29,7 +30,9 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        slot: ${{ fromJSON(inputs.test_pair && '[1,2]' || '[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36]') }}
+        # 4 x 30 serial timers cover about 20 hours, without a long-lived runner.
+        batch: ${{ fromJSON(inputs.test_pair && '[1]' || '[1,2,3,4]') }}
+        slot: ${{ fromJSON(inputs.test_pair && '[1,2]' || '[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]') }}
     # The environment wait timer delays each check before a runner is assigned.
     environment:
       name: sporttery-feed-window
