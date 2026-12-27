@@ -133,6 +133,8 @@ class MarketChecks(unittest.TestCase):
         _,rows=self.read(self.football.replace('1.91','--'))
         row=next(iter(rows.values()))
         self.assertEqual((row['pools'],row['spD'],row['singles']),(['HHAD'],0,[]))
+        g=dict(phase='pre',matchYmd=row['matchYmd'],time=row['time'])
+        self.assertFalse(list(predictions(row,g,{},'2026-12-27 14:00')))
         self.assertFalse(self.read(self.football.replace('周日','周三'))[1])
         self.assertFalse(self.read(self.basketball.replace('04:30','03:30'),BAO)[1])
         self.assertFalse(self.read(self.football+self.football.replace('1.91','1.92'))[1])

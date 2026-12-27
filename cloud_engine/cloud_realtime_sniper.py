@@ -212,6 +212,8 @@ def predictions(x, g, vault, now):
     if x.get('closed') or x.get('conflict') or not g or g['phase']!='pre' or g['matchYmd']+' '+g['time'][-5:]<=now[:16]:
         return
     ft=x['sport']=='FTB'
+    if ft and min(x['spH'],x['spD'],x['spA'])<=1:
+        return
     elo=vault.get('ftbEloOffsets' if ft else 'teamEloOffsets',{})
     h,a=x['homeKey'],x['awayKey']
     pools=[('ftb_had',[x['spH'],x['spD'],x['spA']],0),('ftb_hhad',x['spHhad'],x['rqLine'])] if ft else [

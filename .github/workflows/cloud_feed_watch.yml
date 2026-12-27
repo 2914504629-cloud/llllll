@@ -1,0 +1,56 @@
+name: Check for delayed Sporttery updates
+
+on:
+  schedule:
+    # A new bounded window replaces the previous one. No recursive scheduling.
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      test_pair:
+        description: "Run only two checks to verify the wait timer"
+        type: boolean
+        default: false
+
+# Only this workflow can replace its own older checks. Publication has a separate lock.
+concurrency:
+  group: sporttery-feed-watch
+  cancel-in-progress: true
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        slot: ${{ fromJSON(inputs.test_pair && '[1,2]' || '[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36]') }}
+    # The environment wait timer delays each check before a runner is assigned.
+    environment:
+      name: sporttery-feed-window
+      deployment: false
+    steps:
+      - name: Check latest run before requesting a refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST_PAIR: ${{ inputs.test_pair == true }}
+        run: |
+          set -euo pipefail
+          file=cloud_24x7_autopilot.yml
+          recent=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$file/runs?branch=main&per_page=1" --jq '.workflow_runs[0]')
+          status=$(jq -r '.status' <<< "$recent")
+          last=$(jq -r '.created_at // "1970-01-01T00:00:00Z"' <<< "$recent")
+          age=$(( $(date -u +%s) - $(date -ud "$last" +%s) ))
+          echo "Last cloud run: $status, age $age seconds."
+          threshold=480
+          if [ "$TEST_PAIR" = true ]; then threshold=300; fi
+          if [[ "$age" -lt "$threshold" || ( "$status" != completed && "$status" != null ) ]]; then
+            echo "Recent or active run. No duplicate needed."
+            exit 0
+          fi
+          gh workflow run "$file" --repo "$GITHUB_REPOSITORY" --ref main -f check_odds=true

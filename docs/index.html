@@ -3393,7 +3393,6 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
       for (let i = 2; i <= k; i++) lp -= Math.log(i);
       return Math.exp(lp);
     };
-    const byHandicap = [0,0,0];
     let dcH = 0, dcD = 0, dcA = 0, exact1H = 0, exact1A = 0, ttg23 = 0;
     let ttgBins = [0, 0, 0, 0, 0, 0, 0, 0]; // 0, 1, 2, 3, 4, 5, 6, 7+
     let scoreCells = [];
@@ -3408,7 +3407,6 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
         else if (h === 1 && a === 1) tau = 1 - rho;
         const p = Math.max(0, pois(lamH, h) * pois(lamA, a) * tau);
         totalMass += p;
-        byHandicap[1-Math.sign(h-a+fm.rqLine)] += p;
         if (h > a) dcH += p; else if (h === a) dcD += p; else dcA += p;
         if (h - a === 1) exact1H += p;
         if (a - h === 1) exact1A += p;
@@ -3473,20 +3471,12 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
         winRule: `90分钟结束，强队 **${fm.awayName}客场刚好只赢 1 个球**（如 0:1、1:2），即命中。`
       });
     }
-    if(Math.abs(fm.rqLine)>1&&fm.available?.includes('HHAD_H')){
-      ['让胜','让平','让负'].forEach((side,i)=>{
-        const pool='足球让球('+signedLine(fm.rqLine)+')';
-        cands.push({pool,code:'HHAD_'+'HDA'[i],label:side,sp:fm.spHhad[i],prob:byHandicap[i]/totalMass,
-          shopWords:fm.code+' '+pool+' · '+side,winRule:'90分钟含补时，主队进球加上让步后'+['多于','等于','少于'][i]+'客队进球。'});
-      });
-    }
     cands.forEach((c,i)=>{
-      c.code??=['HAD_H','HAD_D','HAD_A',fm.rqLine===1?'HHAD_A':'HHAD_D','HHAD_D'][i];
+      c.code=['HAD_H','HAD_D','HAD_A',fm.rqLine===1?'HHAD_A':'HHAD_D','HHAD_D'][i];
       applyGate(c,i>=3?'ftb_hhad':'ftb_had',fm);
     });
     cands.sort(rankPick);
     let hhadProbs = fm.rqLine === -1 ? [Math.max(0.05, fH - exact1H * 1.04), fH - Math.max(0.05, fH - exact1H * 1.04), fD + fA] : [fH + fD, fA - Math.max(0.05, fA - exact1A * 1.04), Math.max(0.05, fA - exact1A * 1.04)];
-    if(Math.abs(fm.rqLine)>1)hhadProbs=byHandicap.map(x=>x/totalMass);
     return { best: cands[0], cands, lamH, lamA, pH0, pD0, pA0, fH, fD, fA, hhadProbs, ttgBins, topScores: scoreCells.slice(0, 6) };
   }
 
@@ -6079,7 +6069,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
             <span>${fm.awayName} <span class="role-tag role-away" style="margin-left:3px;margin-right:0;">客</span></span>
           </div>
           <div class="match-verdict-row">
-            <span class="mono-num" style="color:var(--text-dim);font-size:11px;">${fm.conflict?"盘口待核对":fm.noPrice?"暂缺有效盘口":fm.available&&!fm.available.includes("HAD_H")?"让球 "+signedLine(fm.rqLine)+" · "+fm.spHhad.join(" / "):"SP "+fm.spHad.map(v => v.toFixed(2)).join(" / ")}</span>
+            <span class="mono-num" style="color:var(--text-dim);font-size:11px;">${fm.conflict?"盘口待核对":onlyHandicap(fm)?"让球 "+signedLine(fm.rqLine)+" · "+fm.spHhad.join(" / "):fm.noPrice?"暂缺有效盘口":"SP "+fm.spHad.map(v => v.toFixed(2)).join(" / ")}</span>
             ${isPos
               ? `<span class="rec-green">${fq.best.label} +${(fq.best.ev * 100).toFixed(1)}%</span>`
               : `<span class="rec-watch">盘口均衡 · 观望</span>`
@@ -6228,6 +6218,16 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         ${isBuy ? `<button type="button" class="btn btn-sm btn-ivory" id="btnFtbCopyTicket">${SVG_COPY} 复制报单口令</button>` : ""}
       </div>
     `;
+    const quoteOnly=onlyHandicap(sel);
+    if(quoteOnly){
+      const card=document.getElementById('humanPlainMatchCard');
+      for(const node of [...card.children].slice(0,-1))node.style.display='none';
+      const summary=document.createElement('div');
+      summary.className='ticket-callout-box';
+      summary.textContent='主队让球 '+signedLine(sel.rqLine)+' · '+sel.spHhad.map(n=>n.toFixed(2)).join(' / ')+'。暂缺胜平负报价，仅展示让球赔率。';
+      card.prepend(summary);
+      document.getElementById('btnQuickBookFtb').disabled=true;
+    }
     const setFtbStar = (hO, aO) => {
       state.ftbTuner = state.ftbTuner || {};
       state.ftbTuner[sel.id] = { hOut: hO, aOut: aO };
@@ -6240,6 +6240,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     if (cpFtb) cpFtb.onclick = (ev) => { copyTextSafe(copyTxt); SoundEngine.play("cash"); spawnRipple(ev, "已复制口令"); showToast("已复制竞彩足球报单口令"); };
 
     document.getElementById("matchVerdictCard").innerHTML = `<strong>量化结论：${bp.pool} · ${bp.label} @${bp.sp.toFixed(2)}</strong>（模型真率 ${(bp.prob * 100).toFixed(1)}% vs 盈亏线 ${(bp.breakeven * 100).toFixed(1)}%，净 EV ${(bp.ev * 100).toFixed(2)}%）`;
+    if(quoteOnly)document.getElementById('matchVerdictCard').textContent='仅有让球报价，胜平负待更新，不自动留单。';
     document.getElementById("matchKpiStrip").innerHTML = `
       <div class="kpi-box"><div class="kpi-label">主 / 客期望进球 (λ)</div><div class="kpi-val" style="color:var(--accent-green);">${fq.lamH.toFixed(2)} : ${fq.lamA.toFixed(2)}</div></div>
       <div class="kpi-box"><div class="kpi-label">胜 / 平 / 负 融合真率</div><div class="kpi-val" style="font-size:14px;">${pH}% / ${pD}% / ${pA}%</div></div>
@@ -6258,10 +6259,11 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
         </div>
       </div>
       <div class="pool-card">
-        <div class="pool-header"><span>让球胜平负 (主 ${sel.rqLine > 0 ? "+" + sel.rqLine : sel.rqLine})</span><span style="font-size:11px;color:var(--accent-green);">${Math.abs(sel.rqLine)>1?"比分分布":"G-009 一球锚"}</span></div>
+        <div class="pool-header"><span>让球胜平负 (主 ${sel.rqLine > 0 ? "+" + sel.rqLine : sel.rqLine})</span><span style="font-size:11px;color:var(--accent-green);">${quoteOnly||Math.abs(sel.rqLine)>1?"仅展示赔率":"G-009 一球锚"}</span></div>
         <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
           ${[["让胜", sel.spHhad[0], fq.hhadProbs[0]], ["让平", sel.spHhad[1], fq.hhadProbs[1]], ["让负", sel.spHhad[2], fq.hhadProbs[2]]].map(([n, sp, pr]) => {
             if(sel.available&&!sel.available.includes('HHAD_H'))return `<div class="outcome-cell"><div class="oc-name">${n}</div><div class="oc-sp">—</div></div>`;
+              if(quoteOnly||Math.abs(sel.rqLine)>1)return `<div class="outcome-cell"><div class="oc-name">${n}</div><div class="oc-sp">${sp.toFixed(2)}</div></div>`;
               const ev = pr * sp - 1;
             return `<div class="outcome-cell ${ev >= 0.015 ? "pos-ev" : ""}"><div class="oc-name">${n}</div><div class="oc-sp">${sp.toFixed(2)}</div><div class="oc-prob">${(pr * 100).toFixed(1)}%</div><div class="oc-ev">${ev >= 0 ? `<span class="ev-plus">+${(ev * 100).toFixed(1)}%</span>` : `<span class="ev-minus">${(ev * 100).toFixed(1)}%</span>`}</div></div>`;
           }).join("")}
@@ -7314,7 +7316,9 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       const ext = football ? (match.rqLine ? " · 让球 "+signedLine(match.rqLine)+" "+match.spHhad.map(price).join(" / ") : "")
         : (match.spHdcLine?" · 让分 "+signedLine(match.spHdcLine)+" "+[match.spHdcAway,match.spHdcHome].map(price).join(" / "):"")
          +(match.spTotLine?" · 总分 "+match.spTotLine+" 大 "+price(match.spOver)+" / 小 "+price(match.spUnder):"");
-      line.textContent = [match.code,match.time,teams.join(" VS "),flagged].filter(Boolean).join("  ")+"　"+odds.map(price).join(" / ")+ext;
+      const other=match.conflictValues?.spHdcLine;
+      const diff=other?" · "+match.conflictSource+" 让分 "+signedLine(other):"";
+      line.textContent = [match.code,match.time,teams.join(" VS "),flagged].filter(Boolean).join("  ")+"　"+odds.map(price).join(" / ")+ext+diff;
       rows.appendChild(line);
     }
     ftb.forEach(m => appendRow(m, true));
@@ -7841,10 +7845,12 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     list.push(m);return m;
   }
   const signedLine = n => n>0?'+'+n:String(n);
+  const onlyHandicap = m => !!m.quoteSource&&!m.manual&&m.available?.includes('HHAD_H')&&!m.available.includes('HAD_H');
   const quoteExpired = x => !!x.expiresAt && !(Date.parse(x.expiresAt)>Date.now());
   const saleStopped = x => !!x.saleClosed || !!x.saleEnd&&Date.parse(x.saleEnd)<=Date.now() || !!x.closed;
   function expireMarket(m,missing=false){
     if(m.manual||!m.quoteSource&&!m.official)return;
+    if(onlyHandicap(m))m.noPrice=true;
     if(m.saleEnd&&Date.parse(m.saleEnd)<=Date.now())m.saleClosed=m.closed=true;
     if(missing||quoteExpired(m)){
       m.noPrice=true;m.available=[];m.singles=[];m.singleAll=false;m.withdrawn=true;
@@ -7873,12 +7879,12 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     }
     const current=snapshot();
     if(before&&current!==before&&!quoteExpired(x)&&!x.conflict)addIntel({id:'line_'+m.id+current,category:'line',title:cleanText(x.code)+' 盘口变化',summary:before+' → '+current,sport:x.sport==='FTB'?'football':'basketball',source});
-    const saleClosed=saleStopped(x);
+    const saleClosed=saleStopped(x), partial=x.sport==='FTB'&&!allowed.includes('HAD_H')&&allowed.includes('HHAD_H');
     Object.assign(m,{code:cleanText(x.code),time:cleanText(x.time||m.time),matchYmd:x.matchYmd,saleYmd:x.saleYmd,
       available:allowed,singles:single,singleAll:allowed.length>0&&allowed.length===single.length,manual:false,
       quoteSource:source,official:source==='中国体彩'&&allowed.length>0,noPrice:!allowed.length||!!x.conflict,
       saleEnd:x.saleEnd,saleClosed,conflict:!!x.conflict,withdrawn:false,expiresAt:x.expiresAt,
-      note:source+(x.conflict?' · 两源数据不一致，待核对。':saleClosed?' · 已停售，仅供复盘。':' · 仅使用已返回玩法。其他栏位为模型参考。')});
+      note:source+(x.conflict?' · 两源数据不一致，待核对。':saleClosed?' · 已停售，仅供复盘。':partial?' · 胜平负未报价，仅展示让球盘。':' · 仅使用已返回玩法。其他栏位为模型参考。')});
     m.closed=!!(m.finished||m.inPlay||saleClosed||kick(m)<=bjDate().slice(0,16).replace('T',' '));
     expireMarket(m);
     return m;
@@ -8553,7 +8559,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
   }
   function fixtureTag(m){
     const score=m.score?' '+m.score:'';
-    return (m.finished?'完场':m.inPlay?'已开赛':m.saleClosed?'已停售':m.closed?'已开赛':m.withdrawn?'已过期':m.conflict?'待核对':m.noPrice?'仅赛程':m.manual?'手动':m.official?'体彩':m.quoteSource||'参考')+score;
+    return (m.finished?'完场':m.inPlay?'已开赛':m.saleClosed?'已停售':m.closed?'已开赛':m.withdrawn?'已过期':m.conflict?'待核对':onlyHandicap(m)?'仅让球':m.noPrice?'仅赛程':m.manual?'手动':m.official?'体彩':m.quoteSource||'参考')+score;
   }
   function formattedFixture(m) {
     const d=matchDate(m);
