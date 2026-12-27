@@ -58,5 +58,15 @@
     "sh": 100,
     "sport": "BKT",
     "time": "12-27 11:30"
+  },
+  "NBA_401910195": {
+    "awayKey": "OKC",
+    "homeKey": "HOU",
+    "league": "NBA",
+    "matchYmd": "2026-12-28",
+    "sa": 119,
+    "sh": 102,
+    "sport": "BKT",
+    "time": "12-28 04:30"
   }
 }
