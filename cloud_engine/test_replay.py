@@ -6,9 +6,10 @@ import json
 import unittest
 from copy import deepcopy
 
+import settlements
 from form import FormBook
 from history_store import STORE,read,SOURCES
-from market_backtest import before_close,as_of,category,implied,metrics,reference_gap
+from market_backtest import before_close,as_of,category,implied,metrics,reference_gap,payout_prices
 from observations import capture,OUT,read as changes,stats,week
 from replay_policy import choose,read_scales,MODEL,SCALES
 
@@ -42,6 +43,21 @@ class ReplayChecks(unittest.TestCase):
             self.assertFalse(before_close(late))
             self.assertNotEqual(category(late,True,True),'strict')
 
+    def test_result_book_separate_from_prices(self):
+        count=0
+        for f in settlements.BOOK.glob('*.json'):
+            for day,sports in read(f).items():
+                for sport,table in sports.items():
+                    self.assertEqual(settlements.url(date.fromisoformat(day),sport),table['source'])
+                    for code,r in table['results'].items():
+                        self.assertGreaterEqual(r['matchYmd'],day)
+                        self.assertEqual(code[1],'一二三四五六日'[date.fromisoformat(day).weekday()])
+                        self.assertEqual(r['time'][:5],r['matchYmd'][5:])
+                        self.assertNotIn('sp',r)
+                        self.assertTrue(all(type(r[k]) is int for k in ('sh','sa')))
+                        count+=1
+        self.assertGreater(count,0)
+
     def test_no_future_in_model_inputs(self):
         x=self.samples['BKT']
         g=dict(x,eventId='identity')
@@ -68,6 +84,10 @@ class ReplayChecks(unittest.TestCase):
         self.assertAlmostEqual(1/sum(1/p for p in gap['indicative']),rate,places=3)
         self.assertNotIn('spHome',gap)
         self.assertIsNone(implied([0,1]))
+        for item in read(STORE/'reference_only.json')['rows']:
+            self.assertGreater(min(item['indicative']),1)
+            self.assertAlmostEqual(implied(item['indicative'])[0],item['payout'],places=4)
+        self.assertIsNone(payout_prices([1.,0.],rate))
 
     def test_immutable_quote_and_score_join(self):
         event=read(OUT/'results.json')

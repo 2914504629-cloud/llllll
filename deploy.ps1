@@ -29,7 +29,7 @@ try {
      "cloud_engine/team_aliases.json","cloud_engine/test_engine.py","cloud_engine/calendar_cache.py","docs/.nojekyll",
      "cloud_engine/form.py","cloud_engine/league_form.py","cloud_engine/backtest.py",
      ".github/workflows/history_replay.yml","cloud_engine/observations.py","cloud_engine/test_replay.py",
-     "cloud_engine/history_store.py","cloud_engine/ft_history.py","cloud_engine/bk_history.py",
+     "cloud_engine/history_store.py","cloud_engine/settlements.py","cloud_engine/ft_history.py","cloud_engine/bk_history.py",
      "cloud_engine/replay_ref.py","cloud_engine/replay_policy.py","cloud_engine/roll_day.cjs","cloud_engine/market_backtest.py",
      "docs/index.html","docs/football.html","docs/basketball.html","docs/sw.js","docs/manifest.json",
      "docs/football.webmanifest","docs/basketball.webmanifest","docs/icon.svg","docs/icon-192.png","docs/icon-512.png")

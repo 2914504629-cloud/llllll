@@ -11,6 +11,7 @@ from cloud_realtime_sniper import CN,ROOT,evolve,calibrate,settle
 from form import FormBook
 from history_store import STORE,SOURCES,read,save,index_games,collect,load
 from observations import stats
+import settlements
 from replay_policy import MODEL,SCALES,choose
 
 PRICE_FIELDS=('sport','code','time','saleYmd','matchYmd','saleEnd','home','away','league','quoteSource',
@@ -82,6 +83,21 @@ def implied(odds):
     return rate,[rate/o for o in odds]
 
 
+def payout_prices(probabilities,retention):
+    """Power transform preserves rank and keeps even a strong favourite above one."""
+    if not 1/len(probabilities)<retention<1 or not all(0<p<1 for p in probabilities):
+        return
+    lo,hi=0.,1.
+    for _ in range(55):
+        k=(lo+hi)/2
+        if sum(p**k for p in probabilities)>1/retention:
+            lo=k
+        else:
+            hi=k
+    values=[round(p**(-hi),5) for p in probabilities]
+    return values if min(values)>1 else None
+
+
 def reference_gap(x,g,ref,prior):
     """Descriptive only, never merged with the historical SP table or a live quote."""
     if not ref or not g or x.get('conflict') or len(prior)<10:
@@ -94,13 +110,16 @@ def reference_gap(x,g,ref,prior):
     if not fair:
         return
     rate=median(prior)
+    aligned=payout_prices(fair[1],rate)
+    if not aligned:
+        return
     return dict(eventId=g['eventId'],sport=x['sport'],saleYmd=x['saleYmd'],code=x['code'],
                 referenceOnly=True,priorCount=len(prior),payout=round(rate,6),
-                fair=[round(p,6) for p in fair[1]],indicative=[round(rate/p,3) for p in fair[1]])
+                fair=[round(p,6) for p in fair[1]],indicative=aligned)
 
 
 def result(x,g,a,tier):
-    row=dict(date=x['saleYmd'],sport=x['sport'],eventId=g['eventId'],code=x['code'],tier=tier,
+    row=dict(date=x['saleYmd'],sport=x['sport'],eventId=g['eventId'],code=x['code'],home=x['home'],away=x['away'],tier=tier,
              reason=a['reason'],score=a['score'],observed=bool(x.get('observed')))
     if 'outcome' not in a:
         return row
@@ -223,7 +242,7 @@ def report(end,days,counts,trials,study,gaps,missing):
         doc['sensitivity'][sp]=metrics([r for r in study if r['sport']==sp])
         for r in base:
             if r.get('market'):
-                doc['decisions'].append(fields(r,('sport','eventId','date','code','market','score','line','sp',
+                doc['decisions'].append(fields(r,('sport','eventId','date','code','home','away','market','score','line','sp',
                                                   'status','finalScore','predProb','ev','gate','singleConfirmed','observed')))
     doc['strict']['all']=metrics(trials[1.])
     return doc,policy
@@ -250,6 +269,27 @@ def write_summary(doc):
         lines.append(f"- {label}归档 {sum(c.values())} 场。近期状态权重 {r['selected']:g} 倍。{r['reason']}。")
     lines+=['',f"缺失日期与项目组合共 {len(doc['missingDays'])} 个。另有 {doc['alignedReferences']} 条仅供比较的去水换算，未参与推荐、回测或调参。单源和无时间收盘价仅在 sensitivity 字段独立试算。",'',
             '[逐场结果与剔除原因](docs/history_report.json) · [训练、验证、留出分段](cloud_engine/history/policy.json) · [原始归档](cloud_engine/history/days) · [赛前记录](cloud_engine/observed)']
+    book=doc['results']['counts']
+    lines+=['',f"全部项目另有[公开赛果表](cloud_engine/history/settlements)，覆盖足球 {book['FTB']} 场、篮球 {book['BKT']} 场，含已纳入回测的赛事。只有赛果或没有完整模型的联赛不会产生历史推荐。"]
+    lines+=['','## 逐场核分','',
+            '足球按主队、客队排列，篮球按客队、主队排列。让球和让分的正负号都对应主队。','',
+            '|销售日|对阵|玩法|SP|预测|完场|核分|','|---|---|---|---:|---:|---:|---|']
+    for r in sorted(doc['decisions'],key=lambda d:(d['date'],d['code']),reverse=True):
+        a,b=(r['home'],r['away']) if r['sport']=='FTB' else (r['away'],r['home'])
+        market,side=r['market'].split('_',1)
+        line=r['line']
+        text={'HAD':'胜平负','HHAD':f'让球 {line:+g}','MNL':'胜负','HDC':f'让分 {line:+g}',
+              'HILO':f'总分 {line:g}','WNM':'胜分差'}[market]
+        label={'H':'主胜','A':'客胜','D':'平','U':'小','O':'大'}.get(side,side)
+        score=':'.join(map(str,r['score']))
+        status='命中' if r['status']=='won' else '未中'
+        lines.append(f"|{r['date']} {r['code']}|{a} · {b}|{text} {label}|{r['sp']:.2f}|{score}|{r['finalScore']}|{status}|")
+    lines+=['',f"以上 {len(doc['decisions'])} 条回放中，有 {doc['strict']['all']['singleConfirmed']} 条能核实可单关。其余只用于按方向比较模型。",
+            '','## 放宽历史取价证明后的对照','',
+            '以下试算还包括单源或无变价时刻的价格，不能证实当时可按该价买到。它们独立计算，不进入七天留单和参数选择。','']
+    for sp,label in SPORTS.items():
+        r=doc['sensitivity'][sp]
+        lines.append(f"- {label}在 {r['evaluated']} 场中模拟选择 {r['settled']} 场，命中 {r['won']} 场，命中率 {pct(r['hitRate'])}，模拟 ROI {pct(r['roi'])}。")
     (ROOT/'HISTORY_REPORT.md').write_bytes(('\n'.join(lines)+'\n').encode())
 
 
@@ -264,6 +304,7 @@ def main():
         raise ValueError('Only completed sales days')
     if args.refresh:
         collect(end,days,8)
+        settlements.refresh(end,days)
     finals,index=index_games()
     rows,refs,missing=load(end,days,index,args.refresh)
     if not rows or not finals:
@@ -277,8 +318,10 @@ def main():
         if worker.wait(timeout=10):
             raise RuntimeError('Incomplete replay')
     doc,policy=report(end,days,counts,trials,study,gaps,missing)
+    doc['results'],links=settlements.summary(end,days)
+    save(STORE/'settled_quotes.json',links)
     save(STORE/'policy.json',policy)
-    save(STORE/'reference_only.json',dict(method='ESPN open, proportional de-vig, previous same-pool median payout',rows=gaps))
+    save(STORE/'reference_only.json',dict(method='ESPN open, proportional de-vig, power transform to previous same-pool median payout',rows=gaps))
     save(ROOT/'docs/history_report.json',doc)
     write_summary(doc)
     print('Archive',len(rows),'missing date/sport',len(missing),'reference only',len(gaps))
