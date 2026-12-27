@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {applyQuote,confirmedMarkets,marketValues,grade,scoreRule,decide,evaluate}=require('./decision.cjs');
+const {applyQuote,confirmedMarkets,marketValues,grade,scoreRule,decide,evaluate,computeFootballPickSummary}=require('./decision.cjs');
 const now=Date.parse('2026-12-27T15:00:00+08:00');
 const base={code:'周日006',sport:'FTB',home:'水晶宫',away:'阿森纳',homeKey:'CRY',awayKey:'ARS',
   saleYmd:'2026-12-27',matchYmd:'2026-12-28',time:'12-28 03:00',quoteSource:'500彩票网',
@@ -11,7 +11,9 @@ const bk={...base,sport:'BKT',code:'周日316',homeKey:'ORL',awayKey:'MIL',home:
   spHome:1.75,spAway:2.11,spHdcLine:-7.5,spHdcHome:1.7,spHdcAway:1.7,spTotLine:220.5,spOver:1.7,spUnder:1.7,
   verifiedPools:['MNL','HDC','HILO']};
 const ref={home:1.31,away:3.55,line:-7.5,total:220.5};
-const input=x=>({verified:x.verifiedPools,home:{},away:{},ref});
+const profile={source:'ESPN',league:'NBA',homeKey:'ORL',awayKey:'MIL',eventId:'NBA_test',before:'2026-12-27',
+  home:{n:9,w:6,l:3},away:{n:10,w:4,l:6},meanHome:114,meanAway:106.5};
+const input=x=>({verified:x.verifiedPools,home:{},away:{},ref,history:profile});
 const m={homeName:base.home,awayName:base.away,alphaA:1.78,steam30m:.022,sharpHad:[5.4,3.95,1.62]};
 applyQuote(m,base,input(base));
 assert.deepEqual(m.sharpHad,[7,4.65,1.28]);
@@ -47,11 +49,17 @@ assert.equal(grade(scoreRule('WNM_H6_10',b),106,111),false);
 assert.equal(grade(scoreRule('HILO_U',{spTotLine:217}),106,111),null);
 applyQuote(b,{...bk,spHome:undefined,spHdcHome:undefined,spUnder:0},input(bk));
 assert.deepEqual([b.spMlAway,b.spMlHome,b.spHdcAway,b.spHdcLine,b.spOver,b.spTotLine],[0,0,0,0,0,0]);
-const g={...bk,eventId:'NBA_test',phase:'pre',spHome:ref.home,spAway:ref.away,sharpHdcLine:ref.line,sharpTotLine:ref.total};
-const go=(x={},games=[g])=>evaluate({...bk,...x},games,[{...bk,state:'priced'}],{},now);
+const g={...bk,league:'NBA',eventId:'NBA_test',phase:'pre',spHome:ref.home,spAway:ref.away,sharpHdcLine:ref.line,sharpTotLine:ref.total};
+const go=(x={},games=[g],p=profile)=>evaluate({...bk,...x},games,[{...bk,state:'priced'}],{},now,p);
 const approved=go();
 assert.equal(approved.pick,'MNL_H');
 assert.equal(grade(approved.rule,...approved.score),true);
+for(const p of [null,{...profile,home:{n:4}},{...profile,before:'2026-12-26'},
+  {...profile,meanAway:NaN},{...profile,awayKey:'LAC'},{...profile,eventId:'NBA_other'},
+  {...profile,issue:'历史不完整'},{...profile,league:'英超'}])
+  assert.equal(go({},[g],p).pick,'');
+assert.equal(go({},[{...g,seasonType:1}]).pick,'');
+assert.notDeepEqual(go({},[g],{...profile,meanHome:102,meanAway:121}).score,approved.score);
 for(const change of [{closed:true},{conflict:true},{disputedExtras:['WNM']},{fixtureMismatch:true},
     {spHome:null},{spOver:0},{verifiedBy:null},{unconfirmedByPrimary:true},{verifiedPools:['MNL']},
     {expiresAt:new Date(now).toISOString()},{saleEnd:new Date(now).toISOString()}])
@@ -61,4 +69,22 @@ for(const games of [[],[g,g],[{...g,phase:'in'}],[{...g,homeKey:'HOU'}],[{...g,t
 const actual=evaluate(base,[{...base,phase:'pre',eventId:'FTB_test'}],[{...base,state:'priced'}],{},now);
 assert.equal(actual.pick,'');
 assert.match(actual.reason,/历史数据不足/);
+const fg={...base,league:'英超',phase:'pre',eventId:'FTB_test',spHome:8,spDraw:5.5,spAway:1.39};
+const fp={...profile,eventId:fg.eventId,league:fg.league,homeKey:'CRY',awayKey:'ARS',meanHome:.98,meanAway:2.1};
+const checked=evaluate(base,[fg],[{...base,state:'priced'}],{},now,fp);
+assert.equal(checked.score.length,2);
+assert.ok(!checked.pick||grade(checked.rule,...checked.score));
+assert.notEqual(checked.pick,'HAD_H');
+for(const line of [-2,-1,1,2]){
+  const fm={homeName:base.home,awayName:base.away};
+  applyQuote(fm,{...base,rqLine:line},checked.inputs);
+  confirmedMarkets.set(fm,{engine:true,now,snapshot:marketValues(fm)});
+  const z=computeFootballPickSummary(fm);
+  assert.deepEqual(fm.sharpHad,[8,5.5,1.39]);
+  assert.deepEqual(fm.spHad,[7,4.65,1.28]);
+  for(const probs of [z.hhadProbs,z.ttgBins,[z.fH,z.fD,z.fA]])
+    assert.ok(Math.abs(probs.reduce((u,v)=>u+v,0)-1)<1e-8);
+  assert.ok(z.topScores[0].a>z.topScores[0].h);
+  if(z.best.passes)assert.equal(grade(scoreRule(z.best.code,fm),...z.projection),true);
+}
 console.log('Decision guard cases passed');

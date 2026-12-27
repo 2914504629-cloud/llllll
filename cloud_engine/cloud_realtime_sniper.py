@@ -12,6 +12,8 @@ import unicodedata
 import requests
 from odds import resolve
 from fixture_board import collect_board, reconcile_board
+from form import build_profiles
+from league_form import add_league_form
 
 ROOT = Path(__file__).resolve().parents[1]
 VAULT = ROOT / 'cloud_engine/memory_vault.json'
@@ -19,7 +21,8 @@ FEED = ROOT / 'docs/daily_live_feed.json'
 CN = timezone(timedelta(hours=8))
 BASE = 'https://site.api.espn.com/apis/site/v2/sports/'
 LEAGUES = {'basketball/nba':'NBA', 'soccer/eng.1':'英超', 'soccer/esp.1':'西甲',
-           'soccer/ger.1':'德甲', 'soccer/ita.1':'意甲', 'soccer/fra.1':'法甲'}
+           'soccer/ger.1':'德甲', 'soccer/ita.1':'意甲', 'soccer/fra.1':'法甲',
+           'soccer/aus.1':'澳超','soccer/por.1':'葡超'}
 SPORTTERY = 'https://webapi.sporttery.cn/gateway/'
 OFFICIAL = {
     'basketball':'jc/basketball/getMatchListV1.qry?clientCode=3001',
@@ -95,6 +98,8 @@ def scoreboard(events, league):
                        matchYmd=stamp.date().isoformat(), time=stamp.strftime('%m-%d %H:%M'), league=league,
                        homeKey=hk,awayKey=ak,home=TEAMS[sp].get(hk,[h['team']['displayName']])[0],
                        away=TEAMS[sp].get(ak,[a['team']['displayName']])[0],sh=int(num(sh)),sa=int(num(sa)),
+                       **({'seasonType':(e.get('season') or {}).get('type')} if sp=='BKT' else
+                          {'spDraw':price(odds,'moneyline','draw')} if st['state']=='pre' else {}),
                        phase=st['state'],completed=ok,spHome=price(odds,'moneyline','home'),
                        spAway=price(odds,'moneyline','away'),sharpTotLine=num(odds.get('overUnder')),
                        sharpHdcLine=num(odds.get('spread')))
@@ -208,11 +213,11 @@ def settle(p,g,stamp):
     return True
 
 
-def evaluate_quotes(quotes, games, board, vault, now):
+def evaluate_quotes(quotes, games, board, vault, now, profiles=None):
     """Run the exact same decision engine as each standalone page, once per feed."""
     keys=('ftbEloOffsets','teamEloOffsets','ftbRatings','bktRatings','dynamicGates')
     data=dict(quotes=quotes,games=list(games),board=board,vault={k:vault.get(k,{}) for k in keys},
-              now=int(now.timestamp()*1000))
+              profiles=profiles,now=int(now.timestamp()*1000))
     result=subprocess.run(['node',str(ROOT/'cloud_engine/decision.cjs')],
                           input=json.dumps(data,allow_nan=False),text=True,encoding='utf8',
                           capture_output=True,check=True,timeout=25,
@@ -334,7 +339,8 @@ def main(check_odds=False):
     if check_odds:
         previous=json.loads(FEED.read_text('utf-8')) if FEED.exists() else {}
         age=snapshot_age(previous,now)
-        if age<300 and previous.get("decisionVersion")==1 and still_current(previous,now):
+        same_day=previous.get('marketDay')==now.date().isoformat() and previous.get("decisionVersion")==2
+        if age<300 and same_day and still_current(previous,now):
             print('SP check skipped: healthy snapshot less than five minutes old.')
             return
     with ThreadPoolExecutor(max_workers=2) as tasks:
@@ -342,7 +348,7 @@ def main(check_odds=False):
         prices,odds_sources,health=collect_odds(now,fixture_job)
         schedule=reconcile_board(fixture_job.result(),prices,odds_sources,now)
     if check_odds:
-        if age<1200 and previous.get("decisionVersion")==1 and previous.get('marketSchedule')==schedule and same_odds(previous,prices,odds_sources):
+        if age<1200 and same_day and previous.get('marketSchedule')==schedule and same_odds(previous,prices,odds_sources):
             print('SP unchanged: retaining the original timestamp and skipping publication.')
             return
         print('SP changed or full refresh overdue. Publishing one consistent snapshot.')
@@ -350,6 +356,12 @@ def main(check_odds=False):
     v['updated_at']=now.astimezone(timezone.utc).isoformat()
     journal=v.setdefault('predictionJournal',[])
     dates={(now+timedelta(days=n)).strftime('%Y%m%d') for n in (-2,-1,0,1)}
+    # ESPN may group a Beijing overnight fixture under the preceding local date.
+    for rows in prices.values():
+        for x in rows:
+            kickoff=datetime.fromisoformat(x['matchYmd']).date()
+            if 0<=(kickoff-now.date()).days<=5:
+                dates.update((kickoff-timedelta(days=i)).strftime('%Y%m%d') for i in (0,1))
     older=sorted({p['matchYmd'].replace('-','') for p in journal if p['status']=='pending' and p.get('matchYmd') and p['matchYmd']<stamp[:10]}-dates)
     if older:
         idx=int(now.timestamp()//1200)%len(older)
@@ -416,12 +428,19 @@ def main(check_odds=False):
     v['dynamicGates']=calibrate(journal)
     ids={p['id'] for p in journal}
     quotes=prices['football']+prices['basketball']
-    evaluate_quotes(quotes,games.values(),schedule,v,now)
+    from calendar_cache import ensure_history
+    archive=ensure_history(now)
+    profiles=build_profiles(quotes,games.values(),archive+list(history.values()),now.date())
+    add_league_form(quotes,schedule,profiles,v,now,canon_team)
+    # A cold history refresh can cross a sales deadline. Recheck the clock
+    # without moving the original price timestamp or extending its lifetime.
+    decision_time=datetime.now(CN)
+    evaluate_quotes(quotes,games.values(),schedule,v,decision_time,profiles)
     for x in quotes:
         if any(p['status']=='pending' and same(x,p) for p in journal):
             continue
         g=next((a for a in games.values() if same(x,a)),None)
-        for p in predictions(x,g,v,stamp):
+        for p in predictions(x,g,v,decision_time.strftime('%Y-%m-%d %H:%M:%S')):
             if p['id'] not in ids:
                 ids.add(p['id'])
                 journal.insert(0,p)
@@ -432,7 +451,7 @@ def main(check_odds=False):
     # Keep all prediction history, with a rolling scoreboard window to limit phone downloads.
     v['completedScores']={k:g for k,g in history.items() if g['matchYmd']>=(now-timedelta(days=28)).date().isoformat()}
     v['alertedPicks']={k:t for k,t in messages.items() if str(t)>=(now-timedelta(days=30)).date().isoformat()}
-    feed=dict(decisionVersion=1,updated_at=v['updated_at'],beijing_time=stamp,sources=health,oddsSources=odds_sources,
+    feed=dict(decisionVersion=2,updated_at=v['updated_at'],beijing_time=stamp,sources=health,oddsSources=odds_sources,
               marketSchedule=schedule,marketDay=now.date().isoformat(),
               sportteryFootball=prices['football'],sportteryBasketball=prices['basketball'],
               latestIntel=news[:90],games=list(games.values()),completedScores=list(v['completedScores'].values()),

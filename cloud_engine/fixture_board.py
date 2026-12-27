@@ -48,6 +48,12 @@ def parse_board(html, sp, day, canon):
             row=dict(sport=sp,code=code,saleYmd=day.isoformat(),matchYmd=start.date().isoformat(),
                      time=start.strftime('%m-%d %H:%M'),home=home,away=away,homeKey=hk,awayKey=ak,
                      league=league,scheduled=read('.type' if ft else '.status')=='未开赛')
+            if not ft and league in ('西篮甲','德篮甲'):
+                link=item.find_parent('a',class_='link')
+                match=re.fullmatch(r'https://www\.jingcai\.com/live/basketballdetail-(\d{1,12})\.html',
+                                   link.get('href','') if link else '')
+                if match:
+                    row['detailId']=match.group(1)
             result[key]=row if key not in result or result[key]==row else None
         except (ValueError,TypeError,KeyError,IndexError,AttributeError):
             continue

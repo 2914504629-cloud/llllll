@@ -193,6 +193,7 @@
     }
     if(ft){
       take('HAD',[x.spH,x.spD,x.spA],'HDA',()=>{m.spHad=[x.spH,x.spD,x.spA];m.sharpHad=m.spHad.slice()});
+      if(inputs?.ref?.had?.length===3&&inputs.ref.had.every(validSP))m.sharpHad=inputs.ref.had.slice();
       if(Number.isInteger(x.rqLine)&&x.rqLine)take('HHAD',x.spHhad,'HDA',()=>{m.spHhad=x.spHhad.slice();m.rqLine=x.rqLine});
     }else{
       take('MNL',[x.spHome,x.spAway],'HA',()=>{m.spMlHome=x.spHome;m.spMlAway=x.spAway});
@@ -247,7 +248,11 @@
     const required=ft?['HAD']:['MNL','HDC','HILO'];
     if(!required.every(p=>m.available.includes(p+'_'+(p==='HILO'?'O':'H'))&&i.verified.includes(p)))
       return '玩法缺项或未交叉核实';
-    if(ft&&(!i.home||!i.away))return '双方历史数据不足';
+    const hist=i.history;
+    if(hist?.issue)return hist.issue;
+    if(!hist||hist.source!=='ESPN'||!(hist.home?.n>=5&&hist.away?.n>=5)||
+       ![hist.meanHome,hist.meanAway].every(v=>Number.isFinite(v)&&v>0)||!i.home||!i.away)
+      return '双方历史数据不足';
     if(!ft&&(!i.home||!i.away||!i.ref))return '缺少本场独立篮球数据';
     return '';
   }
@@ -273,6 +278,11 @@
     if(!why&&(!Number.isFinite(max)||!score.every(Number.isInteger)||(!ft&&(!side||l<1||r<1))||
         probabilities.filter(v=>v===max).length!==1||likely!==side))why='比分与胜负概率方向不一致';
     if(!why&&ft&&tie)why='比分并列';
+    if(!why&&ft&&m.inputs.ref?.had){
+      const odds=m.inputs.ref.had,low=Math.min(...odds);
+      if(odds.filter(v=>v===low).length!==1||[1,0,-1][odds.indexOf(low)]!==side)
+        why='独立胜平负数据与预测方向不同';
+    }
     if(!why&&!ft&&m.inputs.ref&&Math.sign(m.inputs.ref.away-m.inputs.ref.home)!==side)
       why='独立胜负数据与预测方向不同';
     const ranked=candidates.filter(c=>c.quoted&&Number.isFinite(c.ev)&&c.ev>=c.gate).sort(rankPick);
@@ -326,7 +336,7 @@
       for (let i = 2; i <= k; i++) lp -= Math.log(i);
       return Math.exp(lp);
     };
-    let dcH = 0, dcD = 0, dcA = 0, exact1H = 0, exact1A = 0, ttg23 = 0;
+    let dcH = 0, dcD = 0, dcA = 0;
     let ttgBins = [0, 0, 0, 0, 0, 0, 0, 0]; // 0, 1, 2, 3, 4, 5, 6, 7+
     let scoreCells = [];
     const rho = -0.11;
@@ -341,18 +351,10 @@
         const p = Math.max(0, pois(lamH, h) * pois(lamA, a) * tau);
         totalMass += p;
         if (h > a) dcH += p; else if (h === a) dcD += p; else dcA += p;
-        if (h - a === 1) exact1H += p;
-        if (a - h === 1) exact1A += p;
-        if (h + a === 2 || h + a === 3) ttg23 += p;
-        ttgBins[Math.min(7, h + a)] += p;
         scoreCells.push({ score: `${h}:${a}`, h, a, p });
       }
     }
-    ttgBins = ttgBins.map(x => x / Math.max(1e-6, totalMass));
-    scoreCells.forEach(c => { c.p /= Math.max(1e-6, totalMass); c.estSp = Number(clamp(0.88 / Math.max(0.012, c.p), 5.5, 65).toFixed(1)); });
-    scoreCells.sort((x, y) => y.p - x.p);
     dcH /= totalMass; dcD /= totalMass; dcA /= totalMass;
-    exact1H /= totalMass; exact1A /= totalMass; ttg23 /= totalMass;
 
     // G-001 + G-008 Prior-anchored fusion + 30-min steam velocity boost
     const rawTuneH = (tun.aOut ? 0.045 : 0) - (tun.hOut ? 0.045 : 0);
@@ -363,7 +365,17 @@
     const normS = fH + fD + fA;
     fH /= normS; fD /= normS; fA /= normS;
 
-    // G-009 Calibrated 1-goal win ("让平") & >=2 goal blowout
+    // Preserve each conditional score distribution. All markets and the most
+    // likely exact score now use one grid. Never select a score to fit a pick.
+    const hhadProbs=[0,0,0];
+    for(const c of scoreCells){
+      const diff=c.h-c.a, adjusted=diff+fm.rqLine;
+      c.p*= (diff>0?fH/dcH:diff<0?fA/dcA:fD/dcD)/totalMass;
+      c.estSp=Number(clamp(0.88/Math.max(0.012,c.p),5.5,65).toFixed(1));
+      ttgBins[Math.min(7,c.h+c.a)]+=c.p;
+      hhadProbs[adjusted>0?0:adjusted<0?2:1]+=c.p;
+    }
+    scoreCells.sort((a,b)=>b.p-a.p);
     const cands = [
       {
         pool: "足球胜平负", label: `主胜（${fm.homeName}赢）`, sp: fm.spHad[0], prob: fH,
@@ -382,17 +394,15 @@
       }
     ];
     if (fm.rqLine === -1) {
-      // G-009: ~23% exact 1-goal favorite win protection
-      const pBlowout = Math.max(0, fH - exact1H * 1.04);
-      const pExact1 = fH - pBlowout;
+      const pExact1 = hhadProbs[1];
       cands.push({
         pool: "足球让球(-1)", label: `让球平（${fm.homeName}刚好赢1球）`, sp: fm.spHhad[1], prob: pExact1,
         shopWords: `${fm.code} 竞彩足球 让球(-1) · 买【让平（${fm.homeName}刚好净胜1球）】`,
         winRule: `90分钟结束，**${fm.homeName}刚好只比${fm.awayName}多进 1 个球**（如 1:0、2:1、3:2），即命中。`
       });
     } else if (fm.rqLine === 1) {
-      const pAwayBlow = Math.max(0, fA - exact1A * 1.04);
-      const pAwayExact1 = fA - pAwayBlow;
+      const pAwayBlow = hhadProbs[2];
+      const pAwayExact1 = hhadProbs[1];
       cands.push({
         pool: "足球让球(+1)", label: `让球负（客队${fm.awayName}净胜2球+）`, sp: fm.spHhad[2], prob: pAwayBlow,
         shopWords: `${fm.code} 竞彩足球 让球(+1) · 买【让负（${fm.awayName}赢2球及以上）】`,
@@ -411,7 +421,6 @@
     const projection=[scoreCells[0].h,scoreCells[0].a];
     const reason=decide(fm,cands,projection,[fH,fD,fA],scoreCells[0].p===scoreCells[1].p);
     cands.sort(rankPick);
-    let hhadProbs = fm.rqLine === -1 ? [Math.max(0, fH - exact1H * 1.04), fH - Math.max(0, fH - exact1H * 1.04), fD + fA] : [fH + fD, fA - Math.max(0, fA - exact1A * 1.04), Math.max(0, fA - exact1A * 1.04)];
     return { projection,reason,best: cands[0], cands, lamH, lamA, pH0, pD0, pA0, fH, fD, fA, hhadProbs, ttgBins, topScores: scoreCells.slice(0, 6) };
   }
 
@@ -508,6 +517,11 @@
 
     // Final Moneyline True Probabilities (anchored on priorHomeMl + tree residual + bounded tuner + optional external AI blend)
     let homeWinProb = clamp(sigmoid(tb.w0 * logit(priorHomeMl) + treeDeltaLogit) + boundedTunerProbShift, 0.03, 0.97);
+    const form=m.inputs?.history;
+    if(Number.isFinite(form?.meanHome)&&Number.isFinite(form?.meanAway)){
+      const chance=normCdf((form.meanHome-form.meanAway)/sigmaMargin);
+      homeWinProb+=clamp(.10*(chance-homeWinProb),-.035,.035);
+    }
     if (typeof tun.extHomeProb === "number" && !isNaN(tun.extHomeProb) && tun.extHomeProb > 0 && tun.extHomeProb < 1) {
       homeWinProb = clamp(0.75 * homeWinProb + 0.25 * tun.extHomeProb, 0.03, 0.97);
     }
@@ -619,39 +633,53 @@
 
 // Command-line adapter. Only structured feed data is passed on stdin.
 const state={tuner:{},ftbTuner:{},teams:INITIAL_TEAMS,dynamicGates:{}};
-function context(x,g,v,listed){
+function context(x,g,v,listed,profile,now){
   const ft=x.sport==='FTB', h=x.homeKey,a=x.awayKey;
   const elo=ft?v.ftbEloOffsets:v.teamEloOffsets;
   const ratings=ft?v.ftbRatings:v.bktRatings;
+  const today=new Date(now+8*3600000).toISOString().slice(0,10);
+  const history=profile&&profile.homeKey===h&&profile.awayKey===a&&(
+    (profile.source==='ESPN'&&g&&profile.league===g.league&&profile.eventId===g.eventId&&
+     profile.before===today&&profile.before<=x.matchYmd)||
+    (!ft&&profile.source==='竞彩网'&&profile.issue&&profile.league===listed?.league&&profile.asOf===today)
+  )?profile:null;
   const team=k=>{
+    if(!history||history.issue||!g)return null;
     const p=ratings?.[k],e=elo?.[k];
+    const mean=k===h?history.meanHome:history.meanAway;
+    if(!Number.isFinite(mean)||mean<=0)return null;
     if(ft){
-      if(!p||![p.off,p.defense,e].every(Number.isFinite))return null;
-      return {elo:1500+e,off:clamp(1+p.off,.65,1.4),def:clamp(1+p.defense,.65,1.4)};
+      // League form already includes both attacks and both defences.
+      return {elo:1500+clamp(e||0,-80,80),off:mean/(k===h?1.38*1.08:1.18),def:1};
     }
     const t=INITIAL_TEAMS[k];
     if(!t||t.lg!=='NBA'||!g||!g.sharpTotLine||!Number.isFinite(g.sharpHdcLine))return null;
     // Center the prior at the independent current spread and total. A neutral
     // residual must not mechanically favour the underdog on large spreads.
     const center=(g.sharpTotLine+(k===h?-1:1)*(g.sharpHdcLine+2.45))/2;
-    return {name:t.name,short:t.short,rec:'—',mins:48,elo:1500+(e||0),off:center+(p?.off||0),
-            def:113.2+(p?.defense||0),pace:100,efg:.5};
+    const delta=clamp(mean-(center+(k===h?1:-1)*2.45/2),-8,8);
+    const r=k===h?history.home:history.away;
+    return {name:t.name,short:t.short,rec:r.w+'胜'+r.l+'负',mins:48,elo:1500+(e||0),
+            off:center+.25*delta+.5*(p?.off||0),def:113.2+.5*(p?.defense||0),pace:100,efg:.5};
   };
   let issue='';
   if(!listed||listed.state!=='priced'||listed.time!==x.time||listed.matchYmd!==x.matchYmd||
      listed.homeKey!==h||listed.awayKey!==a)issue='独立赛程或主客队尚未匹配';
-  else if(!g||g.phase!=='pre'||g.completed||g.time!==x.time||!g.eventId)issue='缺少同一场赛前数据';
+  else if(!g||g.phase!=='pre'||g.completed||g.time!==x.time||!g.eventId)
+    issue=history?.issue||'缺少同一场赛前数据';
+  else if(!ft&&g.seasonType===1)issue='季前赛，观望';
   const verified=x.quoteSource==='中国体彩'?[...x.pools,...Object.keys(x.otherSP||{})]:
     x.verifiedBy&&x.verifiedBy!==x.quoteSource?[...(x.verifiedPools||[]),...(x.verifiedExtras||[])]:[];
-  const ref=!ft&&g&&validSP(g.spHome)&&validSP(g.spAway)&&g.sharpTotLine>0&&Number.isFinite(g.sharpHdcLine)&&g.sharpHdcLine!==0?
+  const ref=ft?(g&&[g.spHome,g.spDraw,g.spAway].every(validSP)?{had:[g.spHome,g.spDraw,g.spAway]}:null):
+    g&&validSP(g.spHome)&&validSP(g.spAway)&&g.sharpTotLine>0&&Number.isFinite(g.sharpHdcLine)&&g.sharpHdcLine!==0?
     {home:g.spHome,away:g.spAway,total:g.sharpTotLine,line:g.sharpHdcLine}:null;
-  return {home:team(h),away:team(a),verified,ref,issue,gates:v.dynamicGates,eventId:g?.eventId||''};
+  return {home:team(h),away:team(a),verified,ref,issue,history,gates:v.dynamicGates,eventId:g?.eventId||''};
 }
-function evaluate(x,games,board,v,now){
+function evaluate(x,games,board,v,now,profile){
   const gamesFor=games.filter(g=>['sport','matchYmd','homeKey','awayKey'].every(k=>g[k]===x[k]));
   const listed=board.filter(b=>['sport','saleYmd','code'].every(k=>b[k]===x[k]));
   const g=gamesFor.length===1?gamesFor[0]:null;
-  const inputs=context(x,g,v,listed.length===1?listed[0]:null);
+  const inputs=context(x,g,v,listed.length===1?listed[0]:null,profile,now);
   const ft=x.sport==='FTB';
   const m=ft?{homeName:x.home,awayName:x.away}:{home:x.homeKey,away:x.awayKey};
   applyQuote(m,x,inputs);
@@ -662,12 +690,14 @@ function evaluate(x,games,board,v,now){
   const best=ft?model.best:model.bestPrimary;
   audit.score=model.projection;
   audit.reason=best.reason;
+  audit.bestEV=best.ev;
+  audit.requiredEV=best.gate;
   if(best.passes)Object.assign(audit,{pick:best.code,rule:scoreRule(best.code,m),sp:best.sp,prob:best.prob,
     ev:best.ev,bucket:best.bucket,gate:best.gate,label:best.label,pool:best.pool});
   return audit;
 }
 if(require.main===module){
-  const {quotes,games,board,vault,now}=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
-  process.stdout.write(JSON.stringify(quotes.map(x=>evaluate(x,games,board,vault,now))));
+  const {quotes,games,board,vault,now,profiles}=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+  process.stdout.write(JSON.stringify(quotes.map((x,i)=>evaluate(x,games,board,vault,now,profiles?.[i]))));
 }
-module.exports={evaluate,grade,scoreRule,decide,marketValues,confirmedMarkets,applyQuote};
+module.exports={evaluate,grade,scoreRule,decide,marketValues,confirmedMarkets,applyQuote,computeFootballPickSummary};

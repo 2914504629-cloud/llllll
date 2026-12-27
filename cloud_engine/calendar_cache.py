@@ -21,25 +21,68 @@ def save(month,data):
         f.write_text(content,encoding='utf-8')
 
 
-def snapshot(month):
-    previous={}
+def fetch_month(month,slug,league):
+    status,obj=get(BASE+slug+'/scoreboard?dates='+month+'&limit=500')
+    if status!='ok' or not isinstance(obj.get('events'),list):
+        return None
+    events=list(scoreboard(obj['events'],league))
+    if obj['events'] and not events:
+        return None
+    return sorted(events,key=lambda g:g['matchYmd']+g['time']+g['eventId'])
+
+
+def read_month(month):
     f=OUT/(month+'.json')
-    if f.exists():
-        previous=json.loads(f.read_text('utf-8'))['leagues']
-    tables={}
+    try:
+        return json.loads(f.read_text('utf-8'))['leagues']
+    except (OSError,ValueError,KeyError,TypeError):
+        return {}
+
+
+def merge(tables,lg,rows):
+    if rows is None:
+        return
+    # A truncated response must not erase previously verified final scores.
+    ids={r['eventId'] for r in rows if r.get('completed')}
+    if any(r.get('completed') and r['eventId'] not in ids for r in tables.get(lg,[])):
+        return
+    tables[lg]=rows
+
+
+def ensure_history(now):
+    """Only request missing league/month pairs. Backfill before the first decision."""
+    OUT.mkdir(parents=True,exist_ok=True)
+    months={shift(now.strftime('%Y%m'),-i):None for i in range(13)}
+    jobs=[]
+    for month in months:
+        tables=months[month]=read_month(month)
+        for slug,lg in LEAGUES.items():
+            # Pre-existing autumn files did not distinguish NBA exhibition games.
+            if lg not in tables or (lg=='NBA' and month[4:] in ('09','10')
+                    and any('seasonType' not in g for g in tables[lg])):
+                jobs.append((month,slug,lg))
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures=[pool.submit(fetch_month,*job) for job in jobs]
+        changed=set()
+        for (month,_,lg),future in zip(jobs,futures):
+            rows=future.result()
+            if rows is not None:
+                merge(months[month],lg,rows)
+                changed.add(month)
+        for month in sorted(changed):
+            save(month,dict(month=month,leagues=months[month]))
+    print('History calendar:',len(jobs),'missing league months,',len(changed),'files refreshed')
+    return [g for tables in months.values() for games in tables.values() for g in games]
+
+
+def snapshot(month):
+    tables=read_month(month)
     def read(it):
         slug,league=it
-        status,obj=get(BASE+slug+'/scoreboard?dates='+month+'&limit=500')
-        if status!='ok' or not isinstance(obj.get('events'),list):
-            return league,None
-        events=list(scoreboard(obj['events'],league))
-        return league,sorted(events,key=lambda g:g['matchYmd']+g['time']+g['eventId'])
+        return league,fetch_month(month,slug,league)
     with ThreadPoolExecutor(max_workers=3) as pool:
         for lg,rows in pool.map(read,LEAGUES.items()):
-            if rows is not None:
-                tables[lg]=rows
-            elif lg in previous:
-                tables[lg]=previous[lg]
+            merge(tables,lg,rows)
     if tables:
         save(month,dict(month=month,leagues=tables))
     print('Calendar',month,len(tables),'leagues',sum(map(len,tables.values())),'games')

@@ -4,7 +4,12 @@ import subprocess
 import requests
 from pathlib import Path
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime,timedelta
+from bs4 import BeautifulSoup
+from form import FormBook,finals,weight,build_profiles
+from league_form import detail,standings
+from calendar_cache import merge
+import json
 from unittest.mock import patch, Mock
 from odds import CN, FIVE, BAO, PRIMARY, download, resolve
 from fixture_board import parse_board, reconcile_board
@@ -21,7 +26,10 @@ class Checks(unittest.TestCase):
                     predProb=.62,bucket='bkt_hdc')
 
     def test_aliases(self):
-        self.assertEqual(len(TEAMS['BKT']),30)
+        self.assertGreaterEqual(len(TEAMS['BKT']),30)
+        self.assertEqual(canon_team('阿马多拉之星','FTB'),canon_team('Estrela','FTB'))
+        self.assertNotEqual(canon_team('Maritimo','FTB'),canon_team('马赛','FTB'))
+        self.assertEqual(canon_team('尤文图特'),canon_team('约文图特'))
         self.assertGreaterEqual(len(TEAMS['FTB']),90)
         for sp,labels in TEAMS.items():
             for key,aliases in labels.items():
@@ -90,8 +98,12 @@ class Checks(unittest.TestCase):
                    saleEnd='2026-12-25T23:00:00+08:00',pools=['MNL','HDC','HILO'],
                    spHome=1.75,spAway=2.11,spHdcLine=-7.5,spHdcHome=1.7,spHdcAway=1.7,
                    spTotLine=220.5,spOver=1.7,spUnder=1.7)
-        g.update(spHome=1.31,spAway=3.55,sharpHdcLine=-7.5,sharpTotLine=220.5)
-        evaluate_quotes([row],[g],[dict(row,state='priced')],{},datetime(2026,12,25,18,tzinfo=CN))
+        g.update(league='NBA',spHome=1.31,spAway=3.55,sharpHdcLine=-7.5,sharpTotLine=220.5)
+        now=datetime(2026,12,25,18,tzinfo=CN)
+        rows=[dict(g,eventId='NBA_'+str(i),phase='post',completed=True,sh=114,sa=108,
+                   matchYmd=str(now.date()-timedelta(days=i+1))) for i in range(24)]
+        profiles=build_profiles([row],[g],rows,now.date())
+        evaluate_quotes([row],[g],[dict(row,state='priced')],{},now,profiles)
         ps=list(predictions(row,g,{},'2026-12-25 18:00'))
         self.assertEqual(len(ps),1)
         self.assertEqual(ps[0]['pickSide'],'home')
@@ -106,6 +118,8 @@ class Checks(unittest.TestCase):
         for page in ('index','basketball','football'):
             html=(folder.parent/'docs'/(page+'.html')).read_text('utf8')
             self.assertEqual(html.count(shared),1,page)
+            self.assertEqual(json.loads(html.split('  const TEAM_DICT=')[1].split(';',1)[0]),TEAMS)
+            self.assertIn('cf.decisionVersion===2',html)
         subprocess.run(['node',str(folder/'test_decision.cjs')],check=True,timeout=20)
 
     def test_total_and_margin_settlement(self):
@@ -338,6 +352,79 @@ class BoardChecks(unittest.TestCase):
           <span class="away"><span class="name">诺丁汉森林</span></span></div></li>"""
         x=parse_board(html,'FTB',self.day,canon_team)[0]
         self.assertEqual((x['code'],x['homeKey'],x['awayKey'],x['matchYmd']),('周日005','MUN','NFO','2026-12-28'))
+
+
+class HistoryChecks(unittest.TestCase):
+    def setUp(self):
+        self.today=datetime(2026,12,27,tzinfo=CN).date()
+        self.game=dict(sport='FTB',league='英超',eventId='FTB_A',matchYmd='2026-12-26',
+                       time='12-26 22:00',phase='post',completed=True,homeKey='CRY',awayKey='ARS',sh=1,sa=2)
+
+    def test_as_of_form_and_identity(self):
+        games=[dict(self.game,eventId=str(i),matchYmd=str(self.today-timedelta(days=i+1)),
+                    homeKey='ARS' if i%2 else 'CRY',awayKey='CRY' if i%2 else 'ARS') for i in range(24)]
+        target=dict(self.game,eventId='FTB_X',matchYmd='2026-12-28',time='12-28 03:00',phase='pre',completed=False)
+        profile=lambda rows: build_profiles([target],[target],rows,self.today)[0]
+        original=profile(games)
+        self.assertEqual((original['home']['n'],original['home']['recent']['w'],original['h2h']['l']),(24,2,12))
+        self.assertNotIn('issue',original)
+        self.assertEqual(original,profile(games+[games[0],dict(games[0],eventId='duplicate'),
+            dict(self.game,matchYmd='2026-12-27'),dict(self.game,eventId='future',matchYmd='2026-12-29'),
+            dict(self.game,eventId='old',matchYmd='2025-12-15'),dict(self.game,eventId='cup',league='杯赛'),
+            dict(self.game,eventId='in',phase='in'),dict(self.game,eventId='scheduled',completed=False)]))
+        changed=profile([dict(g,sh=4 if g['homeKey']=='ARS' else 0) for g in games])
+        self.assertGreater(changed['meanAway'],original['meanAway'])
+        self.assertIn('issue',profile(games[:4]))
+        self.assertIn('issue',profile([dict(g,matchYmd=str(self.today-timedelta(days=i+100))) for i,g in enumerate(games)]))
+        self.assertEqual(build_profiles([target],[target,target],games,self.today),[None])
+
+    def test_disputed_and_exhibition_scores(self):
+        self.assertFalse(finals([self.game,dict(self.game,sa=0)]))
+        self.assertFalse(finals([self.game,dict(self.game,homeKey='MUN')]))
+        b=dict(self.game,sport='BKT',league='NBA',homeKey='LAL',awayKey='MIA',sh=120,sa=119)
+        self.assertEqual(len(finals([b])),1)
+        self.assertFalse(finals([dict(b,seasonType=1),dict(b,homeKey='TEAMSTARS'),dict(b,sa=120),
+                                 dict(b,sa=0),dict(b,matchYmd='2026-10-02')]))
+        self.assertEqual((weight(False,21),weight(False,-22),weight(True,2)),(1,.35,1))
+
+    def test_meetings_are_optional(self):
+        book=FormBook()
+        for i in range(20):
+            book.add(('FTB','英超',self.today-timedelta(days=20-i),'CRY' if i%2 else 'ARS','NFO',1,0))
+        profile=book.profile('FTB','英超','CRY','ARS',self.today)
+        self.assertEqual(profile['h2h']['n'],0)
+        self.assertNotIn('issue',profile)
+
+    def test_history_merge_keeps_verified_results(self):
+        tables={'英超':[self.game]}
+        for response in (None,[],[dict(self.game,eventId='new')],[dict(self.game,completed=False)]):
+            merge(tables,'英超',response)
+            self.assertEqual(tables['英超'],[self.game])
+
+    def test_euro_form_requires_correct_fixture_full_game_and_standings(self):
+        parser=lambda s:BeautifulSoup(s,'html.parser')
+        scores=''.join('<div class="tr">'+''.join('<div class="txt">'+s+'</div>'
+                       for s in ['1',k,'6/4','60%','0','3-2','3-2','82','6-4','1连胜'])+'</div>'
+                       for k in ('尤文图特','曼雷萨'))
+        table=standings(parser('<title>西篮甲直播</title><div class="m-model-table2"><div class="tr">近10场</div>'+scores+'</div>'),
+                        '西篮甲',canon_team)
+        row=dict(home='尤文图特',away='曼雷萨',league='西篮甲',homeKey='JOVB',awayKey='曼雷萨',
+                 matchYmd='2026-12-27',time='12-27 19:00')
+        html="""<div class="m-match"><div class="left"><span class="name">（客）曼雷萨</span></div>
+        <div class="right"><span class="name">尤文图特（主）</span></div><div class="centre">
+        <span class="num2">西篮甲 2026-12-27 19:00</span><span class="num1">VS</span></div></div>"""
+        for side,k in [('left','曼雷萨'),('right','尤文图特')]:
+            html+=f'<div class="in-block"><div class="{side}"><div class="f-flex"><span>{k}</span></div>'
+            html+='<table><tr></tr><tr><td>总</td><td>10</td><td>6</td><td>4</td></tr></table></div></div>'
+        for label,day in [('全场','2026-09-04'),('半场','2026-09-03'),('全场','2026-12-30')]:
+            html+=f'<div data-tabct="30场-{label}"><div class="m-table-history"><div class="row">'
+            html+=''.join(f'<div>{s}</div>' for s in ['西篮甲',day,'尤文图特','77:87','曼雷萨','负','-10'])+'</div></div></div>'
+        get=lambda s:detail(parser(s),row,table,self.today,canon_team)
+        self.assertEqual(get(html)['h2h'],dict(n=1,w=0,d=0,l=1))
+        self.assertIn('issue',get(html))
+        self.assertIsNone(get(html.replace('19:00','16:00')))
+        self.assertIsNone(get(html.replace('（客）曼雷萨','（客）尤文图特')))
+        self.assertIsNone(get(html.replace('<td>10','<td>12')))
 
 
 if __name__=='__main__':

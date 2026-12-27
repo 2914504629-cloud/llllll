@@ -3203,6 +3203,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     }
     if(ft){
       take('HAD',[x.spH,x.spD,x.spA],'HDA',()=>{m.spHad=[x.spH,x.spD,x.spA];m.sharpHad=m.spHad.slice()});
+      if(inputs?.ref?.had?.length===3&&inputs.ref.had.every(validSP))m.sharpHad=inputs.ref.had.slice();
       if(Number.isInteger(x.rqLine)&&x.rqLine)take('HHAD',x.spHhad,'HDA',()=>{m.spHhad=x.spHhad.slice();m.rqLine=x.rqLine});
     }else{
       take('MNL',[x.spHome,x.spAway],'HA',()=>{m.spMlHome=x.spHome;m.spMlAway=x.spAway});
@@ -3257,7 +3258,11 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     const required=ft?['HAD']:['MNL','HDC','HILO'];
     if(!required.every(p=>m.available.includes(p+'_'+(p==='HILO'?'O':'H'))&&i.verified.includes(p)))
       return '玩法缺项或未交叉核实';
-    if(ft&&(!i.home||!i.away))return '双方历史数据不足';
+    const hist=i.history;
+    if(hist?.issue)return hist.issue;
+    if(!hist||hist.source!=='ESPN'||!(hist.home?.n>=5&&hist.away?.n>=5)||
+       ![hist.meanHome,hist.meanAway].every(v=>Number.isFinite(v)&&v>0)||!i.home||!i.away)
+      return '双方历史数据不足';
     if(!ft&&(!i.home||!i.away||!i.ref))return '缺少本场独立篮球数据';
     return '';
   }
@@ -3283,6 +3288,11 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     if(!why&&(!Number.isFinite(max)||!score.every(Number.isInteger)||(!ft&&(!side||l<1||r<1))||
         probabilities.filter(v=>v===max).length!==1||likely!==side))why='比分与胜负概率方向不一致';
     if(!why&&ft&&tie)why='比分并列';
+    if(!why&&ft&&m.inputs.ref?.had){
+      const odds=m.inputs.ref.had,low=Math.min(...odds);
+      if(odds.filter(v=>v===low).length!==1||[1,0,-1][odds.indexOf(low)]!==side)
+        why='独立胜平负数据与预测方向不同';
+    }
     if(!why&&!ft&&m.inputs.ref&&Math.sign(m.inputs.ref.away-m.inputs.ref.home)!==side)
       why='独立胜负数据与预测方向不同';
     const ranked=candidates.filter(c=>c.quoted&&Number.isFinite(c.ev)&&c.ev>=c.gate).sort(rankPick);
@@ -3336,7 +3346,7 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
       for (let i = 2; i <= k; i++) lp -= Math.log(i);
       return Math.exp(lp);
     };
-    let dcH = 0, dcD = 0, dcA = 0, exact1H = 0, exact1A = 0, ttg23 = 0;
+    let dcH = 0, dcD = 0, dcA = 0;
     let ttgBins = [0, 0, 0, 0, 0, 0, 0, 0]; // 0, 1, 2, 3, 4, 5, 6, 7+
     let scoreCells = [];
     const rho = -0.11;
@@ -3351,18 +3361,10 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
         const p = Math.max(0, pois(lamH, h) * pois(lamA, a) * tau);
         totalMass += p;
         if (h > a) dcH += p; else if (h === a) dcD += p; else dcA += p;
-        if (h - a === 1) exact1H += p;
-        if (a - h === 1) exact1A += p;
-        if (h + a === 2 || h + a === 3) ttg23 += p;
-        ttgBins[Math.min(7, h + a)] += p;
         scoreCells.push({ score: `${h}:${a}`, h, a, p });
       }
     }
-    ttgBins = ttgBins.map(x => x / Math.max(1e-6, totalMass));
-    scoreCells.forEach(c => { c.p /= Math.max(1e-6, totalMass); c.estSp = Number(clamp(0.88 / Math.max(0.012, c.p), 5.5, 65).toFixed(1)); });
-    scoreCells.sort((x, y) => y.p - x.p);
     dcH /= totalMass; dcD /= totalMass; dcA /= totalMass;
-    exact1H /= totalMass; exact1A /= totalMass; ttg23 /= totalMass;
 
     // G-001 + G-008 Prior-anchored fusion + 30-min steam velocity boost
     const rawTuneH = (tun.aOut ? 0.045 : 0) - (tun.hOut ? 0.045 : 0);
@@ -3373,7 +3375,17 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     const normS = fH + fD + fA;
     fH /= normS; fD /= normS; fA /= normS;
 
-    // G-009 Calibrated 1-goal win ("让平") & >=2 goal blowout
+    // Preserve each conditional score distribution. All markets and the most
+    // likely exact score now use one grid. Never select a score to fit a pick.
+    const hhadProbs=[0,0,0];
+    for(const c of scoreCells){
+      const diff=c.h-c.a, adjusted=diff+fm.rqLine;
+      c.p*= (diff>0?fH/dcH:diff<0?fA/dcA:fD/dcD)/totalMass;
+      c.estSp=Number(clamp(0.88/Math.max(0.012,c.p),5.5,65).toFixed(1));
+      ttgBins[Math.min(7,c.h+c.a)]+=c.p;
+      hhadProbs[adjusted>0?0:adjusted<0?2:1]+=c.p;
+    }
+    scoreCells.sort((a,b)=>b.p-a.p);
     const cands = [
       {
         pool: "足球胜平负", label: `主胜（${fm.homeName}赢）`, sp: fm.spHad[0], prob: fH,
@@ -3392,17 +3404,15 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
       }
     ];
     if (fm.rqLine === -1) {
-      // G-009: ~23% exact 1-goal favorite win protection
-      const pBlowout = Math.max(0, fH - exact1H * 1.04);
-      const pExact1 = fH - pBlowout;
+      const pExact1 = hhadProbs[1];
       cands.push({
         pool: "足球让球(-1)", label: `让球平（${fm.homeName}刚好赢1球）`, sp: fm.spHhad[1], prob: pExact1,
         shopWords: `${fm.code} 竞彩足球 让球(-1) · 买【让平（${fm.homeName}刚好净胜1球）】`,
         winRule: `90分钟结束，**${fm.homeName}刚好只比${fm.awayName}多进 1 个球**（如 1:0、2:1、3:2），即命中。`
       });
     } else if (fm.rqLine === 1) {
-      const pAwayBlow = Math.max(0, fA - exact1A * 1.04);
-      const pAwayExact1 = fA - pAwayBlow;
+      const pAwayBlow = hhadProbs[2];
+      const pAwayExact1 = hhadProbs[1];
       cands.push({
         pool: "足球让球(+1)", label: `让球负（客队${fm.awayName}净胜2球+）`, sp: fm.spHhad[2], prob: pAwayBlow,
         shopWords: `${fm.code} 竞彩足球 让球(+1) · 买【让负（${fm.awayName}赢2球及以上）】`,
@@ -3421,7 +3431,6 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
     const projection=[scoreCells[0].h,scoreCells[0].a];
     const reason=decide(fm,cands,projection,[fH,fD,fA],scoreCells[0].p===scoreCells[1].p);
     cands.sort(rankPick);
-    let hhadProbs = fm.rqLine === -1 ? [Math.max(0, fH - exact1H * 1.04), fH - Math.max(0, fH - exact1H * 1.04), fD + fA] : [fH + fD, fA - Math.max(0, fA - exact1A * 1.04), Math.max(0, fA - exact1A * 1.04)];
     return { projection,reason,best: cands[0], cands, lamH, lamA, pH0, pD0, pA0, fH, fD, fA, hhadProbs, ttgBins, topScores: scoreCells.slice(0, 6) };
   }
 
@@ -3518,6 +3527,11 @@ textarea {white-space:pre-wrap;overflow-wrap:anywhere}
 
     // Final Moneyline True Probabilities (anchored on priorHomeMl + tree residual + bounded tuner + optional external AI blend)
     let homeWinProb = clamp(sigmoid(tb.w0 * logit(priorHomeMl) + treeDeltaLogit) + boundedTunerProbShift, 0.03, 0.97);
+    const form=m.inputs?.history;
+    if(Number.isFinite(form?.meanHome)&&Number.isFinite(form?.meanAway)){
+      const chance=normCdf((form.meanHome-form.meanAway)/sigmaMargin);
+      homeWinProb+=clamp(.10*(chance-homeWinProb),-.035,.035);
+    }
     if (typeof tun.extHomeProb === "number" && !isNaN(tun.extHomeProb) && tun.extHomeProb > 0 && tun.extHomeProb < 1) {
       homeWinProb = clamp(0.75 * homeWinProb + 0.25 * tun.extHomeProb, 0.03, 0.97);
     }
@@ -7479,7 +7493,29 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       (x.spTotLine?' · 总分 '+x.spTotLine+' 大 '+prices([x.spOver])+' / 小 '+prices([x.spUnder]):'')+
       (x.conflictValues?.spHdcLine?' · '+x.conflictSource+' 让分 '+signedLine(x.conflictValues.spHdcLine):'');
   }
+
+  function appendForm(line,a,ft){
+    const f=a?.inputs?.history;
+    if(!f?.home?.recent||!f.away?.recent)return;
+    const box=document.createElement('details'),summary=document.createElement('summary');
+    box.className='form-detail';
+    summary.textContent='近期战绩与交锋';
+    box.append(summary);
+    const record=r=>r.w+'胜'+(ft?r.d+'平':'')+r.l+'负';
+    const add=text=>{const p=document.createElement('p');p.textContent=text;box.append(p);};
+    add(f.source+' · '+f.league+(f.before?' · '+f.before+' 前365天':' · 本赛季，截至 '+f.asOf));
+    for(const [name,s] of (ft?[['主队',f.home],['客队',f.away]]:[['客队',f.away],['主队',f.home]])){
+      add(name+' '+s.n+'场 '+record(s)+' · 近'+s.recent.n+'场 '+record(s.recent)+(s.latest?' · 最近完赛 '+s.latest:''));
+    }
+    add(!f.h2h?'交锋记录暂缺':f.h2h.n?'近一年同联赛交锋 '+f.h2h.n+'场 · 本场主队 '+record(f.h2h):'近一年暂无可核实的同联赛交锋');
+    if(a.reason==='未达到当前入选门槛'&&[a.bestEV,a.requiredEV].every(Number.isFinite)){
+      add('云端最高预估期望值 '+(100*a.bestEV).toFixed(2)+'% · 入选门槛 '+(100*a.requiredEV).toFixed(1)+'%');
+    }
+    if(a.reason)add('云端观望 · '+a.reason);
+    line.append(box);
+  }
   function appendOtherSP(line,x){
+    appendForm(line,x.analysis,x.sport==='FTB');
     const labels={TTG:'总进球',HAFU:'半全场',CRS:'比分',WNM:'胜分差'};
     const pools=Object.entries(x.otherSP||{}).filter(([k])=>Object.hasOwn(labels,k));
     if(!pools.length)return;
@@ -7921,7 +7957,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
   /* =========================================================================
    * v10.0 RETAINED PICKS ARCHIVE + BILINGUAL AUTO-GRADER + YESTERDAY REFLECTION
    * ========================================================================= */
-  const TEAM_DICT={"BKT":{"SAS":["马刺","圣安东尼奥马刺","SA","SPURS","San Antonio Spurs","Spurs"],"LAL":["湖人","洛杉矶湖人","LAKERS","Los Angeles Lakers","Lakers"],"HOU":["火箭","休斯敦火箭","Houston Rockets","Rockets"],"MIN":["森林狼","明尼苏达森林狼","TIMBERWOLVES","Minnesota Timberwolves","Timberwolves"],"MEM":["灰熊","孟菲斯灰熊","GRIZZLIES","Memphis Grizzlies","Grizzlies"],"DAL":["独行侠","达拉斯独行侠","MAVERICKS","Dallas Mavericks","Mavericks","小牛","达拉斯小牛"],"DEN":["掘金","丹佛掘金","NUGGETS","Denver Nuggets","Nuggets"],"POR":["开拓者","波特兰开拓者","TRAIL BLAZERS","BLAZERS","Portland Trail Blazers","Blazers"],"OKC":["雷霆","俄克拉荷马城雷霆","THUNDER","Oklahoma City Thunder","Thunder"],"GSW":["勇士","金州勇士","GS","WARRIORS","Golden State Warriors","Warriors"],"PHX":["太阳","菲尼克斯太阳","PHO","SUNS","Phoenix Suns","Suns"],"UTA":["爵士","犹他爵士","UTAH","JAZZ","Utah Jazz","Jazz"],"NOP":["鹈鹕","新奥尔良鹈鹕","NO","PELICANS","New Orleans Pelicans","Pelicans"],"LAC":["快船","洛杉矶快船","CLIPPERS","LA Clippers","Clippers","Los Angeles Clippers"],"SAC":["国王","萨克拉门托国王","Sacramento Kings","Kings"],"BOS":["凯尔特人","波士顿凯尔特人","CELTICS","Boston Celtics","Celtics"],"MIA":["热火","迈阿密热火","HEAT","Miami Heat","Heat"],"PHI":["76人","费城76人","76ERS","SIXERS","Philadelphia 76ers","76ers"],"ATL":["老鹰","亚特兰大老鹰","HAWKS","Atlanta Hawks","Hawks"],"DET":["活塞","底特律活塞","PISTONS","Detroit Pistons","Pistons"],"ORL":["魔术","奥兰多魔术","MAGIC","Orlando Magic","Magic"],"NYK":["尼克斯","纽约尼克斯","NY","KNICKS","New York Knicks","Knicks"],"CLE":["骑士","克利夫兰骑士","Cleveland Cavaliers","Cavaliers"],"CHI":["公牛","芝加哥公牛","BULLS","Chicago Bulls","Bulls"],"IND":["步行者","印第安纳步行者","PACERS","Indiana Pacers","Pacers"],"TOR":["猛龙","多伦多猛龙","RAPTORS","Toronto Raptors","Raptors"],"CHA":["黄蜂","夏洛特黄蜂","HORNETS","Charlotte Hornets","Hornets"],"BKN":["篮网","布鲁克林篮网","NETS","Brooklyn Nets","Nets"],"WAS":["奇才","华盛顿奇才","WSH","WIZARDS","Washington Wizards","Wizards"],"MIL":["雄鹿","密尔沃基雄鹿","Milwaukee Bucks","Bucks"]},"FTB":{"IPS":["伊普斯维奇","Ipswich Town","伊普斯","IPSWICH","IPSWICH TOWN"],"BRE":["布伦特福德","Brentford","布伦特","BRENTFORD"],"TOT":["热刺","Tottenham Hotspur","Tottenham","托特纳姆","托特纳姆热刺","TOTTENHAM","TOTTENHAM HOTSPUR","SPURS_EPL"],"BOU":["伯恩茅斯","AFC Bournemouth","Bournemouth","BOURNEMOUTH","AFC BOURNEMOUTH"],"HUL":["赫尔城","Hull City","HULL","HULL CITY"],"LIV":["利物浦","Liverpool","LIVERPOOL"],"ARS":["阿森纳","Arsenal","ARSENAL"],"CHE":["切尔西","Chelsea","CHELSEA"],"AVL":["阿斯顿维拉","Aston Villa","维拉","ASTON VILLA"],"FUL":["富勒姆","Fulham","FULHAM"],"BHA":["布莱顿","Brighton & Hove Albion","Brighton","BRIGHTON"],"MCI":["曼城","Manchester City","Man City","MANCHESTER CITY","MAN CITY"],"EVE":["埃弗顿","Everton","EVERTON"],"MUN":["曼联","Manchester United","Man United","曼彻斯特联"],"NEW":["纽卡斯尔","Newcastle United","纽卡斯尔联","纽卡斯"],"INT":["国际米兰","Internazionale","Inter Milan","Inter","国米"],"COM":["科莫","Como","Como 1907"],"RMA":["皇马","Real Madrid","皇家马德里"],"BAR":["巴萨","Barcelona","巴塞罗那","FC Barcelona"],"CRY":["水晶宫","Crystal Palace"],"LEE":["利兹联","Leeds United"],"NFO":["诺丁汉森林","Nottingham Forest","诺丁汉"],"SUN":["桑德兰","Sunderland"],"WHU":["西汉姆联","West Ham United","西汉姆"],"WOL":["狼队","Wolverhampton Wanderers","Wolves"],"BUR":["伯恩利","Burnley"],"LEI":["莱斯特城","Leicester City"],"SOU":["南安普敦","Southampton","南安普顿"],"COV":["考文垂","Coventry City"],"MID":["米德尔斯堡","Middlesbrough"],"ATM":["马竞","Atletico Madrid","Atlético de Madrid","马德里竞技","马竞技"],"ATH":["毕尔巴鄂","Athletic Club","Athletic Bilbao","毕尔巴鄂竞技"],"BET":["贝蒂斯","Real Betis","皇家贝蒂斯"],"RSO":["皇家社会","Real Sociedad"],"VIL":["比利亚雷亚尔","Villarreal","比利亚雷"],"SEV":["塞维利亚","Sevilla"],"VAL":["瓦伦西亚","Valencia","巴伦西亚"],"GIR":["赫罗纳","Girona"],"GET":["赫塔费","Getafe"],"ESP":["西班牙人","Espanyol"],"OSA":["奥萨苏纳","Osasuna"],"CEL":["塞尔塔","Celta Vigo","Celta de Vigo"],"RAY":["巴列卡诺","Rayo Vallecano"],"MLL":["马略卡","Mallorca"],"ALA":["阿拉维斯","Alaves","Deportivo Alaves"],"ELC":["埃尔切","Elche"],"LEV":["莱万特","Levante"],"OVI":["奥维耶多","Real Oviedo"],"BAY":["拜仁","Bayern Munich","拜仁慕尼黑","FC Bayern München","MUNB"],"BVB":["多特蒙德","Borussia Dortmund","多特"],"B04":["勒沃库森","Bayer Leverkusen","Bayer 04 Leverkusen","勒沃库","LEV04"],"RBL":["莱比锡","RB Leipzig","莱比锡红牛"],"SGE":["法兰克福","Eintracht Frankfurt"],"VFB":["斯图加特","VfB Stuttgart"],"SCF":["弗赖堡","SC Freiburg","弗莱堡"],"MAI":["美因茨","Mainz","Mainz 05","1. FSV Mainz 05"],"BMG":["门兴","Borussia Monchengladbach","门兴格拉德巴赫"],"TSG":["霍芬海姆","TSG Hoffenheim","Hoffenheim"],"WOB":["沃尔夫斯堡","VfL Wolfsburg","沃尔夫"],"FCU":["柏林联合","1. FC Union Berlin","Union Berlin"],"SVW":["不来梅","Werder Bremen","云达不来梅"],"FCA":["奥格斯堡","FC Augsburg","Augsburg"],"KOE":["科隆","1. FC Koln","Cologne"],"HSV":["汉堡","Hamburg","Hamburger SV"],"STP":["圣保利","St. Pauli","FC St. Pauli"],"HDH":["海登海姆","Heidenheim","1. FC Heidenheim"],"MILAN":["AC米兰","AC Milan","米兰","Milan"],"JUV":["尤文图斯","Juventus","尤文"],"NAP":["那不勒斯","Napoli"],"ROM":["罗马","AS Roma","Roma"],"LAZ":["拉齐奥","Lazio"],"ATA":["亚特兰大","Atalanta"],"FIO":["佛罗伦萨","Fiorentina"],"BOL":["博洛尼亚","Bologna"],"TORINO":["都灵","Torino"],"UDI":["乌迪内斯","Udinese"],"GEN":["热那亚","Genoa"],"CAG":["卡利亚里","Cagliari"],"PAR":["帕尔马","Parma"],"VER":["维罗纳","Hellas Verona"],"LEC":["莱切","Lecce"],"SASU":["萨索洛","Sassuolo"],"PIS":["比萨","Pisa"],"CRE":["克雷莫纳","Cremonese"],"PSG":["巴黎圣日耳曼","Paris Saint-Germain","大巴黎","巴黎圣曼"],"MAR":["马赛","Marseille","Olympique de Marseille"],"LYO":["里昂","Lyon","Olympique Lyonnais"],"MON":["摩纳哥","AS Monaco","Monaco"],"LIL":["里尔","Lille"],"NIC":["尼斯","Nice"],"REN":["雷恩","Rennes"],"RCL":["朗斯","Lens"],"STR":["斯特拉斯堡","Strasbourg"],"BST":["布雷斯特","Brest"],"NAN":["南特","Nantes"],"TOU":["图卢兹","Toulouse"],"AUX":["欧塞尔","Auxerre"],"HAV":["勒阿弗尔","Le Havre"],"ANG":["昂热","Angers"],"MET":["梅斯","Metz"],"PFC":["巴黎FC","Paris FC"],"LOR":["洛里昂","Lorient"],"MACFC":["麦克阿瑟FC","麦克阿瑟","Macarthur FC"]}};
+  const TEAM_DICT={"BKT":{"SAS":["马刺","圣安东尼奥马刺","SA","SPURS","San Antonio Spurs","Spurs"],"LAL":["湖人","洛杉矶湖人","LAKERS","Los Angeles Lakers","Lakers"],"HOU":["火箭","休斯敦火箭","Houston Rockets","Rockets"],"MIN":["森林狼","明尼苏达森林狼","TIMBERWOLVES","Minnesota Timberwolves","Timberwolves"],"MEM":["灰熊","孟菲斯灰熊","GRIZZLIES","Memphis Grizzlies","Grizzlies"],"DAL":["独行侠","达拉斯独行侠","MAVERICKS","Dallas Mavericks","Mavericks","小牛","达拉斯小牛"],"DEN":["掘金","丹佛掘金","NUGGETS","Denver Nuggets","Nuggets"],"POR":["开拓者","波特兰开拓者","TRAIL BLAZERS","BLAZERS","Portland Trail Blazers","Blazers"],"OKC":["雷霆","俄克拉荷马城雷霆","THUNDER","Oklahoma City Thunder","Thunder"],"GSW":["勇士","金州勇士","GS","WARRIORS","Golden State Warriors","Warriors"],"PHX":["太阳","菲尼克斯太阳","PHO","SUNS","Phoenix Suns","Suns"],"UTA":["爵士","犹他爵士","UTAH","JAZZ","Utah Jazz","Jazz"],"NOP":["鹈鹕","新奥尔良鹈鹕","NO","PELICANS","New Orleans Pelicans","Pelicans"],"LAC":["快船","洛杉矶快船","CLIPPERS","LA Clippers","Clippers","Los Angeles Clippers"],"SAC":["国王","萨克拉门托国王","Sacramento Kings","Kings"],"BOS":["凯尔特人","波士顿凯尔特人","CELTICS","Boston Celtics","Celtics"],"MIA":["热火","迈阿密热火","HEAT","Miami Heat","Heat"],"PHI":["76人","费城76人","76ERS","SIXERS","Philadelphia 76ers","76ers"],"ATL":["老鹰","亚特兰大老鹰","HAWKS","Atlanta Hawks","Hawks"],"DET":["活塞","底特律活塞","PISTONS","Detroit Pistons","Pistons"],"ORL":["魔术","奥兰多魔术","MAGIC","Orlando Magic","Magic"],"NYK":["尼克斯","纽约尼克斯","NY","KNICKS","New York Knicks","Knicks"],"CLE":["骑士","克利夫兰骑士","Cleveland Cavaliers","Cavaliers"],"CHI":["公牛","芝加哥公牛","BULLS","Chicago Bulls","Bulls"],"IND":["步行者","印第安纳步行者","PACERS","Indiana Pacers","Pacers"],"TOR":["猛龙","多伦多猛龙","RAPTORS","Toronto Raptors","Raptors"],"CHA":["黄蜂","夏洛特黄蜂","HORNETS","Charlotte Hornets","Hornets"],"BKN":["篮网","布鲁克林篮网","NETS","Brooklyn Nets","Nets"],"WAS":["奇才","华盛顿奇才","WSH","WIZARDS","Washington Wizards","Wizards"],"MIL":["雄鹿","密尔沃基雄鹿","Milwaukee Bucks","Bucks"],"JOVB":["尤文图特","约文图特"],"BASKON":["巴斯克尼亚","巴斯克"],"HAMT":["汉堡塔楼","汉堡"],"ALBAB":["ALBA柏林","阿尔巴","柏林阿尔巴"],"BURGOS":["圣帕罗布哥斯","布尔戈斯"],"JENA":["耶拿科学城","耶拿"],"LLEIDA":["莱里达","列伊达"],"BAMBERG":["保罗沙","班堡"],"WURZ":["维尔茨堡","维尔茨堡奥利弗"],"OBRA":["奥布拉多","奥布拉多伊罗"],"UCAM":["穆尔西亚","穆尔西亚天主大学","穆尔天主"],"GIRONAB":["吉罗纳","赫罗纳"],"VALB":["瓦伦西亚","巴伦西亚"],"BARB":["巴塞罗那","巴萨"],"RMAB":["皇家马德里","皇马"],"CORUNAB":["拉科鲁尼亚","拉科"]},"FTB":{"IPS":["伊普斯维奇","Ipswich Town","伊普斯","IPSWICH","IPSWICH TOWN"],"BRE":["布伦特福德","Brentford","布伦特","BRENTFORD"],"TOT":["热刺","Tottenham Hotspur","Tottenham","托特纳姆","托特纳姆热刺","TOTTENHAM","TOTTENHAM HOTSPUR","SPURS_EPL"],"BOU":["伯恩茅斯","AFC Bournemouth","Bournemouth","BOURNEMOUTH","AFC BOURNEMOUTH"],"HUL":["赫尔城","Hull City","HULL","HULL CITY"],"LIV":["利物浦","Liverpool","LIVERPOOL"],"ARS":["阿森纳","Arsenal","ARSENAL"],"CHE":["切尔西","Chelsea","CHELSEA"],"AVL":["阿斯顿维拉","Aston Villa","维拉","ASTON VILLA"],"FUL":["富勒姆","Fulham","FULHAM"],"BHA":["布莱顿","Brighton & Hove Albion","Brighton","BRIGHTON"],"MCI":["曼城","Manchester City","Man City","MANCHESTER CITY","MAN CITY"],"EVE":["埃弗顿","Everton","EVERTON"],"MUN":["曼联","Manchester United","Man United","曼彻斯特联"],"NEW":["纽卡斯尔","Newcastle United","纽卡斯尔联","纽卡斯"],"INT":["国际米兰","Internazionale","Inter Milan","Inter","国米"],"COM":["科莫","Como","Como 1907"],"RMA":["皇马","Real Madrid","皇家马德里"],"BAR":["巴萨","Barcelona","巴塞罗那","FC Barcelona"],"CRY":["水晶宫","Crystal Palace"],"LEE":["利兹联","Leeds United"],"NFO":["诺丁汉森林","Nottingham Forest","诺丁汉"],"SUN":["桑德兰","Sunderland"],"WHU":["西汉姆联","West Ham United","西汉姆"],"WOL":["狼队","Wolverhampton Wanderers","Wolves"],"BUR":["伯恩利","Burnley"],"LEI":["莱斯特城","Leicester City"],"SOU":["南安普敦","Southampton","南安普顿"],"COV":["考文垂","Coventry City"],"MID":["米德尔斯堡","Middlesbrough"],"ATM":["马竞","Atletico Madrid","Atlético de Madrid","马德里竞技","马竞技"],"ATH":["毕尔巴鄂","Athletic Club","Athletic Bilbao","毕尔巴鄂竞技"],"BET":["贝蒂斯","Real Betis","皇家贝蒂斯"],"RSO":["皇家社会","Real Sociedad"],"VIL":["比利亚雷亚尔","Villarreal","比利亚雷"],"SEV":["塞维利亚","Sevilla"],"VAL":["瓦伦西亚","Valencia","巴伦西亚"],"GIR":["赫罗纳","Girona"],"GET":["赫塔费","Getafe"],"ESP":["西班牙人","Espanyol"],"OSA":["奥萨苏纳","Osasuna"],"CEL":["塞尔塔","Celta Vigo","Celta de Vigo"],"RAY":["巴列卡诺","Rayo Vallecano"],"MLL":["马略卡","Mallorca"],"ALA":["阿拉维斯","Alaves","Deportivo Alaves"],"ELC":["埃尔切","Elche"],"LEV":["莱万特","Levante"],"OVI":["奥维耶多","Real Oviedo"],"BAY":["拜仁","Bayern Munich","拜仁慕尼黑","FC Bayern München","MUNB"],"BVB":["多特蒙德","Borussia Dortmund","多特"],"B04":["勒沃库森","Bayer Leverkusen","Bayer 04 Leverkusen","勒沃库","LEV04"],"RBL":["莱比锡","RB Leipzig","莱比锡红牛"],"SGE":["法兰克福","Eintracht Frankfurt"],"VFB":["斯图加特","VfB Stuttgart"],"SCF":["弗赖堡","SC Freiburg","弗莱堡"],"MAI":["美因茨","Mainz","Mainz 05","1. FSV Mainz 05"],"BMG":["门兴","Borussia Monchengladbach","门兴格拉德巴赫"],"TSG":["霍芬海姆","TSG Hoffenheim","Hoffenheim"],"WOB":["沃尔夫斯堡","VfL Wolfsburg","沃尔夫"],"FCU":["柏林联合","1. FC Union Berlin","Union Berlin"],"SVW":["不来梅","Werder Bremen","云达不来梅"],"FCA":["奥格斯堡","FC Augsburg","Augsburg"],"KOE":["科隆","1. FC Koln","Cologne"],"HSV":["汉堡","Hamburg","Hamburger SV"],"STP":["圣保利","St. Pauli","FC St. Pauli"],"HDH":["海登海姆","Heidenheim","1. FC Heidenheim"],"MILAN":["AC米兰","AC Milan","米兰","Milan"],"JUV":["尤文图斯","Juventus","尤文"],"NAP":["那不勒斯","Napoli"],"ROM":["罗马","AS Roma","Roma"],"LAZ":["拉齐奥","Lazio"],"ATA":["亚特兰大","Atalanta"],"FIO":["佛罗伦萨","Fiorentina"],"BOL":["博洛尼亚","Bologna"],"TORINO":["都灵","Torino"],"UDI":["乌迪内斯","Udinese"],"GEN":["热那亚","Genoa"],"CAG":["卡利亚里","Cagliari"],"PAR":["帕尔马","Parma"],"VER":["维罗纳","Hellas Verona"],"LEC":["莱切","Lecce"],"SASU":["萨索洛","Sassuolo"],"PIS":["比萨","Pisa"],"CRE":["克雷莫纳","Cremonese"],"PSG":["巴黎圣日耳曼","Paris Saint-Germain","大巴黎","巴黎圣曼"],"MAR":["马赛","Marseille","Olympique de Marseille"],"LYO":["里昂","Lyon","Olympique Lyonnais"],"MON":["摩纳哥","AS Monaco","Monaco"],"LIL":["里尔","Lille"],"NIC":["尼斯","Nice"],"REN":["雷恩","Rennes"],"RCL":["朗斯","Lens"],"STR":["斯特拉斯堡","Strasbourg"],"BST":["布雷斯特","Brest"],"NAN":["南特","Nantes"],"TOU":["图卢兹","Toulouse"],"AUX":["欧塞尔","Auxerre"],"HAV":["勒阿弗尔","Le Havre"],"ANG":["昂热","Angers"],"MET":["梅斯","Metz"],"PFC":["巴黎FC","Paris FC"],"LOR":["洛里昂","Lorient"],"MACFC":["麦克阿瑟FC","麦克阿瑟","Macarthur FC"],"ADELAIDE":["阿德莱德联","阿德莱德","阿德莱德联队","Adelaide United FC","Adelaide United"],"CCMAR":["中央海岸水手","中央海岸","中岸水手","Central Coast Mariners FC","Central Coast Mariners"],"SYDFC":["悉尼FC","悉尼","Sydney FC"],"MELCITY":["墨尔本城","墨尔本城市","Melbourne City FC","Melbourne City"],"AUKFC":["奥克兰FC","奥克兰","Auckland FC"],"BRIROAR":["布里斯班狮吼","布里斯班","Brisbane Roar FC","Brisbane Roar"],"MELVIC":["墨尔本胜利","墨胜利","Melbourne Victory"],"NEWJETS":["纽卡斯尔喷气机","纽喷气机","Newcastle Jets"],"PERGL":["珀斯光荣","珀斯","Perth Glory FC","Perth Glory"],"WELPH":["惠灵顿凤凰","惠灵顿","Wellington Phoenix"],"WSW":["西悉尼流浪者","西悉尼","西悉尼漫步者","Western Sydney Wanderers FC","Western Sydney Wanderers"],"SCLARA":["圣克拉拉","Santa Clara"],"ESTAM":["阿马多拉之星","阿马多拉","Estrela","Estrela Amadora"],"GILV":["吉维森特","吉尔维森特","Gil Vicente"],"AROU":["阿罗卡","Arouca"],"FCPORTO":["波尔图","FC Porto"],"NACPT":["葡国民","马德拉国民","葡萄牙国民","C.D. Nacional","Nacional"],"BRAGAPT":["布拉加","Braga"],"MARPT":["马里迪莫","马里迪域","Maritimo"],"ACVIS":["维塞乌","维塞乌学院","Académico de Viseu"],"ALVERCA":["艾华卡","阿尔韦卡","Alverca"],"SLB":["本菲卡","Benfica"],"CASAPIA":["卡萨皮亚","卡萨比亚","Casa Pia"],"ESTORIL":["埃斯托里尔","埃斯托里","Estoril"],"FAMPT":["法马利康","法马利卡奥","FC Famalicao"],"MOREIR":["摩雷伦斯","莫雷拉人","Moreirense"],"RIOAVE":["里奥阿维","阿维河","Rio Ave"],"SCPPT":["葡萄牙体育","里斯本竞技","里斯本","Sporting CP"],"GUIMPT":["吉马良斯","Vitória de Guimaraes"]}};
   const normKey=s=>String(s||'').normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]/gu,'').toUpperCase();
   const aliases=Object.fromEntries(Object.entries(TEAM_DICT).map(([key,data])=>[key,new Map(Object.entries(data).flatMap(([id,names])=>[id,...names].map(x=>[normKey(x),id]))) ]));
   function canonTeamCode(name,sp='BKT'){const k=normKey(name);return aliases[sp]?.get(k)||k;}
@@ -8062,7 +8098,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     if (lbl) lbl.textContent = `当前保留盯盘中：${pend} 单`;
   }
 
-  const LEAGUE_FEEDS={'basketball/nba':'NBA','soccer/eng.1':'英超','soccer/esp.1':'西甲','soccer/ita.1':'意甲','soccer/ger.1':'德甲','soccer/fra.1':'法甲'};
+  const LEAGUE_FEEDS={'basketball/nba':'NBA','soccer/eng.1':'英超','soccer/esp.1':'西甲','soccer/ita.1':'意甲','soccer/ger.1':'德甲','soccer/fra.1':'法甲','soccer/aus.1':'澳超','soccer/por.1':'葡超'};
   const espnBase='https://site.api.espn.com/apis/site/v2/sports/';
   const cleanText=x=>String(x||'').replace(/[<>"`]/g,'').trim().slice(0,150);
   const teamsIn=(m,ft)=>({sport:ft?'FTB':'BKT',matchYmd:matchDate(m),eventId:m.eventId,
@@ -8155,6 +8191,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
     const note=document.createElement('div');
     note.className='ticket-callout-box';
     note.textContent=watchText(m,p);
+    appendForm(note,confirmedMarkets.get(m)?.audit,!!m.homeName);
     card.prepend(note);
   }
   function hideUnverifiedScore(m,ft){
@@ -8334,7 +8371,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       for(const m of [...state.matches,...state.ftbMatches])if(!present.has(m))expireMarket(m,true);
       state.cloudFtbXp=cf.ftbXpCount||0;
       $id('cloudFeedSourceTag').textContent='云端 · '+(cf.beijing_time||cf.updated_at);
-      confirmedSession=cf.decisionVersion===1;
+      confirmedSession=cf.decisionVersion===2;
       updateCloudSummary(cf);cloudFetched=true;
     }catch(err){confirmedSession=false;for(const m of [...state.matches,...state.ftbMatches])confirmedMarkets.delete(m);$id('clockStatusText').textContent='暂时无法读取云端，沿用已存数据';}
     $id('btnCloudPollStatus').classList.toggle('offline',!cloudFetched);
