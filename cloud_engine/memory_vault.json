@@ -59,7 +59,8 @@
     "new_C_NBA_401910205_HDC_H_10.5": "2026-12-27 22:23:40",
     "inj_-64845_2026-12-27T15:15Z": "2026-12-27 23:24:52",
     "inj_545717_2026-12-27T15:05Z": "2026-12-27 23:24:52",
-    "inj_-64844_2026-12-27T15:15Z": "2026-12-27 23:24:52"
+    "inj_-64844_2026-12-27T15:15Z": "2026-12-27 23:24:52",
+    "news_50851408": "2026-12-27 23:55:25"
   },
   "teamEloOffsets": {
     "NYK": -6.5,
@@ -110,10 +111,12 @@
     "MELCITY": 6.902,
     "AUKFC": -6.902,
     "ADELAIDE": 6.902,
-    "CCMAR": -6.902
+    "CCMAR": -6.902,
+    "COV": -9.098,
+    "CHE": 9.098
   },
-  "ftbXpCount": 24,
-  "updated_at": "2026-12-27T15:35:07.144496+00:00",
+  "ftbXpCount": 25,
+  "updated_at": "2026-12-27T15:55:25.450447+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910205_HDC_H_10.5",
@@ -691,6 +694,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401878736": {
+      "eventId": "FTB_401878736",
+      "sport": "FTB",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 22:00",
+      "league": "英超",
+      "homeKey": "COV",
+      "awayKey": "CHE",
+      "home": "考文垂",
+      "away": "切尔西",
+      "sh": 1,
+      "sa": 3,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -703,7 +725,8 @@
     "FTB_401878732": true,
     "FTB_401892116": true,
     "FTB_401892115": true,
-    "FTB_401892114": true
+    "FTB_401892114": true,
+    "FTB_401878736": true
   },
   "ftbRatings": {
     "AVL": {
@@ -785,6 +808,14 @@
     "CCMAR": {
       "off": -0.0472,
       "defense": 0.0604
+    },
+    "COV": {
+      "off": -0.0196,
+      "defense": 0.0728
+    },
+    "CHE": {
+      "off": 0.0728,
+      "defense": -0.0196
     }
   },
   "dynamicGates": {
