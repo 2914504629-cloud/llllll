@@ -45,6 +45,10 @@ try {
     Invoke-DeskGit push origin main
   }
   Invoke-DeskHub api -X PUT "repos/$repo/actions/permissions/workflow" -f default_workflow_permissions=write
+  $timers = Invoke-DeskHub api "repos/$repo/environments" --paginate --jq '.environments[].name'
+  if ($timers -notcontains 'sporttery-feed-window') {
+    Invoke-DeskHub api -X PUT "repos/$repo/environments/sporttery-feed-window" -F wait_timer=10 --jq .name
+  }
   $page = Invoke-DeskHub api "repos/$repo/pages" --jq '.source.branch + .source.path'
   if ($page -ne 'main/docs') { throw "Check Pages source before publishing." }
   $dispatch = Invoke-DeskHub workflow run cloud_24x7_autopilot.yml --ref main -R $repo
