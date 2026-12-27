@@ -155,6 +155,44 @@ class MarketChecks(unittest.TestCase):
         with patch('odds.download',return_value=('no rows',{})):
             self.assertEqual(resolve('FTB',[],'HTTP 567',self.now,canon_team)[0],[])
 
+    def test_partial_primary_overnight(self):
+        yesterday=dict(matchNumStr='周六315',matchDate='2026-12-27',matchTime='11:30',
+                       homeTeamAbbName='快船',awayTeamAbbName='灰熊',mnl={'a':1.12,'h':3.50})
+        payload={'value':{'matchInfoList':[{'subMatchList':[yesterday]}]}}
+        today=dict(sport='BKT',code='周日315',saleYmd='2026-12-27',matchYmd='2026-12-28',
+                   home='火箭',away='雷霆',homeKey='HOU',awayKey='OKC',time='12-28 04:30',
+                   league='NBA',scheduled=True,closed=False,quoteSource=FIVE,pools=['MNL'],
+                   spAway=1.8,spHome=1.9,saleEnd='2026-12-27T22:00:00+08:00')
+        fixtures=Mock()
+        fixtures.result.return_value={('BKT',self.now.date()):('ok',[today])}
+        extra={('2026-12-27','周日315'):today,
+               ('2026-12-26','周六315'):dict(today,code='周六315',spHome=2),
+               ('2026-12-27','周日316'):dict(today,code='周日316')}
+        def fake_api(url):
+            return ('ok',payload) if 'basketball/' in url else ('HTTP 567',{})
+        def fake_download(provider,sp,*args):
+            return ('ok',deepcopy(extra)) if sp=='BKT' else ('empty',{})
+        with patch('cloud_realtime_sniper.get',side_effect=fake_api),patch('odds.download',side_effect=fake_download):
+            prices,meta,_=collect_odds(self.now,fixtures)
+        prev,new=prices['basketball']
+        self.assertEqual((prev['quoteSource'],prev['spHome'],prev['saleYmd']),(PRIMARY,3.50,'2026-12-26'))
+        self.assertEqual((new['code'],new['saleYmd'],new['matchYmd']),('周日315','2026-12-27','2026-12-28'))
+        self.assertTrue(new['conflict'] and new['unconfirmedByPrimary'])
+        self.assertEqual(meta['basketball']['conflicts'],1)
+        self.assertFalse(list(predictions(new,{'phase':'pre'}, {},'')))
+
+    def test_unpriced_official_stop_is_not_reopened(self):
+        key=('2026-12-27','周日005')
+        result=self.read(self.football)
+        stopped=dict(result[1][key],closed=True,spH=0,spHhad=[],otherSP={})
+        with patch('odds.download',return_value=result):
+            rows,meta=resolve('FTB',[stopped],'ok',self.now,canon_team,{key})
+        self.assertFalse(rows)
+        board={('FTB',self.now.date()):('ok',[dict(stopped,scheduled=True)])}
+        schedule=reconcile_board(board,dict(football=[],basketball=[]),dict(football=meta,basketball={}),self.now)
+        self.assertEqual(schedule[0]['state'],'closed')
+        self.assertFalse(meta['bySaleDate'][key[0]]['missing'])
+
     def test_cross_check(self):
         first=self.read(self.football)
         for value,expected in [('1.91',0),('1.92',1)]:

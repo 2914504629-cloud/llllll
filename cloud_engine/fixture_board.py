@@ -106,6 +106,10 @@ def reconcile_board(board,prices,details,now):
                         summary['closed'].append(row['code'])
                     continue
                 if not price:
+                    if [row['code'],row['matchYmd']] in details[name].get('officialStops',[]):
+                        summary['closed'].append(row['code'])
+                        item.update(state='closed',closed=True)
+                        continue
                     summary['missing'].append(row['code'])
                     item['state']='waiting'
                     continue

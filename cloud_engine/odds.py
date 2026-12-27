@@ -229,17 +229,30 @@ def download(provider, sp, now, canon):
         return type(error).__name__, {}
 
 
-def resolve(sp, primary, status, now, canon):
-    """Prefer usable primary data. Public mirrors are read only on a per-sport outage."""
+def resolve(sp, primary, status, now, canon, expected=()):
+    """Keep official rows authoritative. Check public SP for absent fixtures only."""
+    primary = list(primary) if status == 'ok' else []
     rows = read_rows(primary, sp, PRIMARY, now, canon, lambda row, _: row) if status == 'ok' else {}
     info = dict(primary=status if rows or status != 'ok' else 'empty', fallback={}, checked=0, conflicts=0)
-    if not rows:
+    # A partial response can contain only yesterday's last NBA game. A closed
+    # fixture may have no prices at all and thus be absent from normalized rows.
+    closed = {(str(x.get('code','')).replace('周天','周日'), x.get('matchYmd'))
+              for x in primary if x.get('closed')}
+    if closed:
+        info['officialStops'] = sorted([code,day] for code,day in closed
+                                      if re.fullmatch(r'周[一二三四五六日]\d{3}',code)
+                                      and re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(day)))
+    gaps = set(expected).difference(rows)
+    official_keys = set(rows)
+    if not rows or gaps:
         with ThreadPoolExecutor(max_workers=2) as pool:
             jobs = {k: pool.submit(download, k, sp, now, canon) for k in PAGES}
             for source, job in jobs.items():
                 state, extra = job.result()
                 info['fallback'][source] = dict(status=state, rows=len(extra), url=PAGES[source][sp])
                 for key, other in extra.items():
+                    if (official_keys and key not in gaps) or (key[1], other['matchYmd']) in closed:
+                        continue
                     if key not in rows:
                         rows[key] = other
                         continue
@@ -264,6 +277,12 @@ def resolve(sp, primary, status, now, canon):
                     x['verifiedBy'] = source
                     x['verifiedPools'] = sorted(common)
                     info['checked'] += 1
+        if official_keys:
+            # A mirror cannot confirm that an omitted fixture is currently for sale.
+            # Keep these prices visible, but out of both automatic pick engines.
+            for key in set(rows).difference(official_keys):
+                rows[key].update(conflict=True, unconfirmedByPrimary=True)
+            info['conflicts'] = sum(bool(x.get('conflict')) for x in rows.values())
     data = sorted(rows.values(), key=lambda x: (x['saleYmd'], x['code']))
     info.update(providers=sorted({x['quoteSource'] for x in data}), count=len(data),
                 closed=sum(x['closed'] for x in data))

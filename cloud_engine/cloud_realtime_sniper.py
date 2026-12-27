@@ -270,7 +270,7 @@ def push(title,body):
             print(channel,'delivery failed')
 
 
-def collect_odds(now):
+def collect_odds(now, fixture_job=None):
     def read(name):
         sp='FTB' if name=='football' else 'BKT'
         status,payload=get(SPORTTERY+OFFICIAL[name])
@@ -280,7 +280,13 @@ def collect_odds(now):
                 rows=list(parse_official(payload,sp))
             except (TypeError,KeyError,IndexError,ValueError,AttributeError):
                 status='bad payload'
-        return resolve(sp,rows,status,now,canon_team)
+        expected=set()
+        if rows and fixture_job is not None:
+            for (sport,_),(state,listing) in fixture_job.result().items():
+                if sport==sp and state=='ok':
+                    expected.update((g['saleYmd'],g['code']) for g in listing if g['scheduled']
+                                    and g['matchYmd']+' '+g['time'][-5:]>now.strftime('%Y-%m-%d %H:%M'))
+        return resolve(sp,rows,status,now,canon_team,expected)
 
     prices,details,health={},{},{}
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -333,7 +339,7 @@ def main(check_odds=False):
             return
     with ThreadPoolExecutor(max_workers=2) as tasks:
         fixture_job=tasks.submit(collect_board,now,canon_team)
-        prices,odds_sources,health=collect_odds(now)
+        prices,odds_sources,health=collect_odds(now,fixture_job)
         schedule=reconcile_board(fixture_job.result(),prices,odds_sources,now)
     if check_odds:
         if age<1200 and previous.get('marketSchedule')==schedule and same_odds(previous,prices,odds_sources):

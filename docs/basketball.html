@@ -7348,11 +7348,12 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       if(x)continue;
       const m=fixtureFor(g);
       if(!m||m.manual||m.isCustom||present.has(m))continue;
-      const closed=m.finished||m.inPlay||g.state==='started'||g.state==='unconfirmed';
+      const stopped=g.state==='closed';
+      const closed=stopped||m.finished||m.inPlay||g.state==='started'||g.state==='unconfirmed';
       Object.assign(m,{code:cleanText(g.code),saleYmd:g.saleYmd,matchYmd:g.matchYmd,time:cleanText(g.time),
         boardFixture:true,pendingSP:g.state==='waiting',noPrice:true,singleAll:false,available:[],singles:[],
-        closed:!!closed,official:false,quoteSource:'',withdrawn:false,saleClosed:false,saleEnd:'',conflict:false,expiresAt:'',
-        note:closed?'已开赛或状态待确认，仅供查看赛程。':'已核对销售日及赛程，暂未取得竞彩报价。模型参考值不用于自动留单。'});
+        closed:!!closed,official:false,quoteSource:'',withdrawn:false,saleClosed:stopped,saleEnd:'',conflict:false,expiresAt:'',
+        note:stopped?'已停售，仅供查看赛程。':closed?'已开赛或状态待确认，仅供查看赛程。':'已核对销售日及赛程，暂未取得竞彩报价。模型参考值不用于自动留单。'});
     }
     for(const x of quotes)if(x.sport==='BKT'&&(!state.teams[x.homeKey]||!state.teams[x.awayKey]))extras.set(marketKey(x),x);
     state.boardExtras=[...extras.values()];
@@ -7424,14 +7425,14 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       line.textContent = [match.code,match.time,teams.join(" VS "),flagged].filter(Boolean).join("  ")+"　"+poolText(match);
       appendOtherSP(line,match);rows.appendChild(line);
     }
-    const pending=(cf.marketSchedule||[]).filter(m=>m.saleYmd===day&&['waiting','unconfirmed','started'].includes(m.state));
+    const pending=(cf.marketSchedule||[]).filter(m=>m.saleYmd===day&&['waiting','unconfirmed','started','closed'].includes(m.state));
     const keys=new Set(all.map(marketKey));
     const today=[...all.filter(x=>x.saleYmd===day),...pending.filter(x=>!keys.has(marketKey(x)))].sort((a,b)=>a.code.localeCompare(b.code));
     for(const x of [...today,...all.filter(x=>x.saleYmd!==day)]){
       if(keys.has(marketKey(x))){appendRow(x,x.sport==='FTB');continue;}
       const line=document.createElement('li'),teams=x.sport==='FTB'?[x.home,x.away]:[x.away,x.home];
       line.dataset.marketKey=marketKey(x);
-      line.textContent=[x.code,x.time,teams.join(' VS '),x.state==='waiting'?'待报价':x.state==='started'?'已开赛':'状态待确认'].join('  ');
+      line.textContent=[x.code,x.time,teams.join(' VS '),x.state==='waiting'?'待报价':x.state==='started'?'已开赛':x.state==='closed'?'已停售':'状态待确认'].join('  ');
       rows.append(line);
     }
     if (typeof cf.xpCount === "number") state.cloudBktXp = cf.xpCount;
@@ -8005,7 +8006,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       available:allowed,singles:single,singleAll:allowed.length>0&&allowed.length===single.length,manual:false,
       quoteSource:source,official:source==='中国体彩'&&allowed.length>0,noPrice:!allowed.length||!!x.conflict,
       saleEnd:x.saleEnd,saleClosed,conflict:!!x.conflict,withdrawn:false,expiresAt:x.expiresAt,
-      note:source+(x.conflict?' · 两源数据不一致，待核对。':saleClosed?' · 已停售，仅供复盘。':partial?' · 胜平负未报价，仅展示让球盘。':' · 仅使用已返回玩法。其他栏位为模型参考。')});
+      note:source+(x.unconfirmedByPrimary?' · 官方列表未返回此场，待核对。':x.conflict?' · 两源数据不一致，待核对。':saleClosed?' · 已停售，仅供复盘。':partial?' · 胜平负未报价，仅展示让球盘。':' · 仅使用已返回玩法。其他栏位为模型参考。')});
     m.closed=!!(m.finished||m.inPlay||saleClosed||kick(m)<=bjDate().slice(0,16).replace('T',' '));
     expireMarket(m);
     return m;
