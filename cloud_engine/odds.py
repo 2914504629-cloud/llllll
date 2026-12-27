@@ -209,7 +209,12 @@ def read_rows(items, sp, provider, now, canon, parse):
 
 def download(provider, sp, now, canon):
     try:
-        response = requests.get(PAGES[provider][sp], timeout=(5, 12), allow_redirects=False)
+        try:
+            response = requests.get(PAGES[provider][sp], timeout=(5, 12), allow_redirects=False)
+        except requests.Timeout:
+            # Retry a transport timeout once. Never retry an HTTP rejection or
+            # substitute an older quote to make the two providers look aligned.
+            response = requests.get(PAGES[provider][sp], timeout=(5, 15), allow_redirects=False)
         if response.status_code != 200:
             return 'HTTP '+str(response.status_code), {}
         if int(response.headers.get('Age', 0)) > 1800:

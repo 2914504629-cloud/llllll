@@ -1,6 +1,7 @@
 """Offline unit checks for matching, grading and the published data schema."""
 import unittest
 import subprocess
+import requests
 from pathlib import Path
 from copy import deepcopy
 from datetime import datetime
@@ -185,6 +186,18 @@ class MarketChecks(unittest.TestCase):
         self.assertEqual(rows[0]['quoteSource'],PRIMARY)
         with patch('odds.download',return_value=('no rows',{})):
             self.assertEqual(resolve('FTB',[],'HTTP 567',self.now,canon_team)[0],[])
+
+    def test_mirror_timeout_retry_is_bounded(self):
+        page=Mock(status_code=200,headers={},content=self.football.encode('gb18030'))
+        with patch('odds.requests.get',side_effect=[requests.Timeout(),page]) as fetch:
+            status,rows=download(FIVE,'FTB',self.now,canon_team)
+        self.assertEqual((status,len(rows),fetch.call_count),('ok',1,2))
+        with patch('odds.requests.get',side_effect=requests.Timeout()) as fetch:
+            self.assertFalse(download(FIVE,'FTB',self.now,canon_team)[1])
+        self.assertEqual(fetch.call_count,2)
+        with patch('odds.requests.get',return_value=Mock(status_code=567)) as fetch:
+            self.assertEqual(download(FIVE,'FTB',self.now,canon_team)[0],'HTTP 567')
+        fetch.assert_called_once()
 
     def test_partial_primary_overnight(self):
         yesterday=dict(matchNumStr='周六315',matchDate='2026-12-27',matchTime='11:30',

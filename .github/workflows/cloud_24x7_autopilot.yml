@@ -42,9 +42,10 @@ jobs:
           python-version: '3.11'
 
       - name: Set up the shared decision engine
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
+          package-manager-cache: false
 
       - name: Install data readers
         run: pip install -q requests 'beautifulsoup4>=4.12,<5'
