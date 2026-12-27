@@ -52,7 +52,8 @@
     "inj_-64837_2026-12-27T05:39Z": "2026-12-27 13:50:16",
     "inj_-64843_2026-12-27T06:02Z": "2026-12-27 14:10:19",
     "inj_-64842_2026-12-27T06:01Z": "2026-12-27 14:10:19",
-    "new_C_FTB_401892114_HHAD_D_-1": "2026-12-27 16:01:38"
+    "new_C_FTB_401892114_HHAD_D_-1": "2026-12-27 16:01:38",
+    "grade_C_FTB_401892114_HHAD_D_-1": "2026-12-27 18:59:50"
   },
   "teamEloOffsets": {
     "NYK": -6.5,
@@ -101,10 +102,12 @@
     "WSW": 6.902,
     "NEWJETS": -6.902,
     "MELCITY": 6.902,
-    "AUKFC": -6.902
+    "AUKFC": -6.902,
+    "ADELAIDE": 6.902,
+    "CCMAR": -6.902
   },
-  "ftbXpCount": 23,
-  "updated_at": "2026-12-27T10:49:29.602913+00:00",
+  "ftbXpCount": 24,
+  "updated_at": "2026-12-27T10:59:50.994431+00:00",
   "predictionJournal": [
     {
       "id": "C_FTB_401892114_HHAD_D_-1",
@@ -125,7 +128,7 @@
       "line": -1,
       "ruleKind": "FTB_HHAD",
       "margin": "",
-      "status": "pending",
+      "status": "lost",
       "sp": 4.1,
       "market": "HHAD_D",
       "projection": [
@@ -134,7 +137,12 @@
       ],
       "predProb": 0.26728,
       "evAtLock": 0.09584,
-      "shopWords": "周日002 足球让球(-1) 让球平（阿德莱德刚好赢1球）"
+      "shopWords": "周日002 足球让球(-1) 让球平（阿德莱德刚好赢1球）",
+      "settledDate": "2026-12-27 18:59:50",
+      "finalScore": "3:0",
+      "reflectionTitle": "大比分方向偏差",
+      "reflectionText": "大比分方向偏差，完场 3:0，按赛前盘口 -1 核分。复核让步、阵容与赛前估计，避免追补。",
+      "evolutionApplied": "独立经验库已核对"
     }
   ],
   "completedScores": {
@@ -568,6 +576,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401892114": {
+      "eventId": "FTB_401892114",
+      "sport": "FTB",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 17:00",
+      "league": "澳超",
+      "homeKey": "ADELAIDE",
+      "awayKey": "CCMAR",
+      "home": "阿德莱德联",
+      "away": "中央海岸水手",
+      "sh": 3,
+      "sa": 0,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -579,7 +606,8 @@
     "FTB_401878733": true,
     "FTB_401878732": true,
     "FTB_401892116": true,
-    "FTB_401892115": true
+    "FTB_401892115": true,
+    "FTB_401892114": true
   },
   "ftbRatings": {
     "AVL": {
@@ -653,6 +681,14 @@
     "AUKFC": {
       "off": -0.0472,
       "defense": 0.0604
+    },
+    "ADELAIDE": {
+      "off": 0.0604,
+      "defense": -0.0472
+    },
+    "CCMAR": {
+      "off": -0.0472,
+      "defense": 0.0604
     }
   },
   "dynamicGates": {
@@ -688,10 +724,10 @@
     },
     "ftb_hhad": {
       "name": "足彩让球",
-      "sampleN": 0,
-      "predAvg": 0.0,
+      "sampleN": 1,
+      "predAvg": 0.26728,
       "actualHit": 0.0,
-      "streakLoss": 0,
+      "streakLoss": 1,
       "currentGate": 0.045,
       "confMult": 1.0,
       "status": "基准"
