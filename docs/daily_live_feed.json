@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T23:59:45.116985+00:00",
-  "beijing_time": "2026-12-27 07:59:45",
+  "updated_at": "2026-12-27T01:30:54.818435+00:00",
+  "beijing_time": "2026-12-27 09:30:54",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -44,22 +44,22 @@
       "fallback": {
         "500彩票网": {
           "status": "ok",
-          "rows": 4,
+          "rows": 1,
           "url": "https://trade.500.com/jclq/index.php?playid=313&g=2"
         },
         "彩票宝": {
           "status": "ok",
-          "rows": 4,
+          "rows": 1,
           "url": "https://m.cpbao.com/jclq/scheme!editNew.action?playType=HT&passMode=PASS"
         }
       },
-      "checked": 3,
+      "checked": 0,
       "conflicts": 1,
       "providers": [
         "500彩票网"
       ],
-      "count": 4,
-      "closed": 3
+      "count": 1,
+      "closed": 0
     },
     "football": {
       "primary": "HTTP 567",
@@ -110,8 +110,8 @@
       "awayKey": "奥克兰FC",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T14:48:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -155,8 +155,8 @@
       "awayKey": "中央海岸",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T16:48:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -200,8 +200,8 @@
       "awayKey": "CHE",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T21:48:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -245,8 +245,8 @@
       "awayKey": "阿马多拉",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T22:48:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -290,8 +290,8 @@
       "awayKey": "NFO",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T22:48:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -335,8 +335,8 @@
       "awayKey": "ARS",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T22:48:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -380,8 +380,8 @@
       "awayKey": "MACFC",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T15:48:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -425,8 +425,8 @@
       "awayKey": "布拉加",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -470,8 +470,8 @@
       "awayKey": "阿罗卡",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -515,8 +515,8 @@
       "awayKey": "葡国民",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -535,147 +535,6 @@
     }
   ],
   "sportteryBasketball": [
-    {
-      "code": "周六312",
-      "saleYmd": "2026-12-26",
-      "home": "魔术",
-      "away": "猛龙",
-      "league": "美职篮",
-      "sourceId": "2043719",
-      "singles": [],
-      "closed": true,
-      "spAway": 2.25,
-      "spHome": 1.36,
-      "spHdcAway": 1.75,
-      "spHdcHome": 1.65,
-      "spOver": 1.74,
-      "spUnder": 1.66,
-      "spHdcLine": -4.5,
-      "spTotLine": 216.5,
-      "sport": "BKT",
-      "matchYmd": "2026-12-27",
-      "time": "12-27 08:00",
-      "homeKey": "ORL",
-      "awayKey": "TOR",
-      "quoteSource": "500彩票网",
-      "saleEnd": "2026-12-26T22:36:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
-      "spH": 0.0,
-      "spD": 0.0,
-      "spA": 0.0,
-      "spHhad": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "rqLine": 0.0,
-      "pools": [
-        "MNL",
-        "HDC",
-        "HILO"
-      ],
-      "verifiedBy": "彩票宝",
-      "verifiedPools": [
-        "HDC",
-        "HILO",
-        "MNL"
-      ]
-    },
-    {
-      "code": "周六313",
-      "saleYmd": "2026-12-26",
-      "home": "独行侠",
-      "away": "太阳",
-      "league": "美职篮",
-      "sourceId": "2043720",
-      "singles": [],
-      "closed": true,
-      "spAway": 2.25,
-      "spHome": 1.36,
-      "spHdcAway": 1.7,
-      "spHdcHome": 1.7,
-      "spOver": 1.7,
-      "spUnder": 1.7,
-      "spHdcLine": -4.5,
-      "spTotLine": 223.5,
-      "sport": "BKT",
-      "matchYmd": "2026-12-27",
-      "time": "12-27 09:00",
-      "homeKey": "DAL",
-      "awayKey": "PHX",
-      "quoteSource": "500彩票网",
-      "saleEnd": "2026-12-26T22:36:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
-      "spH": 0.0,
-      "spD": 0.0,
-      "spA": 0.0,
-      "spHhad": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "rqLine": 0.0,
-      "pools": [
-        "MNL",
-        "HDC",
-        "HILO"
-      ],
-      "verifiedBy": "彩票宝",
-      "verifiedPools": [
-        "HDC",
-        "HILO",
-        "MNL"
-      ]
-    },
-    {
-      "code": "周六314",
-      "saleYmd": "2026-12-26",
-      "home": "公牛",
-      "away": "活塞",
-      "league": "美职篮",
-      "sourceId": "2043721",
-      "singles": [],
-      "closed": true,
-      "spAway": 1.48,
-      "spHome": 1.99,
-      "spHdcAway": 1.7,
-      "spHdcHome": 1.7,
-      "spOver": 1.74,
-      "spUnder": 1.66,
-      "spHdcLine": 3.5,
-      "spTotLine": 226.5,
-      "sport": "BKT",
-      "matchYmd": "2026-12-27",
-      "time": "12-27 09:00",
-      "homeKey": "CHI",
-      "awayKey": "DET",
-      "quoteSource": "500彩票网",
-      "saleEnd": "2026-12-26T22:36:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
-      "spH": 0.0,
-      "spD": 0.0,
-      "spA": 0.0,
-      "spHhad": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "rqLine": 0.0,
-      "pools": [
-        "MNL",
-        "HDC",
-        "HILO"
-      ],
-      "verifiedBy": "彩票宝",
-      "verifiedPools": [
-        "HDC",
-        "HILO",
-        "MNL"
-      ]
-    },
     {
       "code": "周六315",
       "saleYmd": "2026-12-26",
@@ -700,8 +559,8 @@
       "awayKey": "MEM",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-27T11:05:00+08:00",
-      "fetchedAt": "2026-12-27T07:59:45+08:00",
-      "expiresAt": "2026-12-27T08:59:45+08:00",
+      "fetchedAt": "2026-12-27T09:30:54+08:00",
+      "expiresAt": "2026-12-27T10:30:54+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -728,8 +587,188 @@
   ],
   "latestIntel": [
     {
+      "id": "inj_-64829_2026-12-27T01:19Z",
+      "time": "2026-12-27 09:19",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Jaylen Clark · Out",
+      "summary": "Clark (hamstring) won't return to Friday's game versus the Thunder. He finished with three points (1-6 FG, 1-5 3Pt), two rebounds, two assists and one steal ove",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545652_2026-12-27T01:16Z",
+      "time": "2026-12-27 09:16",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Joel Embiid · Out",
+      "summary": "Embiid (ankle) is listed as questionable for Sunday's game versus the Clippers.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64828_2026-12-27T01:12Z",
+      "time": "2026-12-27 09:12",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Cameron Carr · Day-To-Day",
+      "summary": "Carr (illness) is not listed on the injury report for Friday's game against the Timberwolves, Khobi Price of The California Post reports.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545650_2026-12-27T01:11Z",
+      "time": "2026-12-27 09:11",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Luka Doncic · Day-To-Day",
+      "summary": "Doncic (quadriceps) is listed as doubtful for Sunday's game against Memphis.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50887889",
+      "time": "2026-12-27 09:10",
+      "sport": "basketball",
+      "category": "news",
+      "title": "Pacers beat the Jazz 118-114 as Pascal Siakam scores 20",
+      "summary": "— Pascal Siakam scored 20 points, Aaron Nesmith and Kelly Oubre Jr. added 18 each, and the Indiana Pacers quelled Utah's comeback attempt to slip past the Jazz ",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545649_2026-12-27T01:09Z",
+      "time": "2026-12-27 09:09",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Kevin Porter Jr. · Day-To-Day",
+      "summary": "Porter (hip) is questionable to return to Saturday's game versus Toronto.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_NBA_401910192_in_30_25",
+      "time": "2026-12-27 09:00",
+      "sport": "basketball",
+      "category": "score",
+      "title": "活塞 30:25 公牛",
+      "summary": "NBA · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_NBA_401910193_in_16_19",
+      "time": "2026-12-27 09:00",
+      "sport": "basketball",
+      "category": "score",
+      "title": "太阳 16:19 独行侠",
+      "summary": "NBA · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545648_2026-12-27T00:58Z",
+      "time": "2026-12-27 08:58",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "De'Anthony Melton · Out",
+      "summary": "Melton (knee) has been ruled out for Sunday's game against the Timberwolves.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50887782",
+      "time": "2026-12-27 08:55",
+      "sport": "football",
+      "category": "news",
+      "title": "Doku saves Donnarumma with an excellent goal",
+      "summary": "Another Gianluigi Donnarumma mistake draws Newcastle level before Jérémy Doku give Manchester City the win with a spectacular strike.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545646_2026-12-27T00:52Z",
+      "time": "2026-12-27 08:52",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Stephen Curry · Day-To-Day",
+      "summary": "Curry is probable for Sunday's game against the Timberwolves due to right elbow injury management.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50887731",
+      "time": "2026-12-27 08:45",
+      "sport": "basketball",
+      "category": "news",
+      "title": "Indiana Pacers vs. Utah Jazz: Game Highlights",
+      "summary": "Indiana Pacers vs. Utah Jazz: Game Highlights",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545645_2026-12-27T00:30Z",
+      "time": "2026-12-27 08:30",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Jalen Smith · Out",
+      "summary": "Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50886862",
+      "time": "2026-12-27 08:28",
+      "sport": "basketball",
+      "category": "news",
+      "title": "Pistons' Cunningham (knee) to miss at least two more weeks",
+      "summary": "Pistons star Cade Cunningham will miss at least two more weeks while he recovers from right knee tendinopathy, the team announced Saturday.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545644_2026-12-27T00:20Z",
+      "time": "2026-12-27 08:20",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Tobi Lawal · Out",
+      "summary": "Lawal (ankle) is out for Saturday's game against the Suns.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545643_2026-12-27T00:11Z",
+      "time": "2026-12-27 08:11",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Trevon Brazile · Out",
+      "summary": "Brazile (thumb) is out for Sunday's game against the Pacers.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545641_2026-12-27T00:10Z",
+      "time": "2026-12-27 08:10",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Rui Hachimura · Day-To-Day",
+      "summary": "Hachimura (illness) is listed as doubtful for Sunday's game against the Pacers.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_NBA_401910191_in_53_45",
+      "time": "2026-12-27 08:00",
+      "sport": "basketball",
+      "category": "score",
+      "title": "猛龙 53:45 魔术",
+      "summary": "NBA · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
       "id": "news_50887445",
-      "time": "2026-12-27 07:58",
+      "time": "2026-12-27 07:59",
       "sport": "football",
       "category": "news",
       "title": "Hislop: The referee's whistle was blown too quickly in Liverpool fixture",
@@ -739,7 +778,7 @@
     },
     {
       "id": "news_50887438",
-      "time": "2026-12-27 07:58",
+      "time": "2026-12-27 07:59",
       "sport": "football",
       "category": "news",
       "title": "Fjørtoft: Donnarumma is making unbelievable mistakes for Man City",
@@ -749,7 +788,7 @@
     },
     {
       "id": "news_50887469",
-      "time": "2026-12-27 07:58",
+      "time": "2026-12-27 07:59",
       "sport": "football",
       "category": "news",
       "title": "Fjørtoft: It would be a risk for Vinícius Júnior to go to Arsenal",
@@ -764,16 +803,6 @@
       "category": "news",
       "title": "Ellery Balcombe keeps clean sheet on Premier League debut, 19 years after joining Brentford",
       "summary": "Brentford goalkeeper Ellery Balcombe was handed his Premier League debut 19 years after joining the club and kept an impressive clean sheet in a goalless draw w",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50886862",
-      "time": "2026-12-27 07:47",
-      "sport": "basketball",
-      "category": "news",
-      "title": "Pistons' Cunningham (knee) to miss at least two more weeks",
-      "summary": "Pistons star Cade Cunningham will miss at least two more weeks while he recovers from right knee tendinopathy, the team announced Saturday.",
       "source": "ESPN",
       "unread": true
     },
@@ -908,11 +937,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910190_in_47_47",
+      "id": "score_NBA_401910190_in_106_110",
       "time": "2026-12-27 07:00",
       "sport": "basketball",
       "category": "score",
-      "title": "鹈鹕 47:47 篮网",
+      "title": "鹈鹕 106:110 篮网",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -934,16 +963,6 @@
       "category": "news",
       "title": "No beef with Frank Lampard over '05 ankle break in Chelsea - Liverpool clash - Xabi Alonso",
       "summary": "Xabi Alonso said he has buried the hatchet with Frank Lampard after a tackle from the former Chelsea midfielder in 2005 left him with a broken ankle.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50886962",
-      "time": "2026-12-27 06:52",
-      "sport": "football",
-      "category": "news",
-      "title": "Arsenal's Mikel Arteta wary of 'very dangerous' Crystal Palace clash",
-      "summary": "Mikel Arteta has sounded the alarm bell ahead of Arsenal's \"very dangerous\" clash with Crystal Palace as he demanded his Premier League champions keep their foo",
       "source": "ESPN",
       "unread": true
     },
@@ -1008,16 +1027,6 @@
       "unread": true
     },
     {
-      "id": "news_50885757",
-      "time": "2026-12-27 06:18",
-      "sport": "basketball",
-      "category": "news",
-      "title": "Travel-weary Trent held scoreless in debut with Blazers",
-      "summary": "Gary Trent Jr. was held scoreless in his first game for the Trail Blazers on Saturday after being released by the Bucks.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_545613_2026-12-26T22:11Z",
       "time": "2026-12-27 06:11",
       "sport": "basketball",
@@ -1038,12 +1047,12 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910189_in_101_86",
+      "id": "score_NBA_401910189_post_118_114",
       "time": "2026-12-27 06:00",
       "sport": "basketball",
       "category": "score",
-      "title": "步行者 101:86 爵士",
-      "summary": "NBA · 比赛中",
+      "title": "步行者 118:114 爵士",
+      "summary": "NBA · 完场",
       "source": "ESPN",
       "unread": true
     },
@@ -1084,16 +1093,6 @@
       "category": "injury",
       "title": "Jusuf Nurkic · Out",
       "summary": "Nurkic (foot) has been ruled out for Saturday's game against the Pacers.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50886215",
-      "time": "2026-12-27 05:02",
-      "sport": "basketball",
-      "category": "news",
-      "title": "Portland Trail Blazers vs. Washington Wizards: Game Highlights",
-      "summary": "Portland Trail Blazers vs. Washington Wizards: Game Highlights",
       "source": "ESPN",
       "unread": true
     },
@@ -1168,26 +1167,6 @@
       "unread": true
     },
     {
-      "id": "inj_545575_2026-12-26T17:53Z",
-      "time": "2026-12-27 01:53",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Tobi Lawal · Day-To-Day",
-      "summary": "Lawal (ankle) has been downgraded to doubtful for Saturday's game against Phoenix.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545573_2026-12-26T17:50Z",
-      "time": "2026-12-27 01:50",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Noa Essengue · Day-To-Day",
-      "summary": "Essengue (hip) has been upgraded to probable for Saturday's game against Detroit.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_545571_2026-12-26T17:46Z",
       "time": "2026-12-27 01:46",
       "sport": "basketball",
@@ -1214,26 +1193,6 @@
       "category": "injury",
       "title": "Jase Richardson · Out",
       "summary": "Richardson (concussion) has been ruled out for Saturday's game against Toronto.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_-64788_2026-12-26T16:31Z",
-      "time": "2026-12-27 00:31",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Rui Hachimura · Day-To-Day",
-      "summary": "Hachimura (illness) has been ruled out for Friday's game against the Warriors.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_-64787_2026-12-26T16:30Z",
-      "time": "2026-12-27 00:30",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Luka Doncic · Day-To-Day",
-      "summary": "Doncic (quadriceps) has been ruled out for Friday's game against the 76ers.",
       "source": "ESPN",
       "unread": true
     },
@@ -1308,16 +1267,6 @@
       "unread": true
     },
     {
-      "id": "inj_-64782_2026-12-26T03:56Z",
-      "time": "2026-12-26 11:56",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Jaylen Clark · Day-To-Day",
-      "summary": "Clark (hamstring) won't return to Friday's game versus the Thunder. He finished with three points (1-6 FG, 1-5 3Pt), two rebounds, two assists and one steal ove",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_-64781_2026-12-26T03:55Z",
       "time": "2026-12-26 11:55",
       "sport": "basketball",
@@ -1364,16 +1313,6 @@
       "category": "injury",
       "title": "Isaiah Jackson · Out",
       "summary": "Jackson (illness) has been ruled out for Saturday's game against the Grizzlies.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545527_2026-12-26T01:09Z",
-      "time": "2026-12-26 09:09",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Quinten Post · Out",
-      "summary": "Post (ankle) is listed as out for Saturday's game versus the Clippers.",
       "source": "ESPN",
       "unread": true
     },
@@ -1546,86 +1485,6 @@
       "summary": "Bayern Munich coach Vincent Kompany said his team deserved to end an \"outstanding\" year with a victory, while acknowledging their challenging times in recent we",
       "source": "ESPN",
       "unread": true
-    },
-    {
-      "id": "news_50821749",
-      "time": "2026-12-19 08:18",
-      "sport": "football",
-      "category": "news",
-      "title": "Gattuso quips leader Lazio met 'safety' after rout of Frosinone",
-      "summary": "After unbeaten Serie A leaders Lazio demolished Frosinone 6-2 on Friday, coach Gennaro Gattuso quipped that his side has met only its preseason goal of avoiding",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50821440",
-      "time": "2026-12-19 07:03",
-      "sport": "football",
-      "category": "news",
-      "title": "Will Nusa end up at Arsenal or PSG?",
-      "summary": "The FC TV crew react to Antonio Nusa being linked to Arsenal and Paris Saint Germain in the January transfer window.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50821440",
-      "time": "2026-12-19 07:03",
-      "sport": "football",
-      "category": "news",
-      "title": "Will Nusa end up at Arsenal or PSG?",
-      "summary": "The FC TV crew react to Antonio Nusa being linked to Arsenal and Paris Saint Germain in the January transfer window.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50813101",
-      "time": "2026-12-19 06:23",
-      "sport": "football",
-      "category": "news",
-      "title": "Díaz helps Bayern get back on track with win over Bremen",
-      "summary": "Bayern Munich returned to winning ways and moved to within a point of the Bundesliga summit thanks to a 2-0 win at home to Werder Bremen.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50817775",
-      "time": "2026-12-19 03:18",
-      "sport": "football",
-      "category": "news",
-      "title": "Marseille docked one point in financial watchdog ruling",
-      "summary": "French soccer club Marseille has been docked one point by the French league's financial watchdog.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50819562",
-      "time": "2026-12-19 02:01",
-      "sport": "football",
-      "category": "news",
-      "title": "Amorim 'really happy' at AC Milan after 'difficult time' in career at Man United",
-      "summary": "Ruben Amorim is relishing his \"truly special\" period as AC Milan manager following a \"difficult time\" in his career at Manchester United.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50800613",
-      "time": "2026-12-17 04:08",
-      "sport": "football",
-      "category": "news",
-      "title": "World Cup hero Torres leads PSG past Sundowns to win Intercontinental Cup",
-      "summary": "Ferran Torres led Paris Saint-Germain past South Africa's Mamelodi Sundowns to retain the Intercontinental Cup crown in Doha, Qatar, on Wednesday.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50787280",
-      "time": "2026-12-16 23:09",
-      "sport": "football",
-      "category": "news",
-      "title": "Paris Saint-Germain vs. Mamelodi Sundowns - Kick-off time, how to watch FIFA Intercontinental Cup final",
-      "summary": "Mamelodi Sundowns are only one game away from being crowned FIFA Intercontinental Cup champions, but that game is a mammoth test against back-to-back European c",
-      "source": "ESPN",
-      "unread": true
     }
   ],
   "games": [
@@ -1772,10 +1631,10 @@
       "awayKey": "IND",
       "home": "爵士",
       "away": "步行者",
-      "sh": 86,
-      "sa": 101,
-      "phase": "in",
-      "completed": false,
+      "sh": 114,
+      "sa": 118,
+      "phase": "post",
+      "completed": true,
       "spHome": 0,
       "spAway": 0,
       "sharpTotLine": 0,
@@ -1791,8 +1650,8 @@
       "awayKey": "NOP",
       "home": "篮网",
       "away": "鹈鹕",
-      "sh": 47,
-      "sa": 47,
+      "sh": 110,
+      "sa": 106,
       "phase": "in",
       "completed": false,
       "spHome": 0,
@@ -1810,14 +1669,14 @@
       "awayKey": "TOR",
       "home": "魔术",
       "away": "猛龙",
-      "sh": 0,
-      "sa": 0,
-      "phase": "pre",
+      "sh": 45,
+      "sa": 53,
+      "phase": "in",
       "completed": false,
-      "spHome": 1.5618,
-      "spAway": 2.5,
-      "sharpTotLine": 215.5,
-      "sharpHdcLine": -4.5
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     },
     {
       "eventId": "NBA_401910192",
@@ -1829,14 +1688,14 @@
       "awayKey": "DET",
       "home": "公牛",
       "away": "活塞",
-      "sh": 0,
-      "sa": 0,
-      "phase": "pre",
+      "sh": 25,
+      "sa": 30,
+      "phase": "in",
       "completed": false,
-      "spHome": 2.55,
-      "spAway": 1.5376,
-      "sharpTotLine": 225.5,
-      "sharpHdcLine": 4.5
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     },
     {
       "eventId": "NBA_401910193",
@@ -1848,14 +1707,14 @@
       "awayKey": "PHX",
       "home": "独行侠",
       "away": "太阳",
-      "sh": 0,
-      "sa": 0,
-      "phase": "pre",
+      "sh": 19,
+      "sa": 16,
+      "phase": "in",
       "completed": false,
-      "spHome": 1.6849,
-      "spAway": 2.23,
-      "sharpTotLine": 220.5,
-      "sharpHdcLine": -2.5
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     },
     {
       "eventId": "NBA_401910194",
@@ -1871,8 +1730,8 @@
       "sa": 0,
       "phase": "pre",
       "completed": false,
-      "spHome": 3.95,
-      "spAway": 1.2688,
+      "spHome": 4.11,
+      "spAway": 1.2538,
       "sharpTotLine": 222.5,
       "sharpHdcLine": 9.5
     },
@@ -1890,7 +1749,7 @@
       "sa": 0,
       "phase": "pre",
       "completed": false,
-      "spHome": 1.1042,
+      "spHome": 1.1031,
       "spAway": 7.4,
       "sharpTotLine": 216.5,
       "sharpHdcLine": -13.5
@@ -1909,10 +1768,10 @@
       "sa": 0,
       "phase": "pre",
       "completed": false,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
+      "spHome": 1.1957,
+      "spAway": 4.89,
+      "sharpTotLine": 228.5,
+      "sharpHdcLine": -11.5
     },
     {
       "eventId": "NBA_401910197",
@@ -1928,10 +1787,10 @@
       "sa": 0,
       "phase": "pre",
       "completed": false,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
+      "spHome": 1.2336,
+      "spAway": 4.35,
+      "sharpTotLine": 219.5,
+      "sharpHdcLine": -9.5
     },
     {
       "eventId": "NBA_401910198",
@@ -1947,10 +1806,10 @@
       "sa": 0,
       "phase": "pre",
       "completed": false,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
+      "spHome": 1.2114,
+      "spAway": 4.64,
+      "sharpTotLine": 214.5,
+      "sharpHdcLine": -10.5
     },
     {
       "eventId": "NBA_401910199",
@@ -2637,6 +2496,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    {
+      "eventId": "NBA_401910189",
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 06:00",
+      "league": "NBA",
+      "homeKey": "UTA",
+      "awayKey": "IND",
+      "home": "爵士",
+      "away": "步行者",
+      "sh": 114,
+      "sa": 118,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   ],
   "retainedArchive": [],
@@ -2682,7 +2560,7 @@
       "status": "基准"
     }
   },
-  "xpCount": 22,
+  "xpCount": 23,
   "ftbXpCount": 21,
   "teamEloOffsets": {
     "NYK": -6.5,
@@ -2698,7 +2576,9 @@
     "WAS": 6.744,
     "POR": -6.744,
     "ATL": -9.256,
-    "CHA": 9.256
+    "CHA": 9.256,
+    "UTA": -9.256,
+    "IND": 9.256
   },
   "ftbEloOffsets": {
     "LIV": 9.992,
