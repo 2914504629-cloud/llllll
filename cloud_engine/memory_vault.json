@@ -117,10 +117,12 @@
     "ADELAIDE": 6.902,
     "CCMAR": -6.902,
     "COV": -9.098,
-    "CHE": 9.098
+    "CHE": 9.098,
+    "SCLARA": 6.902,
+    "ESTAM": -6.902
   },
-  "ftbXpCount": 25,
-  "updated_at": "2026-12-27T17:21:35.511565+00:00",
+  "ftbXpCount": 26,
+  "updated_at": "2026-12-27T17:28:15.973864+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910205_HDC_H_10.5",
@@ -717,6 +719,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401885351": {
+      "eventId": "FTB_401885351",
+      "sport": "FTB",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 23:30",
+      "league": "葡超",
+      "homeKey": "SCLARA",
+      "awayKey": "ESTAM",
+      "home": "圣克拉拉",
+      "away": "阿马多拉之星",
+      "sh": 4,
+      "sa": 0,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -730,7 +751,8 @@
     "FTB_401892116": true,
     "FTB_401892115": true,
     "FTB_401892114": true,
-    "FTB_401878736": true
+    "FTB_401878736": true,
+    "FTB_401885351": true
   },
   "ftbRatings": {
     "AVL": {
@@ -820,6 +842,14 @@
     "CHE": {
       "off": 0.0728,
       "defense": -0.0196
+    },
+    "SCLARA": {
+      "off": 0.08,
+      "defense": -0.0472
+    },
+    "ESTAM": {
+      "off": -0.0472,
+      "defense": 0.08
     }
   },
   "dynamicGates": {
