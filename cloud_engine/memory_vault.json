@@ -1,5 +1,5 @@
 {
-  "xpCount": 24,
+  "xpCount": 25,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -9,7 +9,8 @@
     "NBA_401910187": true,
     "NBA_401910188": true,
     "NBA_401910189": true,
-    "NBA_401910190": true
+    "NBA_401910190": true,
+    "NBA_401910191": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -59,7 +60,9 @@
     "UTA": -9.256,
     "IND": 9.256,
     "BKN": 6.744,
-    "NOP": -6.744
+    "NOP": -6.744,
+    "ORL": 6.744,
+    "TOR": -6.744
   },
   "ftbEloOffsets": {
     "LIV": 9.992,
@@ -79,7 +82,7 @@
     "MCI": 9.098
   },
   "ftbXpCount": 21,
-  "updated_at": "2026-12-27T02:25:19.656512+00:00",
+  "updated_at": "2026-12-27T02:36:08.252750+00:00",
   "predictionJournal": [],
   "completedScores": {
     "NBA_401909097": {
@@ -385,6 +388,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910191": {
+      "eventId": "NBA_401910191",
+      "sport": "BKT",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 08:00",
+      "league": "NBA",
+      "homeKey": "ORL",
+      "awayKey": "TOR",
+      "home": "魔术",
+      "away": "猛龙",
+      "sh": 94,
+      "sa": 84,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -528,6 +550,14 @@
     "NOP": {
       "off": -0.08,
       "defense": -0.04
+    },
+    "ORL": {
+      "off": -0.8,
+      "defense": -0.96
+    },
+    "TOR": {
+      "off": -0.96,
+      "defense": -0.8
     }
   }
 }
