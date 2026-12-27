@@ -7620,7 +7620,7 @@ print("Colab v4.0 Full Basketball Quant Pipeline Ready!")`;
       const teams = football ? [match.home, match.away] : [match.away, match.home];
       const flagged = quoteExpired(match) ? "已过期" : saleStopped(match) ? "已停售" : match.conflict ? "待核对" : "";
       line.dataset.marketKey=marketKey(match);
-      line.textContent = [match.code,match.time,teams.join(" VS "),flagged].filter(Boolean).join("  ")+"　"+poolText(match);
+      line.textContent = [match.code,match.time,teams.join(" VS "),flagged].filter(Boolean).join(" ")+" "+poolText(match);
       if(match.analysis?.reason)line.textContent+=' · 观望（'+match.analysis.reason+'）';
       appendOtherSP(line,match);rows.appendChild(line);
     }
