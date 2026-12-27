@@ -99,10 +99,12 @@
     "NEW": -9.098,
     "MCI": 9.098,
     "WSW": 6.902,
-    "NEWJETS": -6.902
+    "NEWJETS": -6.902,
+    "MELCITY": 6.902,
+    "AUKFC": -6.902
   },
-  "ftbXpCount": 22,
-  "updated_at": "2026-12-27T08:46:55.747369+00:00",
+  "ftbXpCount": 23,
+  "updated_at": "2026-12-27T08:57:04.929038+00:00",
   "predictionJournal": [
     {
       "id": "C_FTB_401892114_HHAD_D_-1",
@@ -547,6 +549,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401892115": {
+      "eventId": "FTB_401892115",
+      "sport": "FTB",
+      "matchYmd": "2026-12-27",
+      "time": "12-27 15:00",
+      "league": "澳超",
+      "homeKey": "MELCITY",
+      "awayKey": "AUKFC",
+      "home": "墨尔本城",
+      "away": "奥克兰FC",
+      "sh": 3,
+      "sa": 0,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -557,7 +578,8 @@
     "FTB_401878731": true,
     "FTB_401878733": true,
     "FTB_401878732": true,
-    "FTB_401892116": true
+    "FTB_401892116": true,
+    "FTB_401892115": true
   },
   "ftbRatings": {
     "AVL": {
@@ -623,6 +645,14 @@
     "NEWJETS": {
       "off": 0.0328,
       "defense": 0.08
+    },
+    "MELCITY": {
+      "off": 0.0604,
+      "defense": -0.0472
+    },
+    "AUKFC": {
+      "off": -0.0472,
+      "defense": 0.0604
     }
   },
   "dynamicGates": {
