@@ -55,7 +55,8 @@
     "new_C_FTB_401892114_HHAD_D_-1": "2026-12-27 16:01:38",
     "grade_C_FTB_401892114_HHAD_D_-1": "2026-12-27 18:59:50",
     "new_C_NBA_401910197_HILO_U_224.5": "2026-12-27 19:20:05",
-    "new_C_NBA_401910206_HILO_U_225.5": "2026-12-27 21:53:06"
+    "new_C_NBA_401910206_HILO_U_225.5": "2026-12-27 21:53:06",
+    "new_C_NBA_401910205_HDC_H_10.5": "2026-12-27 22:23:40"
   },
   "teamEloOffsets": {
     "NYK": -6.5,
@@ -109,8 +110,38 @@
     "CCMAR": -6.902
   },
   "ftbXpCount": 24,
-  "updated_at": "2026-12-27T14:13:30.450636+00:00",
+  "updated_at": "2026-12-27T14:23:40.699000+00:00",
   "predictionJournal": [
+    {
+      "id": "C_NBA_401910205_HDC_H_10.5",
+      "sport": "BKT",
+      "eventId": "NBA_401910205",
+      "lockedDate": "2026-12-27 22:23:48",
+      "matchYmd": "2026-12-28",
+      "homeKey": "LAC",
+      "awayKey": "PHI",
+      "code": "周日325",
+      "league": "美职篮",
+      "leftTeam": "76人",
+      "rightTeam": "快船",
+      "quoteSource": "500彩票网",
+      "saleYmd": "2026-12-27",
+      "bucket": "bkt_hdc",
+      "pickSide": "home",
+      "line": 10.5,
+      "ruleKind": "BKT_HDC",
+      "margin": "",
+      "status": "pending",
+      "sp": 1.7,
+      "market": "HDC_H",
+      "projection": [
+        114,
+        106
+      ],
+      "predProb": 0.61919,
+      "evAtLock": 0.05262,
+      "shopWords": "周日325 让分 让分主胜 (主+10.5)"
+    },
     {
       "id": "C_NBA_401910206_HILO_U_225.5",
       "sport": "BKT",
