@@ -51,7 +51,8 @@
     "inj_-64838_2026-12-27T05:39Z": "2026-12-27 13:50:16",
     "inj_-64837_2026-12-27T05:39Z": "2026-12-27 13:50:16",
     "inj_-64843_2026-12-27T06:02Z": "2026-12-27 14:10:19",
-    "inj_-64842_2026-12-27T06:01Z": "2026-12-27 14:10:19"
+    "inj_-64842_2026-12-27T06:01Z": "2026-12-27 14:10:19",
+    "new_C_FTB_401892114_HHAD_D_-1": "2026-12-27 16:01:38"
   },
   "teamEloOffsets": {
     "NYK": -6.5,
@@ -96,11 +97,44 @@
     "BOU": -6.942,
     "HUL": -0.892,
     "NEW": -9.098,
-    "MCI": 9.098
+    "MCI": 9.098,
+    "WSW": 6.902,
+    "NEWJETS": -6.902
   },
-  "ftbXpCount": 21,
-  "updated_at": "2026-12-27T07:52:16.625771+00:00",
-  "predictionJournal": [],
+  "ftbXpCount": 22,
+  "updated_at": "2026-12-27T08:01:38.128417+00:00",
+  "predictionJournal": [
+    {
+      "id": "C_FTB_401892114_HHAD_D_-1",
+      "sport": "FTB",
+      "eventId": "FTB_401892114",
+      "lockedDate": "2026-12-27 16:01:50",
+      "matchYmd": "2026-12-27",
+      "homeKey": "ADELAIDE",
+      "awayKey": "CCMAR",
+      "code": "周日002",
+      "league": "澳超",
+      "leftTeam": "阿德莱德",
+      "rightTeam": "中央海岸",
+      "quoteSource": "500彩票网",
+      "saleYmd": "2026-12-27",
+      "bucket": "ftb_hhad",
+      "pickSide": "draw",
+      "line": -1,
+      "ruleKind": "FTB_HHAD",
+      "margin": "",
+      "status": "pending",
+      "sp": 4.1,
+      "market": "HHAD_D",
+      "projection": [
+        2,
+        1
+      ],
+      "predProb": 0.26728,
+      "evAtLock": 0.09584,
+      "shopWords": "周日002 足球让球(-1) 让球平（阿德莱德刚好赢1球）"
+    }
+  ],
   "completedScores": {
     "NBA_401909097": {
       "eventId": "NBA_401909097",
@@ -114,6 +148,7 @@
       "away": "马刺",
       "sh": 91,
       "sa": 93,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -133,6 +168,7 @@
       "away": "热火",
       "sh": 131,
       "sa": 85,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -152,6 +188,7 @@
       "away": "76人",
       "sh": 104,
       "sa": 126,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -171,6 +208,7 @@
       "away": "雷霆",
       "sh": 107,
       "sa": 114,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -190,6 +228,7 @@
       "away": "掘金",
       "sh": 108,
       "sa": 116,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -323,6 +362,7 @@
       "away": "开拓者",
       "sh": 123,
       "sa": 113,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -361,6 +401,7 @@
       "away": "黄蜂",
       "sh": 107,
       "sa": 111,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -380,6 +421,7 @@
       "away": "步行者",
       "sh": 114,
       "sa": 118,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -399,6 +441,7 @@
       "away": "鹈鹕",
       "sh": 113,
       "sa": 110,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -418,6 +461,7 @@
       "away": "猛龙",
       "sh": 94,
       "sa": 84,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -437,6 +481,7 @@
       "away": "活塞",
       "sh": 106,
       "sa": 115,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -456,6 +501,7 @@
       "away": "太阳",
       "sh": 117,
       "sa": 109,
+      "seasonType": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -475,6 +521,26 @@
       "away": "灰熊",
       "sh": 100,
       "sa": 122,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401892116": {
+      "eventId": "FTB_401892116",
+      "sport": "FTB",
+      "matchYmd": "2026-12-26",
+      "time": "12-26 16:40",
+      "league": "澳超",
+      "homeKey": "WSW",
+      "awayKey": "NEWJETS",
+      "home": "西悉尼流浪者",
+      "away": "纽卡斯尔喷气机",
+      "sh": 4,
+      "sa": 2,
       "phase": "post",
       "completed": true,
       "spHome": 0,
@@ -490,7 +556,8 @@
     "FTB_401879196": true,
     "FTB_401878731": true,
     "FTB_401878733": true,
-    "FTB_401878732": true
+    "FTB_401878732": true,
+    "FTB_401892116": true
   },
   "ftbRatings": {
     "AVL": {
@@ -548,6 +615,14 @@
     "MCI": {
       "off": 0.0328,
       "defense": -0.0196
+    },
+    "WSW": {
+      "off": 0.08,
+      "defense": 0.0328
+    },
+    "NEWJETS": {
+      "off": 0.0328,
+      "defense": 0.08
     }
   },
   "dynamicGates": {
@@ -656,6 +731,464 @@
     "MEM": {
       "off": 0.14,
       "defense": -0.196
+    }
+  },
+  "leagueForm": {
+    "西篮甲|3932763|2026-12-27|12-27 19:00|JOVB|曼雷萨": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "西篮甲",
+      "homeKey": "JOVB",
+      "awayKey": "曼雷萨",
+      "home": {
+        "n": 13,
+        "w": 4,
+        "d": 0,
+        "l": 9,
+        "recent": {
+          "n": 10,
+          "w": 3,
+          "d": 0,
+          "l": 7
+        }
+      },
+      "away": {
+        "n": 13,
+        "w": 5,
+        "d": 0,
+        "l": 8,
+        "recent": {
+          "n": 10,
+          "w": 5,
+          "d": 0,
+          "l": 5
+        }
+      },
+      "h2h": {
+        "n": 1,
+        "w": 0,
+        "d": 0,
+        "l": 1
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "西篮甲|3933040|2026-12-27|12-27 19:00|BASKON|卢戈": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "西篮甲",
+      "homeKey": "BASKON",
+      "awayKey": "卢戈",
+      "home": {
+        "n": 13,
+        "w": 9,
+        "d": 0,
+        "l": 4,
+        "recent": {
+          "n": 10,
+          "w": 6,
+          "d": 0,
+          "l": 4
+        }
+      },
+      "away": {
+        "n": 13,
+        "w": 6,
+        "d": 0,
+        "l": 7,
+        "recent": {
+          "n": 10,
+          "w": 3,
+          "d": 0,
+          "l": 7
+        }
+      },
+      "h2h": {
+        "n": 2,
+        "w": 2,
+        "d": 0,
+        "l": 0
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "西篮甲|3932792|2026-12-27|12-27 20:00|特内里费|毕尔巴鄂": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "西篮甲",
+      "homeKey": "特内里费",
+      "awayKey": "毕尔巴鄂",
+      "home": {
+        "n": 13,
+        "w": 9,
+        "d": 0,
+        "l": 4,
+        "recent": {
+          "n": 10,
+          "w": 7,
+          "d": 0,
+          "l": 3
+        }
+      },
+      "away": {
+        "n": 13,
+        "w": 9,
+        "d": 0,
+        "l": 4,
+        "recent": {
+          "n": 10,
+          "w": 7,
+          "d": 0,
+          "l": 3
+        }
+      },
+      "h2h": {
+        "n": 2,
+        "w": 0,
+        "d": 0,
+        "l": 2
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "德篮甲|3936151|2026-12-27|12-27 22:00|HAMT|ALBAB": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "德篮甲",
+      "homeKey": "HAMT",
+      "awayKey": "ALBAB",
+      "home": {
+        "n": 12,
+        "w": 4,
+        "d": 0,
+        "l": 8,
+        "recent": {
+          "n": 10,
+          "w": 3,
+          "d": 0,
+          "l": 7
+        }
+      },
+      "away": {
+        "n": 13,
+        "w": 8,
+        "d": 0,
+        "l": 5,
+        "recent": {
+          "n": 10,
+          "w": 6,
+          "d": 0,
+          "l": 4
+        }
+      },
+      "h2h": {
+        "n": 1,
+        "w": 1,
+        "d": 0,
+        "l": 0
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "西篮甲|3932979|2026-12-27|12-27 23:30|CORUNAB|马拉加": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "西篮甲",
+      "homeKey": "CORUNAB",
+      "awayKey": "马拉加",
+      "home": {
+        "n": 13,
+        "w": 4,
+        "d": 0,
+        "l": 9,
+        "recent": {
+          "n": 10,
+          "w": 3,
+          "d": 0,
+          "l": 7
+        }
+      },
+      "away": {
+        "n": 13,
+        "w": 6,
+        "d": 0,
+        "l": 7,
+        "recent": {
+          "n": 10,
+          "w": 5,
+          "d": 0,
+          "l": 5
+        }
+      },
+      "h2h": {
+        "n": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "西篮甲|3933009|2026-12-27|12-27 23:30|BURGOS|萨拉戈萨": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "西篮甲",
+      "homeKey": "BURGOS",
+      "awayKey": "萨拉戈萨",
+      "home": {
+        "n": 13,
+        "w": 3,
+        "d": 0,
+        "l": 10,
+        "recent": {
+          "n": 10,
+          "w": 2,
+          "d": 0,
+          "l": 8
+        }
+      },
+      "away": {
+        "n": 13,
+        "w": 7,
+        "d": 0,
+        "l": 6,
+        "recent": {
+          "n": 10,
+          "w": 5,
+          "d": 0,
+          "l": 5
+        }
+      },
+      "h2h": {
+        "n": 1,
+        "w": 0,
+        "d": 0,
+        "l": 1
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "德篮甲|3936180|2026-12-27|12-27 23:30|JENA|奥尔登堡": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "德篮甲",
+      "homeKey": "JENA",
+      "awayKey": "奥尔登堡",
+      "home": {
+        "n": 12,
+        "w": 2,
+        "d": 0,
+        "l": 10,
+        "recent": {
+          "n": 10,
+          "w": 2,
+          "d": 0,
+          "l": 8
+        }
+      },
+      "away": {
+        "n": 12,
+        "w": 4,
+        "d": 0,
+        "l": 8,
+        "recent": {
+          "n": 10,
+          "w": 2,
+          "d": 0,
+          "l": 8
+        }
+      },
+      "h2h": {
+        "n": 1,
+        "w": 1,
+        "d": 0,
+        "l": 0
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "西篮甲|3933039|2026-12-28|12-28 00:00|安道尔BC|LLEIDA": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "西篮甲",
+      "homeKey": "安道尔BC",
+      "awayKey": "LLEIDA",
+      "home": {
+        "n": 13,
+        "w": 1,
+        "d": 0,
+        "l": 12,
+        "recent": {
+          "n": 10,
+          "w": 1,
+          "d": 0,
+          "l": 9
+        }
+      },
+      "away": {
+        "n": 13,
+        "w": 3,
+        "d": 0,
+        "l": 10,
+        "recent": {
+          "n": 10,
+          "w": 2,
+          "d": 0,
+          "l": 8
+        }
+      },
+      "h2h": {
+        "n": 2,
+        "w": 1,
+        "d": 0,
+        "l": 1
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "德篮甲|3936094|2026-12-28|12-28 01:00|BAMBERG|WURZ": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "德篮甲",
+      "homeKey": "BAMBERG",
+      "awayKey": "WURZ",
+      "home": {
+        "n": 12,
+        "w": 7,
+        "d": 0,
+        "l": 5,
+        "recent": {
+          "n": 10,
+          "w": 6,
+          "d": 0,
+          "l": 4
+        }
+      },
+      "away": {
+        "n": 12,
+        "w": 4,
+        "d": 0,
+        "l": 8,
+        "recent": {
+          "n": 10,
+          "w": 3,
+          "d": 0,
+          "l": 7
+        }
+      },
+      "h2h": {
+        "n": 2,
+        "w": 2,
+        "d": 0,
+        "l": 0
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "西篮甲|3932857|2026-12-28|12-28 02:00|OBRA|UCAM": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "西篮甲",
+      "homeKey": "OBRA",
+      "awayKey": "UCAM",
+      "home": {
+        "n": 13,
+        "w": 6,
+        "d": 0,
+        "l": 7,
+        "recent": {
+          "n": 10,
+          "w": 4,
+          "d": 0,
+          "l": 6
+        }
+      },
+      "away": {
+        "n": 13,
+        "w": 7,
+        "d": 0,
+        "l": 6,
+        "recent": {
+          "n": 10,
+          "w": 6,
+          "d": 0,
+          "l": 4
+        }
+      },
+      "h2h": {
+        "n": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "西篮甲|3932762|2026-12-28|12-28 02:00|GIRONAB|VALB": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "西篮甲",
+      "homeKey": "GIRONAB",
+      "awayKey": "VALB",
+      "home": {
+        "n": 13,
+        "w": 8,
+        "d": 0,
+        "l": 5,
+        "recent": {
+          "n": 10,
+          "w": 7,
+          "d": 0,
+          "l": 3
+        }
+      },
+      "away": {
+        "n": 13,
+        "w": 9,
+        "d": 0,
+        "l": 4,
+        "recent": {
+          "n": 10,
+          "w": 8,
+          "d": 0,
+          "l": 2
+        }
+      },
+      "h2h": {
+        "n": 1,
+        "w": 0,
+        "d": 0,
+        "l": 1
+      },
+      "issue": "缺少本场独立篮球数据"
+    },
+    "西篮甲|3932889|2026-12-28|12-28 04:00|BARB|RMAB": {
+      "source": "竞彩网",
+      "asOf": "2026-12-27",
+      "league": "西篮甲",
+      "homeKey": "BARB",
+      "awayKey": "RMAB",
+      "home": {
+        "n": 13,
+        "w": 8,
+        "d": 0,
+        "l": 5,
+        "recent": {
+          "n": 10,
+          "w": 6,
+          "d": 0,
+          "l": 4
+        }
+      },
+      "away": {
+        "n": 13,
+        "w": 13,
+        "d": 0,
+        "l": 0,
+        "recent": {
+          "n": 10,
+          "w": 10,
+          "d": 0,
+          "l": 0
+        }
+      },
+      "h2h": {
+        "n": 2,
+        "w": 1,
+        "d": 0,
+        "l": 1
+      },
+      "issue": "缺少本场独立篮球数据"
     }
   }
 }
