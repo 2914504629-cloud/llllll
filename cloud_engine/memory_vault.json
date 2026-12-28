@@ -1,5 +1,5 @@
 {
-  "xpCount": 36,
+  "xpCount": 37,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -21,7 +21,8 @@
     "NBA_401910197": true,
     "NBA_401910198": true,
     "NBA_401910202": true,
-    "NBA_401910201": true
+    "NBA_401910201": true,
+    "NBA_401910203": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -125,7 +126,8 @@
     "inj_545810_2026-12-28T01:02Z": "2026-12-28 09:17:16",
     "inj_545812_2026-12-28T01:14Z": "2026-12-28 09:37:58",
     "grade_C_NBA_401910197_HILO_U_224.5": "2026-12-28 09:48:02",
-    "inj_545820_2026-12-28T02:15Z": "2026-12-28 10:28:54"
+    "inj_545820_2026-12-28T02:15Z": "2026-12-28 10:28:54",
+    "inj_545823_2026-12-28T03:12Z": "2026-12-28 11:29:58"
   },
   "teamEloOffsets": {
     "NYK": 0.543,
@@ -137,13 +139,13 @@
     "MIN": -6.5,
     "OKC": 15.61,
     "GSW": -6.5,
-    "DEN": 6.5,
+    "DEN": 8.882,
     "WAS": -0.152,
     "POR": -13.132,
     "ATL": -11.494,
     "CHA": 18.252,
     "UTA": 0.207,
-    "IND": 9.256,
+    "IND": 6.874,
     "BKN": -0.299,
     "NOP": -6.744,
     "ORL": 13.337,
@@ -190,7 +192,7 @@
     "CRY": -0.931
   },
   "ftbXpCount": 28,
-  "updated_at": "2026-12-28T03:19:47.589196+00:00",
+  "updated_at": "2026-12-28T03:29:58.146410+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910205_HDC_H_10.5",
@@ -1009,6 +1011,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910203": {
+      "eventId": "NBA_401910203",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 09:00",
+      "league": "NBA",
+      "homeKey": "DEN",
+      "awayKey": "IND",
+      "home": "掘金",
+      "away": "步行者",
+      "sh": 125,
+      "sa": 102,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1205,8 +1227,8 @@
       "defense": 0.3504
     },
     "IND": {
-      "off": 0.24,
-      "defense": 0.0
+      "off": 0.0966,
+      "defense": 0.154
     },
     "BKN": {
       "off": -0.2784,
@@ -1279,6 +1301,10 @@
     "SAS": {
       "off": 0.2526,
       "defense": -0.2201
+    },
+    "DEN": {
+      "off": 0.154,
+      "defense": -0.1434
     }
   },
   "leagueForm": {
