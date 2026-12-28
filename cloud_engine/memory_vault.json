@@ -1,5 +1,5 @@
 {
-  "xpCount": 29,
+  "xpCount": 31,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -14,7 +14,9 @@
     "NBA_401910192": true,
     "NBA_401910193": true,
     "NBA_401910194": true,
-    "NBA_401910195": true
+    "NBA_401910195": true,
+    "NBA_401910196": true,
+    "NBA_401910199": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -128,7 +130,7 @@
     "OKC": 15.61,
     "GSW": -6.5,
     "DEN": 6.5,
-    "WAS": 6.744,
+    "WAS": -0.152,
     "POR": -6.744,
     "ATL": -9.256,
     "CHA": 9.256,
@@ -136,7 +138,7 @@
     "IND": 9.256,
     "BKN": 6.744,
     "NOP": -6.744,
-    "ORL": 6.744,
+    "ORL": 13.337,
     "TOR": -6.744,
     "CHI": -9.256,
     "DET": 9.256,
@@ -144,7 +146,9 @@
     "PHX": -6.744,
     "LAC": -3.24,
     "MEM": 3.24,
-    "HOU": -9.11
+    "HOU": -9.11,
+    "CLE": 6.896,
+    "MIL": -6.593
   },
   "ftbEloOffsets": {
     "LIV": 9.992,
@@ -177,7 +181,7 @@
     "CRY": -0.931
   },
   "ftbXpCount": 28,
-  "updated_at": "2026-12-28T01:17:16.819633+00:00",
+  "updated_at": "2026-12-28T01:27:58.341189+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910205_HDC_H_10.5",
@@ -851,6 +855,46 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910196": {
+      "eventId": "NBA_401910196",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 07:00",
+      "league": "NBA",
+      "homeKey": "CLE",
+      "awayKey": "WAS",
+      "home": "骑士",
+      "away": "奇才",
+      "sh": 123,
+      "sa": 104,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "NBA_401910199": {
+      "eventId": "NBA_401910199",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 07:00",
+      "league": "NBA",
+      "homeKey": "ORL",
+      "awayKey": "MIL",
+      "home": "魔术",
+      "away": "雄鹿",
+      "sh": 113,
+      "sa": 92,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1027,8 +1071,8 @@
   },
   "bktRatings": {
     "WAS": {
-      "off": 0.36,
-      "defense": 0.04
+      "off": 0.0256,
+      "defense": 0.3984
     },
     "POR": {
       "off": 0.04,
@@ -1059,8 +1103,8 @@
       "defense": -0.04
     },
     "ORL": {
-      "off": -0.8,
-      "defense": -0.96
+      "off": -0.808,
+      "defense": -1.7216
     },
     "TOR": {
       "off": -0.96,
@@ -1097,6 +1141,14 @@
     "OKC": {
       "off": 0.28,
       "defense": -0.48
+    },
+    "CLE": {
+      "off": 0.3584,
+      "defense": -0.3344
+    },
+    "MIL": {
+      "off": -0.7616,
+      "defense": -0.008
     }
   },
   "leagueForm": {
