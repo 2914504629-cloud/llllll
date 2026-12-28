@@ -201,10 +201,12 @@
     "ESTAM": -6.902,
     "MUN": 6.902,
     "NFO": -6.902,
-    "CRY": -0.931
+    "CRY": -0.931,
+    "SYDFC": -1.098,
+    "MACFC": 1.098
   },
-  "ftbXpCount": 28,
-  "updated_at": "2026-12-28T09:48:58.533681+00:00",
+  "ftbXpCount": 29,
+  "updated_at": "2026-12-28T09:59:30.730390+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910210_HDC_A_-6.5",
@@ -1143,6 +1145,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401892113": {
+      "eventId": "FTB_401892113",
+      "sport": "FTB",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 16:00",
+      "league": "澳超",
+      "homeKey": "SYDFC",
+      "awayKey": "MACFC",
+      "home": "悉尼FC",
+      "away": "麦克阿瑟FC",
+      "sh": 1,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1159,7 +1180,8 @@
     "FTB_401878736": true,
     "FTB_401885351": true,
     "FTB_401879195": true,
-    "FTB_401878735": true
+    "FTB_401878735": true,
+    "FTB_401892113": true
   },
   "ftbRatings": {
     "AVL": {
@@ -1271,6 +1293,14 @@
       "defense": -0.0072
     },
     "ARS": {
+      "off": -0.0072,
+      "defense": -0.0196
+    },
+    "SYDFC": {
+      "off": -0.0196,
+      "defense": -0.0072
+    },
+    "MACFC": {
       "off": -0.0072,
       "defense": -0.0196
     }
