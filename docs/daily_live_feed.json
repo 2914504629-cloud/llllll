@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-28T15:26:07.877225+00:00",
-  "beijing_time": "2026-12-28 23:26:07",
+  "updated_at": "2026-12-28T15:46:22.420706+00:00",
+  "beijing_time": "2026-12-28 23:46:22",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -1307,8 +1307,8 @@
       "awayKey": "BRAGAPT",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-28T23:26:07+08:00",
-      "expiresAt": "2026-12-29T00:26:07+08:00",
+      "fetchedAt": "2026-12-28T23:46:22+08:00",
+      "expiresAt": "2026-12-29T00:46:22+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1449,7 +1449,7 @@
           },
           "eventId": "FTB_401885354"
         },
-        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 02:00\",\"周一002\",\"MARPT\",\"BRAGAPT\",\"2026-12-28T23:26:07+08:00\",\"2026-12-29T00:26:07+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],5.72,3.7,1.44,1,[2.32,2.96,2.7],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 02:00\",\"周一002\",\"MARPT\",\"BRAGAPT\",\"2026-12-28T23:46:22+08:00\",\"2026-12-29T00:46:22+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],5.72,3.7,1.44,1,[2.32,2.96,2.7],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1536,8 +1536,8 @@
       "awayKey": "AROU",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-28T23:26:07+08:00",
-      "expiresAt": "2026-12-29T00:26:07+08:00",
+      "fetchedAt": "2026-12-28T23:46:22+08:00",
+      "expiresAt": "2026-12-29T00:46:22+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1678,7 +1678,7 @@
           },
           "eventId": "FTB_401885355"
         },
-        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 02:45\",\"周一003\",\"GILV\",\"AROU\",\"2026-12-28T23:26:07+08:00\",\"2026-12-29T00:26:07+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.97,2.77,3.7,-1,[4.4,3.5,1.6],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 02:45\",\"周一003\",\"GILV\",\"AROU\",\"2026-12-28T23:46:22+08:00\",\"2026-12-29T00:46:22+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.97,2.77,3.7,-1,[4.4,3.5,1.6],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1765,8 +1765,8 @@
       "awayKey": "NACPT",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-28T23:26:07+08:00",
-      "expiresAt": "2026-12-29T00:26:07+08:00",
+      "fetchedAt": "2026-12-28T23:46:22+08:00",
+      "expiresAt": "2026-12-29T00:46:22+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1809,8 +1809,8 @@
           ],
           "ref": {
             "had": [
-              1.1,
-              10,
+              1.1111,
+              9.5,
               19
             ]
           },
@@ -1904,7 +1904,7 @@
           },
           "eventId": "FTB_401885352"
         },
-        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 04:45\",\"周一004\",\"FCPORTO\",\"NACPT\",\"2026-12-28T23:26:07+08:00\",\"2026-12-29T00:26:07+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HHAD\"],[\"HHAD\"],[],true,null,[],0,0,0,-2,[1.87,3.35,3.27],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 04:45\",\"周一004\",\"FCPORTO\",\"NACPT\",\"2026-12-28T23:46:22+08:00\",\"2026-12-29T00:46:22+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HHAD\"],[\"HHAD\"],[],true,null,[],0,0,0,-2,[1.87,3.35,3.27],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1991,8 +1991,8 @@
       "awayKey": "WELPH",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T16:33:00+08:00",
-      "fetchedAt": "2026-12-28T23:26:07+08:00",
-      "expiresAt": "2026-12-29T00:26:07+08:00",
+      "fetchedAt": "2026-12-28T23:46:22+08:00",
+      "expiresAt": "2026-12-29T00:46:22+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2133,7 +2133,7 @@
           },
           "eventId": "FTB_401892112"
         },
-        "stamp": "[\"FTB\",\"2026-12-29\",\"2026-12-29\",\"12-29 16:45\",\"周二001\",\"MELVIC\",\"WELPH\",\"2026-12-28T23:26:07+08:00\",\"2026-12-29T00:26:07+08:00\",\"2026-12-29T16:33:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.01,3.3,2.95,-1,[4.17,3.8,1.57],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-29\",\"2026-12-29\",\"12-29 16:45\",\"周二001\",\"MELVIC\",\"WELPH\",\"2026-12-28T23:46:22+08:00\",\"2026-12-29T00:46:22+08:00\",\"2026-12-29T16:33:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.01,3.3,2.95,-1,[4.17,3.8,1.57],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -2186,8 +2186,8 @@
       "awayKey": "路德维希堡",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-28T23:26:07+08:00",
-      "expiresAt": "2026-12-29T00:26:07+08:00",
+      "fetchedAt": "2026-12-28T23:46:22+08:00",
+      "expiresAt": "2026-12-29T00:46:22+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -2263,7 +2263,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 03:00\",\"周一301\",\"拜仁\",\"路德维希堡\",\"2026-12-28T23:26:07+08:00\",\"2026-12-29T00:26:07+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",null,null,[\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],0,0,-13.5,1.7,1.7,165.5,1.7,1.7,{\"11\":14,\"12\":19,\"13\":27,\"14\":50,\"15\":90,\"16\":130,\"01\":7.7,\"02\":4.8,\"03\":4,\"04\":4.4,\"05\":5.3,\"06\":3.45}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 03:00\",\"周一301\",\"拜仁\",\"路德维希堡\",\"2026-12-28T23:46:22+08:00\",\"2026-12-29T00:46:22+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",null,null,[\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],0,0,-13.5,1.7,1.7,165.5,1.7,1.7,{\"11\":14,\"12\":19,\"13\":27,\"14\":50,\"15\":90,\"16\":130,\"01\":7.7,\"02\":4.8,\"03\":4,\"04\":4.4,\"05\":5.3,\"06\":3.45}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -2309,8 +2309,8 @@
       "awayKey": "NOP",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-28T23:26:07+08:00",
-      "expiresAt": "2026-12-29T00:26:07+08:00",
+      "fetchedAt": "2026-12-28T23:46:22+08:00",
+      "expiresAt": "2026-12-29T00:46:22+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -2462,7 +2462,7 @@
           },
           "eventId": "NBA_401910207"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 08:30\",\"周一302\",\"TOR\",\"NOP\",\"2026-12-28T23:26:07+08:00\",\"2026-12-29T00:26:07+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.06,1.44,-3.5,1.65,1.75,223.5,1.7,1.7,{\"11\":5.9,\"12\":6.2,\"13\":12,\"14\":17,\"15\":26,\"16\":28,\"01\":4.3,\"02\":4.1,\"03\":5.7,\"04\":7.9,\"05\":11,\"06\":13}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 08:30\",\"周一302\",\"TOR\",\"NOP\",\"2026-12-28T23:46:22+08:00\",\"2026-12-29T00:46:22+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.06,1.44,-3.5,1.65,1.75,223.5,1.7,1.7,{\"11\":5.9,\"12\":6.2,\"13\":12,\"14\":17,\"15\":26,\"16\":28,\"01\":4.3,\"02\":4.1,\"03\":5.7,\"04\":7.9,\"05\":11,\"06\":13}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -2508,8 +2508,8 @@
       "awayKey": "CLE",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-28T23:26:07+08:00",
-      "expiresAt": "2026-12-29T00:26:07+08:00",
+      "fetchedAt": "2026-12-28T23:46:22+08:00",
+      "expiresAt": "2026-12-29T00:46:22+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -2661,7 +2661,7 @@
           },
           "eventId": "NBA_401910208"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 09:00\",\"周一303\",\"BOS\",\"CLE\",\"2026-12-28T23:26:07+08:00\",\"2026-12-29T00:26:07+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.5,1.12,-9.5,1.65,1.75,225.5,1.66,1.74,{\"11\":8.6,\"12\":9,\"13\":16,\"14\":23,\"15\":40,\"16\":44,\"01\":6,\"02\":3.75,\"03\":4.2,\"04\":5.85,\"05\":8.1,\"06\":6.8}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 09:00\",\"周一303\",\"BOS\",\"CLE\",\"2026-12-28T23:46:22+08:00\",\"2026-12-29T00:46:22+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.5,1.12,-9.5,1.65,1.75,225.5,1.66,1.74,{\"11\":8.6,\"12\":9,\"13\":16,\"14\":23,\"15\":40,\"16\":44,\"01\":6,\"02\":3.75,\"03\":4.2,\"04\":5.85,\"05\":8.1,\"06\":6.8}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -2707,8 +2707,8 @@
       "awayKey": "GSW",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-28T23:26:07+08:00",
-      "expiresAt": "2026-12-29T00:26:07+08:00",
+      "fetchedAt": "2026-12-28T23:46:22+08:00",
+      "expiresAt": "2026-12-29T00:46:22+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -2860,7 +2860,7 @@
           },
           "eventId": "NBA_401910209"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 10:00\",\"周一304\",\"PHX\",\"GSW\",\"2026-12-28T23:26:07+08:00\",\"2026-12-29T00:26:07+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.95,1.08,-9.5,1.7,1.7,219.5,1.7,1.7,{\"11\":8,\"12\":8.6,\"13\":16,\"14\":25,\"15\":40,\"16\":44,\"01\":5.35,\"02\":3.65,\"03\":4.6,\"04\":6.2,\"05\":8.3,\"06\":7}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 10:00\",\"周一304\",\"PHX\",\"GSW\",\"2026-12-28T23:46:22+08:00\",\"2026-12-29T00:46:22+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.95,1.08,-9.5,1.7,1.7,219.5,1.7,1.7,{\"11\":8,\"12\":8.6,\"13\":16,\"14\":25,\"15\":40,\"16\":44,\"01\":5.35,\"02\":3.65,\"03\":4.6,\"04\":6.2,\"05\":8.3,\"06\":7}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -2906,8 +2906,8 @@
       "awayKey": "MIN",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T11:05:00+08:00",
-      "fetchedAt": "2026-12-28T23:26:07+08:00",
-      "expiresAt": "2026-12-29T00:26:07+08:00",
+      "fetchedAt": "2026-12-28T23:46:22+08:00",
+      "expiresAt": "2026-12-29T00:46:22+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -3059,7 +3059,7 @@
           },
           "eventId": "NBA_401910210"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 11:30\",\"周一305\",\"DEN\",\"MIN\",\"2026-12-28T23:26:07+08:00\",\"2026-12-29T00:26:07+08:00\",\"2026-12-29T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,231.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":12,\"14\":19,\"15\":34,\"16\":40,\"01\":4,\"02\":3.95,\"03\":6,\"04\":8.75,\"05\":11,\"06\":12}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 11:30\",\"周一305\",\"DEN\",\"MIN\",\"2026-12-28T23:46:22+08:00\",\"2026-12-29T00:46:22+08:00\",\"2026-12-29T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,231.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":12,\"14\":19,\"15\":34,\"16\":40,\"01\":4,\"02\":3.95,\"03\":6,\"04\":8.75,\"05\":11,\"06\":12}]",
         "score": [
           114,
           118
@@ -3072,6 +3072,216 @@
     }
   ],
   "latestIntel": [
+    {
+      "id": "news_50860930",
+      "time": "2026-12-28 23:43",
+      "sport": "basketball",
+      "category": "news",
+      "title": "Anthony Davis trade guide: 76ers, Warriors, Hawks, Blazers, Raptors proposals",
+      "summary": "An Anthony Davis deal seems like a matter of when, not if. We have every angle covered, including five blockbusters the Wizards could consider.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50900895",
+      "time": "2026-12-28 23:42",
+      "sport": "football",
+      "category": "news",
+      "title": "Real Madrid's Vinícius Júnior to join Barcelona? Why story isn't all it seems",
+      "summary": "One sensational transfer story in the Catalan press appears to claim that Vinicius Junior has been offered to Real Madrid's bitter rivals, Barcelona. Surely it'",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545887_2026-12-28T15:34Z",
+      "time": "2026-12-28 23:34",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "CJ McCollum · Out",
+      "summary": "Atlanta recalled McCollum (calf) from the G League's College Park Skyhawks on Sunday.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64929_2026-12-28T15:30Z",
+      "time": "2026-12-28 23:30",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Baba Miller · Day-To-Day",
+      "summary": "Miller (foot) has been ruled out for Sunday's game against the 76ers, Tomer Azarly of ClutchPoints.com reports.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64928_2026-12-28T15:28Z",
+      "time": "2026-12-28 23:28",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Pascal Siakam · Day-To-Day",
+      "summary": "Siakam (personal) has been ruled out for Sunday's game at Denver.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64927_2026-12-28T15:28Z",
+      "time": "2026-12-28 23:28",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Aaron Nesmith · Day-To-Day",
+      "summary": "Nesmith (ankle) has been ruled out for Sunday's game against the Nuggets.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64923_2026-12-28T15:28Z",
+      "time": "2026-12-28 23:28",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Johnny Furphy · Day-To-Day",
+      "summary": "Furphy (knee) is out for Sunday's game against the Nuggets, Jeremiah Johnson of FanDuel Sports Network Indiana reports.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64925_2026-12-28T15:28Z",
+      "time": "2026-12-28 23:28",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Brandon Ingram · Day-To-Day",
+      "summary": "Ingram (heel injury management) has been ruled out for Sunday's game against the 76ers.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64924_2026-12-28T15:28Z",
+      "time": "2026-12-28 23:28",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Darius Garland · Day-To-Day",
+      "summary": "Garland (ankle) has been ruled out for Sunday's game against Philadelphia.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64926_2026-12-28T15:28Z",
+      "time": "2026-12-28 23:28",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "LeBron James · Day-To-Day",
+      "summary": "James (back) has been ruled out for Sunday's game against the Clippers.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64920_2026-12-28T15:27Z",
+      "time": "2026-12-28 23:27",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Corey Kispert · Day-To-Day",
+      "summary": "Kispert (personal) has been ruled out for Sunday's game against the Spurs.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64919_2026-12-28T15:27Z",
+      "time": "2026-12-28 23:27",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Luka Doncic · Day-To-Day",
+      "summary": "Doncic (quadriceps) has been ruled out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64922_2026-12-28T15:27Z",
+      "time": "2026-12-28 23:27",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Victor Wembanyama · Day-To-Day",
+      "summary": "Wembanyama (ankle) has been ruled out for Sunday's game against the Hawks, Matt Guzman of SI.com reports.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64921_2026-12-28T15:27Z",
+      "time": "2026-12-28 23:27",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Jordan McLaughlin · Day-To-Day",
+      "summary": "McLaughlin (illness) has been ruled out for Sunday's game against Atlanta.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64918_2026-12-28T15:26Z",
+      "time": "2026-12-28 23:26",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Tolu Smith · Day-To-Day",
+      "summary": "Smith (knee) has been ruled out for Sunday's game against Portland.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64917_2026-12-28T15:26Z",
+      "time": "2026-12-28 23:26",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "John Collins · Day-To-Day",
+      "summary": "Collins (ankle) has been ruled out for Sunday's game against the Trail Blazers.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64916_2026-12-28T15:25Z",
+      "time": "2026-12-28 23:25",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Robert Williams III · Day-To-Day",
+      "summary": "Williams (rest) has been ruled out for Sunday's game against Detroit.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64915_2026-12-28T15:25Z",
+      "time": "2026-12-28 23:25",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Leaky Black · Day-To-Day",
+      "summary": "Black (ankle) won't play in Sunday's game against the Jazz.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545884_2026-12-28T15:24Z",
+      "time": "2026-12-28 23:24",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Mouhamed Gueye · Out",
+      "summary": "Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Sunday.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64913_2026-12-28T15:24Z",
+      "time": "2026-12-28 23:24",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Donte DiVincenzo · Day-To-Day",
+      "summary": "DiVincenzo (Achilles) has been ruled out for Sunday's game against the Warriors.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64914_2026-12-28T15:24Z",
+      "time": "2026-12-28 23:24",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Jusuf Nurkic · Day-To-Day",
+      "summary": "Nurkic (foot) has been ruled out for Sunday's game against the Kings.",
+      "source": "ESPN",
+      "unread": true
+    },
     {
       "id": "inj_-64912_2026-12-28T15:23Z",
       "time": "2026-12-28 23:23",
@@ -3089,6 +3299,56 @@
       "category": "injury",
       "title": "Jaylen Clark · Day-To-Day",
       "summary": "Clark (hamstring) has been ruled out for Sunday's game against the Warriors.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64910_2026-12-28T15:22Z",
+      "time": "2026-12-28 23:22",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Rui Hachimura · Day-To-Day",
+      "summary": "Hachimura (illness) is out for Sunday's game against the Pacers, Vic Lombardi of Altitude Sports reports.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64909_2026-12-28T15:20Z",
+      "time": "2026-12-28 23:20",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Ousmane Dieng · Day-To-Day",
+      "summary": "Dieng (finger) won't play in Sunday's game against the Magic.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64908_2026-12-28T15:18Z",
+      "time": "2026-12-28 23:18",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Coby White · Day-To-Day",
+      "summary": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64907_2026-12-28T15:18Z",
+      "time": "2026-12-28 23:18",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Naz Reid · Day-To-Day",
+      "summary": "Reid (knee) has been ruled out for Sunday's game against the Heat.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-64906_2026-12-28T15:18Z",
+      "time": "2026-12-28 23:18",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Kyshawn George · Day-To-Day",
+      "summary": "George (groin) has been ruled out for Sunday's game at Cleveland.",
       "source": "ESPN",
       "unread": true
     },
@@ -3119,16 +3379,6 @@
       "category": "news",
       "title": "VAR review: Why Havertz goal vs. Palace was hard to rule out",
       "summary": "Kai Havertz' opening goal in Arsenal's 1-1 draw with Crystal Palace was controversial, but it was hard for VAR to intervene.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50860930",
-      "time": "2026-12-28 20:33",
-      "sport": "basketball",
-      "category": "news",
-      "title": "Anthony Davis trade guide: 76ers, Warriors, Hawks, Blazers, Raptors proposals",
-      "summary": "An Anthony Davis deal seems like a matter of when, not if. We have every angle covered, including five blockbusters the Wizards could consider.",
       "source": "ESPN",
       "unread": true
     },
@@ -3393,32 +3643,12 @@
       "unread": true
     },
     {
-      "id": "inj_545798_2026-12-28T00:17Z",
-      "time": "2026-12-28 08:17",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Baba Miller · Out",
-      "summary": "Miller (foot) has been ruled out for Sunday's game against the 76ers, Tomer Azarly of ClutchPoints.com reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_545796_2026-12-28T00:10Z",
       "time": "2026-12-28 08:10",
       "sport": "basketball",
       "category": "injury",
       "title": "Cameron Carr · Out",
       "summary": "Carr (hip) is out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545795_2026-12-28T00:10Z",
-      "time": "2026-12-28 08:10",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Luka Doncic · Out",
-      "summary": "Doncic (quadriceps) has been ruled out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports.",
       "source": "ESPN",
       "unread": true
     },
@@ -3439,26 +3669,6 @@
       "category": "score",
       "title": "老鹰 96:132 马刺",
       "summary": "NBA · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545792_2026-12-27T23:52Z",
-      "time": "2026-12-28 07:52",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Johnny Furphy · Out",
-      "summary": "Furphy (knee) is out for Sunday's game against the Nuggets, Jeremiah Johnson of FanDuel Sports Network Indiana reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545789_2026-12-27T23:24Z",
-      "time": "2026-12-28 07:24",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Rui Hachimura · Out",
-      "summary": "Hachimura (illness) is out for Sunday's game against the Pacers, Vic Lombardi of Altitude Sports reports.",
       "source": "ESPN",
       "unread": true
     },
@@ -3543,16 +3753,6 @@
       "unread": true
     },
     {
-      "id": "inj_545775_2026-12-27T22:20Z",
-      "time": "2026-12-28 06:20",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Tolu Smith · Out",
-      "summary": "Smith (knee) has been ruled out for Sunday's game against Portland.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_545767_2026-12-27T21:23Z",
       "time": "2026-12-28 05:23",
       "sport": "basketball",
@@ -3573,32 +3773,12 @@
       "unread": true
     },
     {
-      "id": "inj_545765_2026-12-27T21:20Z",
-      "time": "2026-12-28 05:20",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Brandon Ingram · Out",
-      "summary": "Ingram (heel injury management) has been ruled out for Sunday's game against the 76ers.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_545764_2026-12-27T21:19Z",
       "time": "2026-12-28 05:19",
       "sport": "basketball",
       "category": "injury",
       "title": "Trayce Jackson-Davis · Out",
       "summary": "Jackson-Davis (ankle) has been ruled out for Monday's game against New Orleans, Vivek Jacob of the Raptors' official site reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545763_2026-12-27T21:18Z",
-      "time": "2026-12-28 05:18",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Darius Garland · Out",
-      "summary": "Garland (ankle) has been ruled out for Sunday's game against Philadelphia.",
       "source": "ESPN",
       "unread": true
     },
@@ -3623,62 +3803,12 @@
       "unread": true
     },
     {
-      "id": "inj_545758_2026-12-27T21:05Z",
-      "time": "2026-12-28 05:05",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "LeBron James · Out",
-      "summary": "James (back) has been ruled out for Sunday's game against the Clippers.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545757_2026-12-27T20:52Z",
-      "time": "2026-12-28 04:52",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Jordan McLaughlin · Out",
-      "summary": "McLaughlin (illness) has been ruled out for Sunday's game against Atlanta.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "score_NBA_401910195_post_119_102",
       "time": "2026-12-28 04:30",
       "sport": "basketball",
       "category": "score",
       "title": "雷霆 119:102 火箭",
       "summary": "NBA · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545753_2026-12-27T20:17Z",
-      "time": "2026-12-28 04:17",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Aaron Nesmith · Out",
-      "summary": "Nesmith (ankle) has been ruled out for Sunday's game against the Nuggets.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545746_2026-12-27T20:09Z",
-      "time": "2026-12-28 04:09",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Pascal Siakam · Out",
-      "summary": "Siakam (personal) has been ruled out for Sunday's game at Denver.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545745_2026-12-27T19:05Z",
-      "time": "2026-12-28 03:05",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Corey Kispert · Out",
-      "summary": "Kispert (personal) has been ruled out for Sunday's game against the Spurs.",
       "source": "ESPN",
       "unread": true
     },
@@ -3713,52 +3843,12 @@
       "unread": true
     },
     {
-      "id": "inj_545738_2026-12-27T18:36Z",
-      "time": "2026-12-28 02:36",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "John Collins · Out",
-      "summary": "Collins (ankle) has been ruled out for Sunday's game against the Trail Blazers.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_545737_2026-12-27T18:33Z",
       "time": "2026-12-28 02:33",
       "sport": "basketball",
       "category": "injury",
       "title": "Jalen Duren · Out",
       "summary": "Duren (hamstring) has been ruled out for Sunday's game against Portland.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545736_2026-12-27T18:25Z",
-      "time": "2026-12-28 02:25",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Robert Williams III · Out",
-      "summary": "Williams (rest) has been ruled out for Sunday's game against Detroit.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545734_2026-12-27T18:21Z",
-      "time": "2026-12-28 02:21",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Victor Wembanyama · Out",
-      "summary": "Wembanyama (ankle) has been ruled out for Sunday's game against the Hawks, Matt Guzman of SI.com reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545732_2026-12-27T18:11Z",
-      "time": "2026-12-28 02:11",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Naz Reid · Out",
-      "summary": "Reid (knee) has been ruled out for Sunday's game against the Heat.",
       "source": "ESPN",
       "unread": true
     },
@@ -3773,32 +3863,12 @@
       "unread": true
     },
     {
-      "id": "inj_545730_2026-12-27T18:06Z",
-      "time": "2026-12-28 02:06",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Jusuf Nurkic · Out",
-      "summary": "Nurkic (foot) has been ruled out for Sunday's game against the Kings.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_545729_2026-12-27T17:43Z",
       "time": "2026-12-28 01:43",
       "sport": "basketball",
       "category": "injury",
       "title": "Tristan Vukcevic · Out",
       "summary": "Vukcevic (hip) has been ruled out for Sunday's game at Cleveland.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545727_2026-12-27T17:40Z",
-      "time": "2026-12-28 01:40",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Kyshawn George · Out",
-      "summary": "George (groin) has been ruled out for Sunday's game at Cleveland.",
       "source": "ESPN",
       "unread": true
     },
@@ -3899,76 +3969,6 @@
       "category": "score",
       "title": "太阳 109:117 独行侠",
       "summary": "NBA · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "score_NBA_401910191_post_84_94",
-      "time": "2026-12-27 08:00",
-      "sport": "basketball",
-      "category": "score",
-      "title": "猛龙 84:94 魔术",
-      "summary": "NBA · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50887469",
-      "time": "2026-12-27 07:59",
-      "sport": "football",
-      "category": "news",
-      "title": "Fjørtoft: It would be a risk for Vinícius Júnior to go to Arsenal",
-      "summary": "Jan Åge Fjørtoft expresses his worries regarding Vinícius Júnior to Arsenal transfer rumours.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "score_NBA_401910190_post_110_113",
-      "time": "2026-12-27 07:00",
-      "sport": "basketball",
-      "category": "score",
-      "title": "鹈鹕 110:113 篮网",
-      "summary": "NBA · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "score_NBA_401910189_post_118_114",
-      "time": "2026-12-27 06:00",
-      "sport": "basketball",
-      "category": "score",
-      "title": "步行者 118:114 爵士",
-      "summary": "NBA · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "score_NBA_401910188_post_111_107",
-      "time": "2026-12-27 04:30",
-      "sport": "basketball",
-      "category": "score",
-      "title": "黄蜂 111:107 老鹰",
-      "summary": "NBA · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50882927",
-      "time": "2026-12-27 04:28",
-      "sport": "football",
-      "category": "news",
-      "title": "Transfer rumors, news: Liverpool, Man Utd, Barça monitoring Arsenal's Ben White",
-      "summary": "The biggest clubs in England, Spain and Germany are monitoring Arsenal defender Ben White. Transfer Talk has the latest.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "score_FTB_401878732_post_2_1",
-      "time": "2026-12-27 04:00",
-      "sport": "football",
-      "category": "score",
-      "title": "纽卡斯尔 1:2 曼城",
-      "summary": "英超 · 完场",
       "source": "ESPN",
       "unread": true
     }
@@ -5051,10 +5051,10 @@
       "away": "葡国民",
       "sh": 0,
       "sa": 0,
-      "spDraw": 10.0,
+      "spDraw": 9.5,
       "phase": "pre",
       "completed": false,
-      "spHome": 1.1,
+      "spHome": 1.1111,
       "spAway": 19.0,
       "sharpTotLine": 3.5,
       "sharpHdcLine": 0
