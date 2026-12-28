@@ -1,5 +1,5 @@
 {
-  "xpCount": 38,
+  "xpCount": 40,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -23,7 +23,9 @@
     "NBA_401910202": true,
     "NBA_401910201": true,
     "NBA_401910203": true,
-    "NBA_401910204": true
+    "NBA_401910204": true,
+    "NBA_401910205": true,
+    "NBA_401910206": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -129,15 +131,17 @@
     "grade_C_NBA_401910197_HILO_U_224.5": "2026-12-28 09:48:02",
     "inj_545820_2026-12-28T02:15Z": "2026-12-28 10:28:54",
     "inj_545823_2026-12-28T03:12Z": "2026-12-28 11:29:58",
-    "news_50897619": "2026-12-28 11:40:12"
+    "news_50897619": "2026-12-28 11:40:12",
+    "grade_C_NBA_401910205_HDC_H_10.5": "2026-12-28 12:31:11",
+    "grade_C_NBA_401910206_HILO_U_225.5": "2026-12-28 12:31:11"
   },
   "teamEloOffsets": {
     "NYK": 0.543,
     "SAS": 8.738,
     "BOS": 2.27,
     "MIA": -11.266,
-    "LAL": -2.27,
-    "PHI": 2.27,
+    "LAL": 4.598,
+    "PHI": 11.402,
     "MIN": -13.244,
     "OKC": 15.61,
     "GSW": 0.244,
@@ -156,8 +160,8 @@
     "DET": 15.644,
     "DAL": 6.744,
     "PHX": -6.744,
-    "LAC": -3.24,
-    "MEM": 3.24,
+    "LAC": -12.372,
+    "MEM": -3.628,
     "HOU": -9.11,
     "CLE": 6.896,
     "MIL": -6.593,
@@ -194,7 +198,7 @@
     "CRY": -0.931
   },
   "ftbXpCount": 28,
-  "updated_at": "2026-12-28T04:21:02.264012+00:00",
+  "updated_at": "2026-12-28T04:31:11.772486+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910205_HDC_H_10.5",
@@ -215,7 +219,7 @@
       "line": 10.5,
       "ruleKind": "BKT_HDC",
       "margin": "",
-      "status": "pending",
+      "status": "won",
       "sp": 1.7,
       "market": "HDC_H",
       "projection": [
@@ -224,7 +228,12 @@
       ],
       "predProb": 0.61919,
       "evAtLock": 0.05262,
-      "shopWords": "周日325 让分 让分主胜 (主+10.5)"
+      "shopWords": "周日325 让分 让分主胜 (主+10.5)",
+      "settledDate": "2026-12-28 12:31:11",
+      "finalScore": "119:117",
+      "reflectionTitle": "正向命中验证",
+      "reflectionText": "正向命中验证，完场 119:117，按赛前盘口 +10.5 核分。保持平注，单场结果无法验证长期胜率。",
+      "evolutionApplied": "独立经验库已核对"
     },
     {
       "id": "C_NBA_401910206_HILO_U_225.5",
@@ -245,7 +254,7 @@
       "line": 225.5,
       "ruleKind": "BKT_TOT",
       "margin": "",
-      "status": "pending",
+      "status": "won",
       "sp": 1.74,
       "market": "HILO_U",
       "projection": [
@@ -254,7 +263,12 @@
       ],
       "predProb": 0.60322,
       "evAtLock": 0.0496,
-      "shopWords": "周日326 大小分 小分 (<225.5)"
+      "shopWords": "周日326 大小分 小分 (<225.5)",
+      "settledDate": "2026-12-28 12:31:11",
+      "finalScore": "98:110",
+      "reflectionTitle": "正向命中验证",
+      "reflectionText": "正向命中验证，完场 98:110，按赛前盘口 +225.5 核分。保持平注，单场结果无法验证长期胜率。",
+      "evolutionApplied": "独立经验库已核对"
     },
     {
       "id": "C_NBA_401910197_HILO_U_224.5",
@@ -1053,6 +1067,46 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910205": {
+      "eventId": "NBA_401910205",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 10:00",
+      "league": "NBA",
+      "homeKey": "LAC",
+      "awayKey": "PHI",
+      "home": "快船",
+      "away": "76人",
+      "sh": 117,
+      "sa": 119,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "NBA_401910206": {
+      "eventId": "NBA_401910206",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 10:00",
+      "league": "NBA",
+      "homeKey": "LAL",
+      "awayKey": "MEM",
+      "home": "湖人",
+      "away": "灰熊",
+      "sh": 110,
+      "sa": 98,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1198,9 +1252,9 @@
     },
     "bkt_hdc": {
       "name": "篮彩让分",
-      "sampleN": 0,
-      "predAvg": 0.0,
-      "actualHit": 0.0,
+      "sampleN": 1,
+      "predAvg": 0.61919,
+      "actualHit": 1.0,
       "streakLoss": 0,
       "currentGate": 0.045,
       "confMult": 1.0,
@@ -1285,12 +1339,12 @@
       "defense": 0.12
     },
     "LAC": {
-      "off": -0.196,
-      "defense": 0.14
+      "off": -0.0682,
+      "defense": 0.4144
     },
     "MEM": {
-      "off": 0.14,
-      "defense": -0.196
+      "off": -0.4256,
+      "defense": -0.3482
     },
     "HOU": {
       "off": -0.48,
@@ -1335,6 +1389,14 @@
     "MIN": {
       "off": -0.32,
       "defense": -0.36
+    },
+    "PHI": {
+      "off": 0.2744,
+      "defense": 0.1278
+    },
+    "LAL": {
+      "off": -0.1522,
+      "defense": -0.5656
     }
   },
   "leagueForm": {
