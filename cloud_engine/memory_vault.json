@@ -1,5 +1,5 @@
 {
-  "xpCount": 31,
+  "xpCount": 32,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -16,7 +16,8 @@
     "NBA_401910194": true,
     "NBA_401910195": true,
     "NBA_401910196": true,
-    "NBA_401910199": true
+    "NBA_401910199": true,
+    "NBA_401910200": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -117,7 +118,8 @@
     "inj_-64893_2026-12-28T00:32Z": "2026-12-28 08:46:43",
     "inj_545805_2026-12-28T00:37Z": "2026-12-28 08:56:58",
     "inj_545803_2026-12-28T00:34Z": "2026-12-28 08:56:58",
-    "inj_545810_2026-12-28T01:02Z": "2026-12-28 09:17:16"
+    "inj_545810_2026-12-28T01:02Z": "2026-12-28 09:17:16",
+    "inj_545812_2026-12-28T01:14Z": "2026-12-28 09:37:58"
   },
   "teamEloOffsets": {
     "NYK": -6.5,
@@ -134,7 +136,7 @@
     "POR": -6.744,
     "ATL": -9.256,
     "CHA": 9.256,
-    "UTA": -9.256,
+    "UTA": 0.207,
     "IND": 9.256,
     "BKN": 6.744,
     "NOP": -6.744,
@@ -148,7 +150,8 @@
     "MEM": 3.24,
     "HOU": -9.11,
     "CLE": 6.896,
-    "MIL": -6.593
+    "MIL": -6.593,
+    "SAC": -9.463
   },
   "ftbEloOffsets": {
     "LIV": 9.992,
@@ -181,7 +184,7 @@
     "CRY": -0.931
   },
   "ftbXpCount": 28,
-  "updated_at": "2026-12-28T01:27:58.341189+00:00",
+  "updated_at": "2026-12-28T01:37:58.160427+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910205_HDC_H_10.5",
@@ -895,6 +898,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910200": {
+      "eventId": "NBA_401910200",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 07:00",
+      "league": "NBA",
+      "homeKey": "SAC",
+      "awayKey": "UTA",
+      "home": "国王",
+      "away": "爵士",
+      "sh": 117,
+      "sa": 122,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1087,8 +1110,8 @@
       "defense": -0.28
     },
     "UTA": {
-      "off": 0.0,
-      "defense": 0.24
+      "off": 0.4,
+      "defense": 0.3504
     },
     "IND": {
       "off": 0.24,
@@ -1149,6 +1172,10 @@
     "MIL": {
       "off": -0.7616,
       "defense": -0.008
+    },
+    "SAC": {
+      "off": 0.1104,
+      "defense": 0.4
     }
   },
   "leagueForm": {

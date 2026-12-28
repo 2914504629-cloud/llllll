@@ -88,5 +88,15 @@
     "sh": 113,
     "sport": "BKT",
     "time": "12-28 07:00"
+  },
+  "NBA_401910200": {
+    "awayKey": "UTA",
+    "homeKey": "SAC",
+    "league": "NBA",
+    "matchYmd": "2026-12-28",
+    "sa": 122,
+    "sh": 117,
+    "sport": "BKT",
+    "time": "12-28 07:00"
   }
 }
