@@ -39,6 +39,16 @@
     "sport": "FTB",
     "time": "12-27 23:30"
   },
+  "FTB_401885354": {
+    "awayKey": "BRAGAPT",
+    "homeKey": "MARPT",
+    "league": "葡超",
+    "matchYmd": "2026-12-29",
+    "sa": 2,
+    "sh": 0,
+    "sport": "FTB",
+    "time": "12-29 02:00"
+  },
   "FTB_401892113": {
     "awayKey": "MACFC",
     "homeKey": "SYDFC",

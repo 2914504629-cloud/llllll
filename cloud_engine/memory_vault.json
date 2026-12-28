@@ -240,10 +240,12 @@
     "NFO": -6.902,
     "CRY": -0.931,
     "SYDFC": -1.098,
-    "MACFC": 1.098
+    "MACFC": 1.098,
+    "MARPT": -9.098,
+    "BRAGAPT": 9.098
   },
-  "ftbXpCount": 29,
-  "updated_at": "2026-12-28T19:31:17.290829+00:00",
+  "ftbXpCount": 30,
+  "updated_at": "2026-12-28T19:51:46.810067+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910208_HILO_U_227.5",
@@ -1231,6 +1233,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401885354": {
+      "eventId": "FTB_401885354",
+      "sport": "FTB",
+      "matchYmd": "2026-12-29",
+      "time": "12-29 02:00",
+      "league": "葡超",
+      "homeKey": "MARPT",
+      "awayKey": "BRAGAPT",
+      "home": "马里迪莫",
+      "away": "布拉加",
+      "sh": 0,
+      "sa": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1248,7 +1269,8 @@
     "FTB_401885351": true,
     "FTB_401879195": true,
     "FTB_401878735": true,
-    "FTB_401892113": true
+    "FTB_401892113": true,
+    "FTB_401885354": true
   },
   "ftbRatings": {
     "AVL": {
@@ -1370,6 +1392,14 @@
     "MACFC": {
       "off": -0.0072,
       "defense": -0.0196
+    },
+    "MARPT": {
+      "off": -0.0596,
+      "defense": 0.0328
+    },
+    "BRAGAPT": {
+      "off": 0.0328,
+      "defense": -0.0596
     }
   },
   "dynamicGates": {
