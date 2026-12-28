@@ -1,5 +1,5 @@
 {
-  "xpCount": 35,
+  "xpCount": 36,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -20,7 +20,8 @@
     "NBA_401910200": true,
     "NBA_401910197": true,
     "NBA_401910198": true,
-    "NBA_401910202": true
+    "NBA_401910202": true,
+    "NBA_401910201": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -138,7 +139,7 @@
     "GSW": -6.5,
     "DEN": 6.5,
     "WAS": -0.152,
-    "POR": -6.744,
+    "POR": -13.132,
     "ATL": -11.494,
     "CHA": 18.252,
     "UTA": 0.207,
@@ -148,7 +149,7 @@
     "ORL": 13.337,
     "TOR": -6.744,
     "CHI": -9.256,
-    "DET": 9.256,
+    "DET": 15.644,
     "DAL": 6.744,
     "PHX": -6.744,
     "LAC": -3.24,
@@ -189,7 +190,7 @@
     "CRY": -0.931
   },
   "ftbXpCount": 28,
-  "updated_at": "2026-12-28T02:28:54.630572+00:00",
+  "updated_at": "2026-12-28T02:49:18.029663+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910205_HDC_H_10.5",
@@ -988,6 +989,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910201": {
+      "eventId": "NBA_401910201",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 08:00",
+      "league": "NBA",
+      "homeKey": "DET",
+      "awayKey": "POR",
+      "home": "活塞",
+      "away": "开拓者",
+      "sh": 104,
+      "sa": 97,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1168,8 +1189,8 @@
       "defense": 0.3984
     },
     "POR": {
-      "off": 0.04,
-      "defense": 0.36
+      "off": -0.5488,
+      "defense": -0.0592
     },
     "ATL": {
       "off": -0.5001,
@@ -1208,8 +1229,8 @@
       "defense": 0.12
     },
     "DET": {
-      "off": 0.12,
-      "defense": -0.32
+      "off": -0.2992,
+      "defense": -0.9088
     },
     "DAL": {
       "off": 0.12,
