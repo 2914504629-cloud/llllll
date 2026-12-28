@@ -1,5 +1,5 @@
 {
-  "xpCount": 34,
+  "xpCount": 35,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -19,7 +19,8 @@
     "NBA_401910199": true,
     "NBA_401910200": true,
     "NBA_401910197": true,
-    "NBA_401910198": true
+    "NBA_401910198": true,
+    "NBA_401910202": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -122,11 +123,12 @@
     "inj_545803_2026-12-28T00:34Z": "2026-12-28 08:56:58",
     "inj_545810_2026-12-28T01:02Z": "2026-12-28 09:17:16",
     "inj_545812_2026-12-28T01:14Z": "2026-12-28 09:37:58",
-    "grade_C_NBA_401910197_HILO_U_224.5": "2026-12-28 09:48:02"
+    "grade_C_NBA_401910197_HILO_U_224.5": "2026-12-28 09:48:02",
+    "inj_545820_2026-12-28T02:15Z": "2026-12-28 10:28:54"
   },
   "teamEloOffsets": {
     "NYK": 0.543,
-    "SAS": 6.5,
+    "SAS": 8.738,
     "BOS": 2.27,
     "MIA": -11.266,
     "LAL": -2.27,
@@ -137,7 +139,7 @@
     "DEN": 6.5,
     "WAS": -0.152,
     "POR": -6.744,
-    "ATL": -9.256,
+    "ATL": -11.494,
     "CHA": 18.252,
     "UTA": 0.207,
     "IND": 9.256,
@@ -187,7 +189,7 @@
     "CRY": -0.931
   },
   "ftbXpCount": 28,
-  "updated_at": "2026-12-28T02:08:31.526942+00:00",
+  "updated_at": "2026-12-28T02:28:54.630572+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910205_HDC_H_10.5",
@@ -966,6 +968,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910202": {
+      "eventId": "NBA_401910202",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 08:00",
+      "league": "NBA",
+      "homeKey": "SAS",
+      "awayKey": "ATL",
+      "home": "马刺",
+      "away": "老鹰",
+      "sh": 132,
+      "sa": 96,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1150,8 +1172,8 @@
       "defense": 0.36
     },
     "ATL": {
-      "off": -0.28,
-      "defense": -0.04
+      "off": -0.5001,
+      "defense": 0.2126
     },
     "CHA": {
       "off": 0.6416,
@@ -1232,6 +1254,10 @@
     "NYK": {
       "off": 0.0432,
       "defense": -0.2384
+    },
+    "SAS": {
+      "off": 0.2526,
+      "defense": -0.2201
     }
   },
   "leagueForm": {

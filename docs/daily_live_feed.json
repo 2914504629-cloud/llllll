@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-28T02:08:31.526942+00:00",
-  "beijing_time": "2026-12-28 10:08:31",
+  "updated_at": "2026-12-28T02:28:54.630572+00:00",
+  "beijing_time": "2026-12-28 10:28:54",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "no valid quotes",
@@ -1088,8 +1088,8 @@
       "awayKey": "MACFC",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T15:48:00+08:00",
-      "fetchedAt": "2026-12-28T10:08:31+08:00",
-      "expiresAt": "2026-12-28T11:08:31+08:00",
+      "fetchedAt": "2026-12-28T10:28:54+08:00",
+      "expiresAt": "2026-12-28T11:28:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1230,7 +1230,7 @@
           },
           "eventId": "FTB_401892113"
         },
-        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-28\",\"12-28 16:00\",\"周一001\",\"SYDFC\",\"MACFC\",\"2026-12-28T10:08:31+08:00\",\"2026-12-28T11:08:31+08:00\",\"2026-12-28T15:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.67,3.53,3.88,-1,[3.11,3.4,1.91],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-28\",\"12-28 16:00\",\"周一001\",\"SYDFC\",\"MACFC\",\"2026-12-28T10:28:54+08:00\",\"2026-12-28T11:28:54+08:00\",\"2026-12-28T15:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.67,3.53,3.88,-1,[3.11,3.4,1.91],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -1322,8 +1322,8 @@
       "awayKey": "BRAGAPT",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-28T10:08:31+08:00",
-      "expiresAt": "2026-12-28T11:08:31+08:00",
+      "fetchedAt": "2026-12-28T10:28:54+08:00",
+      "expiresAt": "2026-12-28T11:28:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1464,7 +1464,7 @@
           },
           "eventId": "FTB_401885354"
         },
-        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 02:00\",\"周一002\",\"MARPT\",\"BRAGAPT\",\"2026-12-28T10:08:31+08:00\",\"2026-12-28T11:08:31+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.95,3.65,1.51,1,[2.14,3.2,2.78],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 02:00\",\"周一002\",\"MARPT\",\"BRAGAPT\",\"2026-12-28T10:28:54+08:00\",\"2026-12-28T11:28:54+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.95,3.65,1.51,1,[2.14,3.2,2.78],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -1556,8 +1556,8 @@
       "awayKey": "AROU",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-28T10:08:31+08:00",
-      "expiresAt": "2026-12-28T11:08:31+08:00",
+      "fetchedAt": "2026-12-28T10:28:54+08:00",
+      "expiresAt": "2026-12-28T11:28:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1698,7 +1698,7 @@
           },
           "eventId": "FTB_401885355"
         },
-        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 02:45\",\"周一003\",\"GILV\",\"AROU\",\"2026-12-28T10:08:31+08:00\",\"2026-12-28T11:08:31+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.9,2.95,3.65,-1,[4,3.4,1.68],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 02:45\",\"周一003\",\"GILV\",\"AROU\",\"2026-12-28T10:28:54+08:00\",\"2026-12-28T11:28:54+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.9,2.95,3.65,-1,[4,3.4,1.68],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           0
@@ -1790,8 +1790,8 @@
       "awayKey": "NACPT",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:48:00+08:00",
-      "fetchedAt": "2026-12-28T10:08:31+08:00",
-      "expiresAt": "2026-12-28T11:08:31+08:00",
+      "fetchedAt": "2026-12-28T10:28:54+08:00",
+      "expiresAt": "2026-12-28T11:28:54+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1929,7 +1929,7 @@
           },
           "eventId": "FTB_401885352"
         },
-        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 04:45\",\"周一004\",\"FCPORTO\",\"NACPT\",\"2026-12-28T10:08:31+08:00\",\"2026-12-28T11:08:31+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HHAD\"],[\"HHAD\"],[],false,null,[],0,0,0,-2,[1.86,3.9,2.9],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-28\",\"2026-12-29\",\"12-29 04:45\",\"周一004\",\"FCPORTO\",\"NACPT\",\"2026-12-28T10:28:54+08:00\",\"2026-12-28T11:28:54+08:00\",\"2026-12-28T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HHAD\"],[\"HHAD\"],[],false,null,[],0,0,0,-2,[1.86,3.9,2.9],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "玩法缺项或未交叉核实"
@@ -1938,6 +1938,26 @@
   ],
   "sportteryBasketball": [],
   "latestIntel": [
+    {
+      "id": "news_50897223",
+      "time": "2026-12-28 10:25",
+      "sport": "basketball",
+      "category": "news",
+      "title": "With Wembanyama out with sprained ankle, Harper, Castle lead Spurs past Hawks, 132-96",
+      "summary": "— Dylan Harper had 26 points, Stephon Castle had 24 points and the San Antonio Spurs rolled to a 132-96 victory over the Atlanta Hawks on Sunday night with Vict",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545820_2026-12-28T02:15Z",
+      "time": "2026-12-28 10:15",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Donovan Clingan · Day-To-Day",
+      "summary": "Clingan will not return to Sunday's game against the Pistons due to a right ankle injury.",
+      "source": "ESPN",
+      "unread": true
+    },
     {
       "id": "news_50897013",
       "time": "2026-12-28 10:01",
@@ -1949,22 +1969,32 @@
       "unread": true
     },
     {
+      "id": "score_NBA_401910205_in_19_27",
+      "time": "2026-12-28 10:00",
+      "sport": "basketball",
+      "category": "score",
+      "title": "76人 19:27 快船",
+      "summary": "NBA · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_NBA_401910206_in_15_12",
+      "time": "2026-12-28 10:00",
+      "sport": "basketball",
+      "category": "score",
+      "title": "灰熊 15:12 湖人",
+      "summary": "NBA · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
       "id": "news_50896919",
       "time": "2026-12-28 09:56",
       "sport": "basketball",
       "category": "news",
       "title": "Kevin Porter Jr. scores season-best 27 against former team as Magic roll past Bucks 113-92",
       "summary": "— Kevin Porter Jr. scored a season-high 27 against his former team and Anthony Black had 20 points and seven rebounds, helping the Orlando Magic beat the Milwau",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50896914",
-      "time": "2026-12-28 09:50",
-      "sport": "basketball",
-      "category": "news",
-      "title": "Brooklyn Nets vs. New York Knicks: Game Highlights",
-      "summary": "Brooklyn Nets vs. New York Knicks: Game Highlights",
       "source": "ESPN",
       "unread": true
     },
@@ -1999,11 +2029,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910204_in_16_33",
+      "id": "score_NBA_401910204_in_33_50",
       "time": "2026-12-28 09:30",
       "sport": "basketball",
       "category": "score",
-      "title": "森林狼 16:33 勇士",
+      "title": "森林狼 33:50 勇士",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -2029,11 +2059,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910203_in_42_56",
+      "id": "score_NBA_401910203_in_47_67",
       "time": "2026-12-28 09:00",
       "sport": "basketball",
       "category": "score",
-      "title": "步行者 42:56 掘金",
+      "title": "步行者 47:67 掘金",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -2089,22 +2119,22 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910201_in_69_92",
+      "id": "score_NBA_401910201_in_94_104",
       "time": "2026-12-28 08:00",
       "sport": "basketball",
       "category": "score",
-      "title": "开拓者 69:92 活塞",
+      "title": "开拓者 94:104 活塞",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
     },
     {
-      "id": "score_NBA_401910202_in_91_121",
+      "id": "score_NBA_401910202_post_96_132",
       "time": "2026-12-28 08:00",
       "sport": "basketball",
       "category": "score",
-      "title": "老鹰 91:121 马刺",
-      "summary": "NBA · 比赛中",
+      "title": "老鹰 96:132 马刺",
+      "summary": "NBA · 完场",
       "source": "ESPN",
       "unread": true
     },
@@ -2807,36 +2837,6 @@
       "summary": "澳超 · 完场",
       "source": "ESPN",
       "unread": true
-    },
-    {
-      "id": "news_50872830",
-      "time": "2026-12-25 02:06",
-      "sport": "football",
-      "category": "news",
-      "title": "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?",
-      "summary": "Is there any team hotter in world soccer right now than Real Madrid? Bill Connelly crunches the numbers to tell us the most in-form European teams over Christma",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50872830",
-      "time": "2026-12-25 02:06",
-      "sport": "football",
-      "category": "news",
-      "title": "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?",
-      "summary": "Is there any team hotter in world soccer right now than Real Madrid? Bill Connelly crunches the numbers to tell us the most in-form European teams over Christma",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50872830",
-      "time": "2026-12-25 02:06",
-      "sport": "football",
-      "category": "news",
-      "title": "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?",
-      "summary": "Is there any team hotter in world soccer right now than Real Madrid? Bill Connelly crunches the numbers to tell us the most in-form European teams over Christma",
-      "source": "ESPN",
-      "unread": true
     }
   ],
   "games": [
@@ -3130,8 +3130,8 @@
       "awayKey": "POR",
       "home": "活塞",
       "away": "开拓者",
-      "sh": 92,
-      "sa": 69,
+      "sh": 104,
+      "sa": 94,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -3150,11 +3150,11 @@
       "awayKey": "ATL",
       "home": "马刺",
       "away": "老鹰",
-      "sh": 121,
-      "sa": 91,
+      "sh": 132,
+      "sa": 96,
       "seasonType": 2,
-      "phase": "in",
-      "completed": false,
+      "phase": "post",
+      "completed": true,
       "spHome": 0,
       "spAway": 0,
       "sharpTotLine": 0,
@@ -3170,8 +3170,8 @@
       "awayKey": "IND",
       "home": "掘金",
       "away": "步行者",
-      "sh": 56,
-      "sa": 42,
+      "sh": 67,
+      "sa": 47,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -3190,8 +3190,8 @@
       "awayKey": "MIN",
       "home": "勇士",
       "away": "森林狼",
-      "sh": 33,
-      "sa": 16,
+      "sh": 50,
+      "sa": 33,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -3210,15 +3210,15 @@
       "awayKey": "PHI",
       "home": "快船",
       "away": "76人",
-      "sh": 0,
-      "sa": 0,
+      "sh": 27,
+      "sa": 19,
       "seasonType": 2,
-      "phase": "pre",
+      "phase": "in",
       "completed": false,
-      "spHome": 4.81,
-      "spAway": 1.2004,
-      "sharpTotLine": 221.5,
-      "sharpHdcLine": 11.5
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     },
     {
       "eventId": "NBA_401910206",
@@ -3230,15 +3230,15 @@
       "awayKey": "MEM",
       "home": "湖人",
       "away": "灰熊",
-      "sh": 0,
-      "sa": 0,
+      "sh": 12,
+      "sa": 15,
       "seasonType": 2,
-      "phase": "pre",
+      "phase": "in",
       "completed": false,
-      "spHome": 1.8065,
-      "spAway": 2.05,
-      "sharpTotLine": 223.5,
-      "sharpHdcLine": -1.5
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     },
     {
       "eventId": "NBA_401910207",
@@ -4613,6 +4613,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    {
+      "eventId": "NBA_401910202",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 08:00",
+      "league": "NBA",
+      "homeKey": "SAS",
+      "awayKey": "ATL",
+      "home": "马刺",
+      "away": "老鹰",
+      "sh": 132,
+      "sa": 96,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   ],
   "retainedArchive": [
@@ -4789,11 +4809,11 @@
       "status": "基准"
     }
   },
-  "xpCount": 34,
+  "xpCount": 35,
   "ftbXpCount": 28,
   "teamEloOffsets": {
     "NYK": 0.543,
-    "SAS": 6.5,
+    "SAS": 8.738,
     "BOS": 2.27,
     "MIA": -11.266,
     "LAL": -2.27,
@@ -4804,7 +4824,7 @@
     "DEN": 6.5,
     "WAS": -0.152,
     "POR": -6.744,
-    "ATL": -9.256,
+    "ATL": -11.494,
     "CHA": 18.252,
     "UTA": 0.207,
     "IND": 9.256,
