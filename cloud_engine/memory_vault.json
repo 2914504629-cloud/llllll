@@ -1,5 +1,5 @@
 {
-  "xpCount": 37,
+  "xpCount": 38,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -22,7 +22,8 @@
     "NBA_401910198": true,
     "NBA_401910202": true,
     "NBA_401910201": true,
-    "NBA_401910203": true
+    "NBA_401910203": true,
+    "NBA_401910204": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -137,9 +138,9 @@
     "MIA": -11.266,
     "LAL": -2.27,
     "PHI": 2.27,
-    "MIN": -6.5,
+    "MIN": -13.244,
     "OKC": 15.61,
-    "GSW": -6.5,
+    "GSW": 0.244,
     "DEN": 8.882,
     "WAS": -0.152,
     "POR": -13.132,
@@ -193,7 +194,7 @@
     "CRY": -0.931
   },
   "ftbXpCount": 28,
-  "updated_at": "2026-12-28T03:50:30.635315+00:00",
+  "updated_at": "2026-12-28T04:00:37.315102+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910205_HDC_H_10.5",
@@ -1032,6 +1033,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910204": {
+      "eventId": "NBA_401910204",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 09:30",
+      "league": "NBA",
+      "homeKey": "GSW",
+      "awayKey": "MIN",
+      "home": "勇士",
+      "away": "森林狼",
+      "sh": 105,
+      "sa": 104,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1306,6 +1327,14 @@
     "DEN": {
       "off": 0.154,
       "defense": -0.1434
+    },
+    "GSW": {
+      "off": -0.36,
+      "defense": -0.32
+    },
+    "MIN": {
+      "off": -0.32,
+      "defense": -0.36
     }
   },
   "leagueForm": {

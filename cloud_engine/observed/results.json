@@ -148,5 +148,15 @@
     "sh": 125,
     "sport": "BKT",
     "time": "12-28 09:00"
+  },
+  "NBA_401910204": {
+    "awayKey": "MIN",
+    "homeKey": "GSW",
+    "league": "NBA",
+    "matchYmd": "2026-12-28",
+    "sa": 104,
+    "sh": 105,
+    "sport": "BKT",
+    "time": "12-28 09:30"
   }
 }
