@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-28T22:55:09.903429+00:00",
-  "beijing_time": "2026-12-29 06:55:09",
+  "updated_at": "2026-12-28T23:15:52.229316+00:00",
+  "beijing_time": "2026-12-29 07:15:52",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -976,8 +976,8 @@
       "awayKey": "WELPH",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T16:33:00+08:00",
-      "fetchedAt": "2026-12-29T06:55:09+08:00",
-      "expiresAt": "2026-12-29T07:55:09+08:00",
+      "fetchedAt": "2026-12-29T07:15:52+08:00",
+      "expiresAt": "2026-12-29T08:15:52+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1118,7 +1118,7 @@
           },
           "eventId": "FTB_401892112"
         },
-        "stamp": "[\"FTB\",\"2026-12-29\",\"2026-12-29\",\"12-29 16:45\",\"周二001\",\"MELVIC\",\"WELPH\",\"2026-12-29T06:55:09+08:00\",\"2026-12-29T07:55:09+08:00\",\"2026-12-29T16:33:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.01,3.3,2.95,-1,[4.17,3.8,1.57],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-29\",\"2026-12-29\",\"12-29 16:45\",\"周二001\",\"MELVIC\",\"WELPH\",\"2026-12-29T07:15:52+08:00\",\"2026-12-29T08:15:52+08:00\",\"2026-12-29T16:33:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.01,3.3,2.95,-1,[4.17,3.8,1.57],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -1171,8 +1171,8 @@
       "awayKey": "NOP",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-29T06:55:09+08:00",
-      "expiresAt": "2026-12-29T07:55:09+08:00",
+      "fetchedAt": "2026-12-29T07:15:52+08:00",
+      "expiresAt": "2026-12-29T08:15:52+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1324,7 +1324,7 @@
           },
           "eventId": "NBA_401910207"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 08:30\",\"周一302\",\"TOR\",\"NOP\",\"2026-12-29T06:55:09+08:00\",\"2026-12-29T07:55:09+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.06,1.44,-3.5,1.65,1.75,223.5,1.7,1.7,{\"11\":5.9,\"12\":6.2,\"13\":12,\"14\":17,\"15\":26,\"16\":28,\"01\":4.3,\"02\":4.1,\"03\":5.7,\"04\":7.9,\"05\":11,\"06\":13}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 08:30\",\"周一302\",\"TOR\",\"NOP\",\"2026-12-29T07:15:52+08:00\",\"2026-12-29T08:15:52+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.06,1.44,-3.5,1.65,1.75,223.5,1.7,1.7,{\"11\":5.9,\"12\":6.2,\"13\":12,\"14\":17,\"15\":26,\"16\":28,\"01\":4.3,\"02\":4.1,\"03\":5.7,\"04\":7.9,\"05\":11,\"06\":13}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1370,8 +1370,8 @@
       "awayKey": "CLE",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-29T06:55:09+08:00",
-      "expiresAt": "2026-12-29T07:55:09+08:00",
+      "fetchedAt": "2026-12-29T07:15:52+08:00",
+      "expiresAt": "2026-12-29T08:15:52+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1523,7 +1523,7 @@
           },
           "eventId": "NBA_401910208"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 09:00\",\"周一303\",\"BOS\",\"CLE\",\"2026-12-29T06:55:09+08:00\",\"2026-12-29T07:55:09+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.5,1.12,-9.5,1.65,1.75,225.5,1.66,1.74,{\"11\":8.6,\"12\":9,\"13\":16,\"14\":23,\"15\":40,\"16\":44,\"01\":6,\"02\":3.75,\"03\":4.2,\"04\":5.85,\"05\":8.1,\"06\":6.8}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 09:00\",\"周一303\",\"BOS\",\"CLE\",\"2026-12-29T07:15:52+08:00\",\"2026-12-29T08:15:52+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.5,1.12,-9.5,1.65,1.75,225.5,1.66,1.74,{\"11\":8.6,\"12\":9,\"13\":16,\"14\":23,\"15\":40,\"16\":44,\"01\":6,\"02\":3.75,\"03\":4.2,\"04\":5.85,\"05\":8.1,\"06\":6.8}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1569,8 +1569,8 @@
       "awayKey": "GSW",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-29T06:55:09+08:00",
-      "expiresAt": "2026-12-29T07:55:09+08:00",
+      "fetchedAt": "2026-12-29T07:15:52+08:00",
+      "expiresAt": "2026-12-29T08:15:52+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1722,7 +1722,7 @@
           },
           "eventId": "NBA_401910209"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 10:00\",\"周一304\",\"PHX\",\"GSW\",\"2026-12-29T06:55:09+08:00\",\"2026-12-29T07:55:09+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.95,1.08,-9.5,1.7,1.7,219.5,1.7,1.7,{\"11\":8,\"12\":8.6,\"13\":16,\"14\":25,\"15\":40,\"16\":44,\"01\":5.35,\"02\":3.65,\"03\":4.6,\"04\":6.2,\"05\":8.3,\"06\":7}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 10:00\",\"周一304\",\"PHX\",\"GSW\",\"2026-12-29T07:15:52+08:00\",\"2026-12-29T08:15:52+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.95,1.08,-9.5,1.7,1.7,219.5,1.7,1.7,{\"11\":8,\"12\":8.6,\"13\":16,\"14\":25,\"15\":40,\"16\":44,\"01\":5.35,\"02\":3.65,\"03\":4.6,\"04\":6.2,\"05\":8.3,\"06\":7}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1768,8 +1768,8 @@
       "awayKey": "MIN",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T11:05:00+08:00",
-      "fetchedAt": "2026-12-29T06:55:09+08:00",
-      "expiresAt": "2026-12-29T07:55:09+08:00",
+      "fetchedAt": "2026-12-29T07:15:52+08:00",
+      "expiresAt": "2026-12-29T08:15:52+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1921,7 +1921,7 @@
           },
           "eventId": "NBA_401910210"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 11:30\",\"周一305\",\"DEN\",\"MIN\",\"2026-12-29T06:55:09+08:00\",\"2026-12-29T07:55:09+08:00\",\"2026-12-29T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,231.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":12,\"14\":19,\"15\":34,\"16\":40,\"01\":4,\"02\":3.95,\"03\":6,\"04\":8.75,\"05\":11,\"06\":12}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 11:30\",\"周一305\",\"DEN\",\"MIN\",\"2026-12-29T07:15:52+08:00\",\"2026-12-29T08:15:52+08:00\",\"2026-12-29T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,231.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":12,\"14\":19,\"15\":34,\"16\":40,\"01\":4,\"02\":3.95,\"03\":6,\"04\":8.75,\"05\":11,\"06\":12}]",
         "score": [
           113,
           117
@@ -1934,6 +1934,76 @@
     }
   ],
   "latestIntel": [
+    {
+      "id": "news_50904134",
+      "time": "2026-12-29 07:10",
+      "sport": "football",
+      "category": "news",
+      "title": "Tottenham's Roberto De Zerbi backs former club Brighton as genuine title contenders",
+      "summary": "Tottenham boss and former Brighton manager Roberto De Zerbi believes his old side are genuine title contenders this season.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50904294",
+      "time": "2026-12-29 07:08",
+      "sport": "football",
+      "category": "news",
+      "title": "Olley: Don't rule out Rashford leaving Man United in January",
+      "summary": "James Olley debates Marcus Rashford's future at Manchester United ahead of the January transfer window.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545990_2026-12-28T23:05Z",
+      "time": "2026-12-29 07:05",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Jordan McLaughlin · Day-To-Day",
+      "summary": "McLaughlin (illness) is questionable for Tuesday's game against the Grizzlies.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545989_2026-12-28T23:03Z",
+      "time": "2026-12-29 07:03",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Victor Wembanyama · Day-To-Day",
+      "summary": "Wembanyama (left ankle sprain) is questionable for Tuesday's game against the Grizzlies.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545988_2026-12-28T22:58Z",
+      "time": "2026-12-29 06:58",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Tobi Lawal · Out",
+      "summary": "Lawal (ankle) has been ruled out for Tuesday's game against the Heat.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545987_2026-12-28T22:51Z",
+      "time": "2026-12-29 06:51",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "P.J. Washington · Out",
+      "summary": "Washington (finger) will remain on the inactive list for Tuesday's game against the Heat.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545986_2026-12-28T22:51Z",
+      "time": "2026-12-29 06:51",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Kyrie Irving · Out",
+      "summary": "Irving (left knee injury management) is out for Tuesday's game against the Heat.",
+      "source": "ESPN",
+      "unread": true
+    },
     {
       "id": "news_50904180",
       "time": "2026-12-29 06:50",
@@ -2295,16 +2365,6 @@
       "unread": true
     },
     {
-      "id": "inj_545934_2026-12-28T18:45Z",
-      "time": "2026-12-29 02:45",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Kyrie Irving · Out",
-      "summary": "Head coach Dusty May said Monday that Irving (knee) is moving well and can be considered day-to-day, Ron Harrod Jr. of DLLS Sports reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "score_FTB_401885355_post_1_1",
       "time": "2026-12-29 02:45",
       "sport": "football",
@@ -2425,26 +2485,6 @@
       "unread": true
     },
     {
-      "id": "inj_-64922_2026-12-28T15:27Z",
-      "time": "2026-12-28 23:27",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Victor Wembanyama · Day-To-Day",
-      "summary": "Wembanyama (ankle) has been ruled out for Sunday's game against the Hawks, Matt Guzman of SI.com reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_-64921_2026-12-28T15:27Z",
-      "time": "2026-12-28 23:27",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Jordan McLaughlin · Day-To-Day",
-      "summary": "McLaughlin (illness) has been ruled out for Sunday's game against Atlanta.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_-64918_2026-12-28T15:26Z",
       "time": "2026-12-28 23:26",
       "sport": "basketball",
@@ -2511,26 +2551,6 @@
       "category": "injury",
       "title": "Kyshawn George · Day-To-Day",
       "summary": "George (groin) has been ruled out for Sunday's game at Cleveland.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50899934",
-      "time": "2026-12-28 22:18",
-      "sport": "football",
-      "category": "news",
-      "title": "Marcus Rashford has 'massive' Man United role - Youri Tielemans",
-      "summary": "Youri Tielemans believes Marcus Rashford has a \"massive\" role to play as Mauricio Pochettino looks to lift Manchester United.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_49703019",
-      "time": "2026-12-28 20:56",
-      "sport": "football",
-      "category": "news",
-      "title": "VAR review: Why Havertz goal vs. Palace was hard to rule out",
-      "summary": "Kai Havertz' opening goal in Arsenal's 1-1 draw with Crystal Palace was controversial, but it was hard for VAR to intervene.",
       "source": "ESPN",
       "unread": true
     },
@@ -2811,26 +2831,6 @@
       "category": "score",
       "title": "曼联 2:0 诺丁汉森林",
       "summary": "英超 · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50890201",
-      "time": "2026-12-27 23:56",
-      "sport": "football",
-      "category": "news",
-      "title": "Transfer rumors, news: Man United's Marcus Rashford to join Harry Kane at Bayern?",
-      "summary": "Manchester United forward Marcus Rashford is being tracked by Bayern for a January move. Transfer Talk has the latest.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "score_FTB_401885351_post_0_4",
-      "time": "2026-12-27 23:30",
-      "sport": "football",
-      "category": "score",
-      "title": "圣克拉拉 4:0 阿马多拉之星",
-      "summary": "葡超 · 完场",
       "source": "ESPN",
       "unread": true
     }
