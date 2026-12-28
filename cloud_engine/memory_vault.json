@@ -252,10 +252,12 @@
     "SYDFC": -1.098,
     "MACFC": 1.098,
     "MARPT": -9.098,
-    "BRAGAPT": 9.098
+    "BRAGAPT": 9.098,
+    "GILV": -1.098,
+    "AROU": 1.098
   },
-  "ftbXpCount": 30,
-  "updated_at": "2026-12-28T20:32:51.114216+00:00",
+  "ftbXpCount": 31,
+  "updated_at": "2026-12-28T20:52:52.622683+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910208_HILO_U_227.5",
@@ -1262,6 +1264,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401885355": {
+      "eventId": "FTB_401885355",
+      "sport": "FTB",
+      "matchYmd": "2026-12-29",
+      "time": "12-29 02:45",
+      "league": "葡超",
+      "homeKey": "GILV",
+      "awayKey": "AROU",
+      "home": "吉维森特",
+      "away": "阿罗卡",
+      "sh": 1,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1280,7 +1301,8 @@
     "FTB_401879195": true,
     "FTB_401878735": true,
     "FTB_401892113": true,
-    "FTB_401885354": true
+    "FTB_401885354": true,
+    "FTB_401885355": true
   },
   "ftbRatings": {
     "AVL": {
@@ -1410,6 +1432,14 @@
     "BRAGAPT": {
       "off": 0.0328,
       "defense": -0.0596
+    },
+    "GILV": {
+      "off": -0.0196,
+      "defense": -0.0072
+    },
+    "AROU": {
+      "off": -0.0072,
+      "defense": -0.0196
     }
   },
   "dynamicGates": {
