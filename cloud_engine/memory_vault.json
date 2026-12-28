@@ -1,5 +1,5 @@
 {
-  "xpCount": 32,
+  "xpCount": 34,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -17,7 +17,9 @@
     "NBA_401910195": true,
     "NBA_401910196": true,
     "NBA_401910199": true,
-    "NBA_401910200": true
+    "NBA_401910200": true,
+    "NBA_401910197": true,
+    "NBA_401910198": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -119,13 +121,14 @@
     "inj_545805_2026-12-28T00:37Z": "2026-12-28 08:56:58",
     "inj_545803_2026-12-28T00:34Z": "2026-12-28 08:56:58",
     "inj_545810_2026-12-28T01:02Z": "2026-12-28 09:17:16",
-    "inj_545812_2026-12-28T01:14Z": "2026-12-28 09:37:58"
+    "inj_545812_2026-12-28T01:14Z": "2026-12-28 09:37:58",
+    "grade_C_NBA_401910197_HILO_U_224.5": "2026-12-28 09:48:02"
   },
   "teamEloOffsets": {
-    "NYK": -6.5,
+    "NYK": 0.543,
     "SAS": 6.5,
     "BOS": 2.27,
-    "MIA": -2.27,
+    "MIA": -11.266,
     "LAL": -2.27,
     "PHI": 2.27,
     "MIN": -6.5,
@@ -135,10 +138,10 @@
     "WAS": -0.152,
     "POR": -6.744,
     "ATL": -9.256,
-    "CHA": 9.256,
+    "CHA": 18.252,
     "UTA": 0.207,
     "IND": 9.256,
-    "BKN": 6.744,
+    "BKN": -0.299,
     "NOP": -6.744,
     "ORL": 13.337,
     "TOR": -6.744,
@@ -184,7 +187,7 @@
     "CRY": -0.931
   },
   "ftbXpCount": 28,
-  "updated_at": "2026-12-28T01:37:58.160427+00:00",
+  "updated_at": "2026-12-28T01:48:02.006413+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910205_HDC_H_10.5",
@@ -265,7 +268,7 @@
       "line": 224.5,
       "ruleKind": "BKT_TOT",
       "margin": "",
-      "status": "pending",
+      "status": "lost",
       "sp": 1.7,
       "market": "HILO_U",
       "projection": [
@@ -274,7 +277,12 @@
       ],
       "predProb": 0.62558,
       "evAtLock": 0.06349,
-      "shopWords": "周日320 大小分 小分 (<224.5)"
+      "shopWords": "周日320 大小分 小分 (<224.5)",
+      "settledDate": "2026-12-28 09:48:02",
+      "finalScore": "129:123",
+      "reflectionTitle": "大比分方向偏差",
+      "reflectionText": "大比分方向偏差，完场 129:123，按赛前盘口 +224.5 核分。复核让步、阵容与赛前估计，避免追补。",
+      "evolutionApplied": "独立经验库已核对"
     },
     {
       "id": "C_FTB_401892114_HHAD_D_-1",
@@ -918,6 +926,46 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910197": {
+      "eventId": "NBA_401910197",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 07:00",
+      "league": "NBA",
+      "homeKey": "MIA",
+      "awayKey": "CHA",
+      "home": "热火",
+      "away": "黄蜂",
+      "sh": 123,
+      "sa": 129,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "NBA_401910198": {
+      "eventId": "NBA_401910198",
+      "sport": "BKT",
+      "matchYmd": "2026-12-28",
+      "time": "12-28 07:00",
+      "league": "NBA",
+      "homeKey": "NYK",
+      "awayKey": "BKN",
+      "home": "尼克斯",
+      "away": "篮网",
+      "sh": 115,
+      "sa": 106,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1106,8 +1154,8 @@
       "defense": -0.04
     },
     "CHA": {
-      "off": -0.04,
-      "defense": -0.28
+      "off": 0.6416,
+      "defense": 0.0912
     },
     "UTA": {
       "off": 0.4,
@@ -1118,8 +1166,8 @@
       "defense": 0.0
     },
     "BKN": {
-      "off": -0.04,
-      "defense": -0.08
+      "off": -0.2784,
+      "defense": -0.0368
     },
     "NOP": {
       "off": -0.08,
@@ -1176,6 +1224,14 @@
     "SAC": {
       "off": 0.1104,
       "defense": 0.4
+    },
+    "MIA": {
+      "off": 0.3712,
+      "defense": 0.6816
+    },
+    "NYK": {
+      "off": 0.0432,
+      "defense": -0.2384
     }
   },
   "leagueForm": {
