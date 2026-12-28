@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-28T20:52:52.622683+00:00",
-  "beijing_time": "2026-12-29 04:52:52",
+  "updated_at": "2026-12-28T21:13:31.103860+00:00",
+  "beijing_time": "2026-12-29 05:13:31",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -976,8 +976,8 @@
       "awayKey": "WELPH",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T16:33:00+08:00",
-      "fetchedAt": "2026-12-29T04:52:52+08:00",
-      "expiresAt": "2026-12-29T05:52:52+08:00",
+      "fetchedAt": "2026-12-29T05:13:31+08:00",
+      "expiresAt": "2026-12-29T06:13:31+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1118,7 +1118,7 @@
           },
           "eventId": "FTB_401892112"
         },
-        "stamp": "[\"FTB\",\"2026-12-29\",\"2026-12-29\",\"12-29 16:45\",\"周二001\",\"MELVIC\",\"WELPH\",\"2026-12-29T04:52:52+08:00\",\"2026-12-29T05:52:52+08:00\",\"2026-12-29T16:33:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.01,3.3,2.95,-1,[4.17,3.8,1.57],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-29\",\"2026-12-29\",\"12-29 16:45\",\"周二001\",\"MELVIC\",\"WELPH\",\"2026-12-29T05:13:31+08:00\",\"2026-12-29T06:13:31+08:00\",\"2026-12-29T16:33:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.01,3.3,2.95,-1,[4.17,3.8,1.57],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -1171,8 +1171,8 @@
       "awayKey": "NOP",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-29T04:52:52+08:00",
-      "expiresAt": "2026-12-29T05:52:52+08:00",
+      "fetchedAt": "2026-12-29T05:13:31+08:00",
+      "expiresAt": "2026-12-29T06:13:31+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1324,7 +1324,7 @@
           },
           "eventId": "NBA_401910207"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 08:30\",\"周一302\",\"TOR\",\"NOP\",\"2026-12-29T04:52:52+08:00\",\"2026-12-29T05:52:52+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.06,1.44,-3.5,1.65,1.75,223.5,1.7,1.7,{\"11\":5.9,\"12\":6.2,\"13\":12,\"14\":17,\"15\":26,\"16\":28,\"01\":4.3,\"02\":4.1,\"03\":5.7,\"04\":7.9,\"05\":11,\"06\":13}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 08:30\",\"周一302\",\"TOR\",\"NOP\",\"2026-12-29T05:13:31+08:00\",\"2026-12-29T06:13:31+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.06,1.44,-3.5,1.65,1.75,223.5,1.7,1.7,{\"11\":5.9,\"12\":6.2,\"13\":12,\"14\":17,\"15\":26,\"16\":28,\"01\":4.3,\"02\":4.1,\"03\":5.7,\"04\":7.9,\"05\":11,\"06\":13}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1370,8 +1370,8 @@
       "awayKey": "CLE",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-29T04:52:52+08:00",
-      "expiresAt": "2026-12-29T05:52:52+08:00",
+      "fetchedAt": "2026-12-29T05:13:31+08:00",
+      "expiresAt": "2026-12-29T06:13:31+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1523,7 +1523,7 @@
           },
           "eventId": "NBA_401910208"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 09:00\",\"周一303\",\"BOS\",\"CLE\",\"2026-12-29T04:52:52+08:00\",\"2026-12-29T05:52:52+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.5,1.12,-9.5,1.65,1.75,225.5,1.66,1.74,{\"11\":8.6,\"12\":9,\"13\":16,\"14\":23,\"15\":40,\"16\":44,\"01\":6,\"02\":3.75,\"03\":4.2,\"04\":5.85,\"05\":8.1,\"06\":6.8}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 09:00\",\"周一303\",\"BOS\",\"CLE\",\"2026-12-29T05:13:31+08:00\",\"2026-12-29T06:13:31+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.5,1.12,-9.5,1.65,1.75,225.5,1.66,1.74,{\"11\":8.6,\"12\":9,\"13\":16,\"14\":23,\"15\":40,\"16\":44,\"01\":6,\"02\":3.75,\"03\":4.2,\"04\":5.85,\"05\":8.1,\"06\":6.8}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1569,8 +1569,8 @@
       "awayKey": "GSW",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-29T04:52:52+08:00",
-      "expiresAt": "2026-12-29T05:52:52+08:00",
+      "fetchedAt": "2026-12-29T05:13:31+08:00",
+      "expiresAt": "2026-12-29T06:13:31+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1722,7 +1722,7 @@
           },
           "eventId": "NBA_401910209"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 10:00\",\"周一304\",\"PHX\",\"GSW\",\"2026-12-29T04:52:52+08:00\",\"2026-12-29T05:52:52+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.95,1.08,-9.5,1.7,1.7,219.5,1.7,1.7,{\"11\":8,\"12\":8.6,\"13\":16,\"14\":25,\"15\":40,\"16\":44,\"01\":5.35,\"02\":3.65,\"03\":4.6,\"04\":6.2,\"05\":8.3,\"06\":7}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 10:00\",\"周一304\",\"PHX\",\"GSW\",\"2026-12-29T05:13:31+08:00\",\"2026-12-29T06:13:31+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.95,1.08,-9.5,1.7,1.7,219.5,1.7,1.7,{\"11\":8,\"12\":8.6,\"13\":16,\"14\":25,\"15\":40,\"16\":44,\"01\":5.35,\"02\":3.65,\"03\":4.6,\"04\":6.2,\"05\":8.3,\"06\":7}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1768,8 +1768,8 @@
       "awayKey": "MIN",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T11:05:00+08:00",
-      "fetchedAt": "2026-12-29T04:52:52+08:00",
-      "expiresAt": "2026-12-29T05:52:52+08:00",
+      "fetchedAt": "2026-12-29T05:13:31+08:00",
+      "expiresAt": "2026-12-29T06:13:31+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1921,7 +1921,7 @@
           },
           "eventId": "NBA_401910210"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 11:30\",\"周一305\",\"DEN\",\"MIN\",\"2026-12-29T04:52:52+08:00\",\"2026-12-29T05:52:52+08:00\",\"2026-12-29T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,231.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":12,\"14\":19,\"15\":34,\"16\":40,\"01\":4,\"02\":3.95,\"03\":6,\"04\":8.75,\"05\":11,\"06\":12}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 11:30\",\"周一305\",\"DEN\",\"MIN\",\"2026-12-29T05:13:31+08:00\",\"2026-12-29T06:13:31+08:00\",\"2026-12-29T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,231.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":12,\"14\":19,\"15\":34,\"16\":40,\"01\":4,\"02\":3.95,\"03\":6,\"04\":8.75,\"05\":11,\"06\":12}]",
         "score": [
           113,
           117
@@ -1935,6 +1935,36 @@
   ],
   "latestIntel": [
     {
+      "id": "news_50898888",
+      "time": "2026-12-29 04:53",
+      "sport": "football",
+      "category": "news",
+      "title": "Transfer rumors, news: Tottenham to sign Liverpool's Cody Gakpo?",
+      "summary": "Tottenham Hotspur are reportedly looking to sign Cody Gakpo from Liverpool. Transfer Talk has the latest.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545969_2026-12-28T20:51Z",
+      "time": "2026-12-29 04:51",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Jaime Jaquez Jr. · Out",
+      "summary": "Jaquez (ankle) has been ruled out for Tuesday's game against the Thunder.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_545968_2026-12-28T20:49Z",
+      "time": "2026-12-29 04:49",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Kyle Kuzma · Out",
+      "summary": "Kuzma (right external oblique muscle strain) is out for Tuesday's game against the Thunder.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
       "id": "news_50902995",
       "time": "2026-12-29 04:48",
       "sport": "football",
@@ -1945,11 +1975,11 @@
       "unread": true
     },
     {
-      "id": "score_FTB_401885352_in_0_0",
+      "id": "score_FTB_401885352_in_1_1",
       "time": "2026-12-29 04:45",
       "sport": "football",
       "category": "score",
-      "title": "波尔图 0:0 葡国民",
+      "title": "波尔图 1:1 葡国民",
       "summary": "葡超 · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -2141,16 +2171,6 @@
       "category": "score",
       "title": "吉维森特 1:1 阿罗卡",
       "summary": "葡超 · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_-64936_2026-12-28T18:36Z",
-      "time": "2026-12-29 02:36",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Kyle Kuzma · Day-To-Day",
-      "summary": "Kuzma (abdomen) has been ruled out for Sunday's game against the Magic.",
       "source": "ESPN",
       "unread": true
     },
@@ -2425,16 +2445,6 @@
       "unread": true
     },
     {
-      "id": "inj_-64909_2026-12-28T15:20Z",
-      "time": "2026-12-28 23:20",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Ousmane Dieng · Day-To-Day",
-      "summary": "Dieng (finger) won't play in Sunday's game against the Magic.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_-64908_2026-12-28T15:18Z",
       "time": "2026-12-28 23:18",
       "sport": "basketball",
@@ -2475,16 +2485,6 @@
       "unread": true
     },
     {
-      "id": "news_50899323",
-      "time": "2026-12-28 21:35",
-      "sport": "football",
-      "category": "news",
-      "title": "Arsenal's boring attack making for forgettable Premier League title bid",
-      "summary": "Thierry Henry is still the face of Arsenal in the Premier League rather than any of Mikel Arteta's squad of title winners.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "news_49703019",
       "time": "2026-12-28 20:56",
       "sport": "football",
@@ -2501,16 +2501,6 @@
       "category": "news",
       "title": "Pochettino wants Rashford to stay at Man United",
       "summary": "Mauricio Pochettino discusses the January transfer window and Marcus Rashford's future, with the striker having been linked with a move away from Old Trafford.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50898888",
-      "time": "2026-12-28 17:43",
-      "sport": "football",
-      "category": "news",
-      "title": "Transfer rumors, news: Real Madrid believe Barcelona more likely to sign Haaland",
-      "summary": "Real Madrid believe rivals Barcelona are a better fit for Manchester City striker Erling Haaland. Transfer Talk has the latest.",
       "source": "ESPN",
       "unread": true
     },
@@ -2805,16 +2795,6 @@
       "unread": true
     },
     {
-      "id": "inj_545760_2026-12-27T21:08Z",
-      "time": "2026-12-28 05:08",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Quinten Post · Out",
-      "summary": "Post (ankle) has been ruled out for Sunday's game against the Lakers.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "score_NBA_401910195_post_119_102",
       "time": "2026-12-28 04:30",
       "sport": "basketball",
@@ -2831,6 +2811,26 @@
       "category": "score",
       "title": "水晶宫 1:1 阿森纳",
       "summary": "英超 · 完场",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_FTB_401879195_post_0_2",
+      "time": "2026-12-28 00:30",
+      "sport": "football",
+      "category": "score",
+      "title": "曼联 2:0 诺丁汉森林",
+      "summary": "英超 · 完场",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50890201",
+      "time": "2026-12-27 23:56",
+      "sport": "football",
+      "category": "news",
+      "title": "Transfer rumors, news: Man United's Marcus Rashford to join Harry Kane at Bayern?",
+      "summary": "Manchester United forward Marcus Rashford is being tracked by Bayern for a January move. Transfer Talk has the latest.",
       "source": "ESPN",
       "unread": true
     }
@@ -3877,8 +3877,8 @@
       "awayKey": "NACPT",
       "home": "波尔图",
       "away": "葡国民",
-      "sh": 0,
-      "sa": 0,
+      "sh": 1,
+      "sa": 1,
       "phase": "in",
       "completed": false,
       "spHome": 1.1111,
