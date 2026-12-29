@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-29T22:56:54.605884+00:00",
-  "beijing_time": "2026-12-30 06:56:54",
+  "updated_at": "2026-12-29T23:17:18.252639+00:00",
+  "beijing_time": "2026-12-30 07:17:18",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -1140,8 +1140,8 @@
       "awayKey": "PERGL",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T16:28:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1282,7 +1282,7 @@
           },
           "eventId": "FTB_401892111"
         },
-        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-30\",\"12-30 16:40\",\"周三001\",\"BRIROAR\",\"PERGL\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-30T16:28:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.7,3.54,3.72,-1,[3.17,3.6,1.83],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-30\",\"12-30 16:40\",\"周三001\",\"BRIROAR\",\"PERGL\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-30T16:28:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.7,3.54,3.72,-1,[3.17,3.6,1.83],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           0
@@ -1374,8 +1374,8 @@
       "awayKey": "SUN",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:48:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1516,7 +1516,7 @@
           },
           "eventId": "FTB_401879188"
         },
-        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 03:30\",\"周三002\",\"MUN\",\"SUN\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.41,4.1,5.4,-1,[2.34,3.4,2.4],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 03:30\",\"周三002\",\"MUN\",\"SUN\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.41,4.1,5.4,-1,[2.34,3.4,2.4],0,0,0,0,0,0,0,0,null]",
         "score": [
           2,
           1
@@ -1608,8 +1608,8 @@
       "awayKey": "BRE",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:48:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1750,7 +1750,7 @@
           },
           "eventId": "FTB_401878730"
         },
-        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 03:30\",\"周三003\",\"COV\",\"BRE\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.1,3.75,1.59,1,[2,3.55,2.8],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 03:30\",\"周三003\",\"COV\",\"BRE\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.1,3.75,1.59,1,[2,3.55,2.8],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -1842,8 +1842,8 @@
       "awayKey": "BOU",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:48:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1984,7 +1984,7 @@
           },
           "eventId": "FTB_401879193"
         },
-        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 03:30\",\"周三004\",\"CRY\",\"BOU\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],3.5,3.45,1.78,1,[1.76,3.6,3.42],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 03:30\",\"周三004\",\"CRY\",\"BOU\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],3.5,3.45,1.78,1,[1.76,3.6,3.42],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -2076,8 +2076,8 @@
       "awayKey": "NFO",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:48:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2218,7 +2218,7 @@
           },
           "eventId": "FTB_401879187"
         },
-        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 03:30\",\"周三005\",\"NEW\",\"NFO\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.88,3.3,3.28,-1,[3.81,3.55,1.68],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 03:30\",\"周三005\",\"NEW\",\"NFO\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.88,3.3,3.28,-1,[3.81,3.55,1.68],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -2310,8 +2310,8 @@
       "awayKey": "ARS",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:48:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2452,7 +2452,7 @@
           },
           "eventId": "FTB_401879191"
         },
-        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 03:30\",\"周三006\",\"FUL\",\"ARS\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],6.45,4.2,1.34,1,[2.65,3.4,2.14],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 03:30\",\"周三006\",\"FUL\",\"ARS\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],6.45,4.2,1.34,1,[2.65,3.4,2.14],0,0,0,0,0,0,0,0,null]",
         "score": [
           0,
           1
@@ -2546,8 +2546,8 @@
       "awayKey": "LIV",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:48:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2688,7 +2688,7 @@
           },
           "eventId": "FTB_401879194"
         },
-        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 04:15\",\"周三007\",\"AVL\",\"LIV\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[\"HAD\"],false,null,[],2.4,3.62,2.24,1,[1.48,4.25,4.4],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 04:15\",\"周三007\",\"AVL\",\"LIV\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[\"HAD\"],false,null,[],2.4,3.62,2.24,1,[1.48,4.25,4.4],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -2780,8 +2780,8 @@
       "awayKey": "CHE",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:48:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2922,7 +2922,7 @@
           },
           "eventId": "FTB_401879189"
         },
-        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 04:15\",\"周三008\",\"IPS\",\"CHE\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.97,4.1,1.44,1,[2.33,3.5,2.36],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-30\",\"2026-12-31\",\"12-31 04:15\",\"周三008\",\"IPS\",\"CHE\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-30T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.97,4.1,1.44,1,[2.33,3.5,2.36],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           2
@@ -2975,8 +2975,8 @@
       "awayKey": "LAC",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T21:36:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -3128,7 +3128,7 @@
           },
           "eventId": "NBA_401910213"
         },
-        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 08:00\",\"周二306\",\"IND\",\"LAC\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.15,1.16,-6.5,1.7,1.7,224.5,1.66,1.74,{\"11\":7.3,\"12\":7.7,\"13\":18,\"14\":27,\"15\":48,\"16\":55,\"01\":4.8,\"02\":3.5,\"03\":4.4,\"04\":6.4,\"05\":9.3,\"06\":9}]",
+        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 08:00\",\"周二306\",\"IND\",\"LAC\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.15,1.16,-6.5,1.7,1.7,224.5,1.66,1.74,{\"11\":7.3,\"12\":7.7,\"13\":18,\"14\":27,\"15\":48,\"16\":55,\"01\":4.8,\"02\":3.5,\"03\":4.4,\"04\":6.4,\"05\":9.3,\"06\":9}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3174,8 +3174,8 @@
       "awayKey": "CHI",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T21:36:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -3209,7 +3209,7 @@
             "rec": "51胜35负",
             "mins": 48,
             "elo": 1488.506,
-            "off": 116.76605,
+            "off": 117.14105,
             "def": 113.30630000000001,
             "pace": 100,
             "efg": 0.5
@@ -3220,7 +3220,7 @@
             "rec": "29胜53负",
             "mins": 48,
             "elo": 1490.744,
-            "off": 114.8142,
+            "off": 115.1892,
             "def": 113.26,
             "pace": 100,
             "efg": 0.5
@@ -3234,7 +3234,7 @@
           "ref": {
             "home": 1.463,
             "away": 2.8,
-            "total": 233.5,
+            "total": 234.5,
             "line": -5.5
           },
           "issue": "独立赛程或主客队尚未匹配",
@@ -3327,7 +3327,7 @@
           },
           "eventId": "NBA_401910211"
         },
-        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 08:00\",\"周二307\",\"ATL\",\"CHI\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.15,1.4,-4.5,1.7,1.7,234.5,1.7,1.7,{\"11\":5.75,\"12\":6,\"13\":11,\"14\":17,\"15\":28,\"16\":26,\"01\":4.4,\"02\":4.1,\"03\":5.6,\"04\":8,\"05\":12,\"06\":14}]",
+        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 08:00\",\"周二307\",\"ATL\",\"CHI\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.15,1.4,-4.5,1.7,1.7,234.5,1.7,1.7,{\"11\":5.75,\"12\":6,\"13\":11,\"14\":17,\"15\":28,\"16\":26,\"01\":4.4,\"02\":4.1,\"03\":5.6,\"04\":8,\"05\":12,\"06\":14}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3373,8 +3373,8 @@
       "awayKey": "ORL",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T21:36:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -3526,7 +3526,7 @@
           },
           "eventId": "NBA_401910212"
         },
-        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 08:00\",\"周二308\",\"CHA\",\"ORL\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.75,1.65,-1.5,1.65,1.75,205.5,1.66,1.74,{\"11\":4.5,\"12\":4.8,\"13\":8.4,\"14\":13,\"15\":22,\"16\":24,\"01\":4.4,\"02\":4.6,\"03\":7.7,\"04\":11,\"05\":19,\"06\":16}]",
+        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 08:00\",\"周二308\",\"CHA\",\"ORL\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.75,1.65,-1.5,1.65,1.75,205.5,1.66,1.74,{\"11\":4.5,\"12\":4.8,\"13\":8.4,\"14\":13,\"15\":22,\"16\":24,\"01\":4.4,\"02\":4.6,\"03\":7.7,\"04\":11,\"05\":19,\"06\":16}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3572,8 +3572,8 @@
       "awayKey": "MIA",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T21:36:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -3725,7 +3725,7 @@
           },
           "eventId": "NBA_401910214"
         },
-        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 09:00\",\"周二309\",\"DAL\",\"MIA\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.48,1.99,2.5,1.6,1.81,234.5,1.7,1.7,{\"11\":4.35,\"12\":4.55,\"13\":7.5,\"14\":10.5,\"15\":18,\"16\":17,\"01\":4.6,\"02\":4.75,\"03\":8.6,\"04\":13,\"05\":22,\"06\":28}]",
+        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 09:00\",\"周二309\",\"DAL\",\"MIA\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.48,1.99,2.5,1.6,1.81,234.5,1.7,1.7,{\"11\":4.35,\"12\":4.55,\"13\":7.5,\"14\":10.5,\"15\":18,\"16\":17,\"01\":4.6,\"02\":4.75,\"03\":8.6,\"04\":13,\"05\":22,\"06\":28}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3771,8 +3771,8 @@
       "awayKey": "SAS",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T21:36:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -3924,7 +3924,7 @@
           },
           "eventId": "NBA_401910215"
         },
-        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 09:00\",\"周二310\",\"MEM\",\"SAS\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.29,2.48,4.5,1.6,1.81,219.5,1.66,1.74,{\"11\":4.1,\"12\":3.8,\"13\":5.4,\"14\":8,\"15\":12,\"16\":14,\"01\":5.6,\"02\":6,\"03\":13,\"04\":21,\"05\":36,\"06\":40}]",
+        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 09:00\",\"周二310\",\"MEM\",\"SAS\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.29,2.48,4.5,1.6,1.81,219.5,1.66,1.74,{\"11\":4.1,\"12\":3.8,\"13\":5.4,\"14\":8,\"15\":12,\"16\":14,\"01\":5.6,\"02\":6,\"03\":13,\"04\":21,\"05\":36,\"06\":40}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3970,8 +3970,8 @@
       "awayKey": "MIL",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T21:36:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -4123,7 +4123,7 @@
           },
           "eventId": "NBA_401910216"
         },
-        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 09:00\",\"周二311\",\"OKC\",\"MIL\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],5.05,1.02,-12.5,1.75,1.65,225.5,1.66,1.74,{\"11\":12,\"12\":15,\"13\":24,\"14\":37,\"15\":75,\"16\":80,\"01\":6.9,\"02\":4,\"03\":3.55,\"04\":4.9,\"05\":6.2,\"06\":4.8}]",
+        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 09:00\",\"周二311\",\"OKC\",\"MIL\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],5.05,1.02,-12.5,1.75,1.65,225.5,1.66,1.74,{\"11\":12,\"12\":15,\"13\":24,\"14\":37,\"15\":75,\"16\":80,\"01\":6.9,\"02\":4,\"03\":3.55,\"04\":4.9,\"05\":6.2,\"06\":4.8}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -4169,8 +4169,8 @@
       "awayKey": "PHI",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T21:36:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -4322,7 +4322,7 @@
           },
           "eventId": "NBA_401910218"
         },
-        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 11:00\",\"周二312\",\"SAC\",\"PHI\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.1,3.7,9.5,1.7,1.7,228.5,1.7,1.7,{\"11\":5.4,\"12\":3.4,\"13\":4.1,\"14\":5.9,\"15\":8.5,\"16\":8,\"01\":8.2,\"02\":8.6,\"03\":20,\"04\":29,\"05\":54,\"06\":55}]",
+        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 11:00\",\"周二312\",\"SAC\",\"PHI\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.1,3.7,9.5,1.7,1.7,228.5,1.7,1.7,{\"11\":5.4,\"12\":3.4,\"13\":4.1,\"14\":5.9,\"15\":8.5,\"16\":8,\"01\":8.2,\"02\":8.6,\"03\":20,\"04\":29,\"05\":54,\"06\":55}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -4368,8 +4368,8 @@
       "awayKey": "BKN",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T21:36:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -4521,7 +4521,7 @@
           },
           "eventId": "NBA_401910217"
         },
-        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 11:00\",\"周二313\",\"POR\",\"BKN\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,222.5,1.7,1.7,{\"11\":6.4,\"12\":7,\"13\":16,\"14\":19,\"15\":30,\"16\":34,\"01\":4.5,\"02\":3.8,\"03\":5.1,\"04\":6.9,\"05\":10,\"06\":11}]",
+        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 11:00\",\"周二313\",\"POR\",\"BKN\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-29T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,222.5,1.7,1.7,{\"11\":6.4,\"12\":7,\"13\":16,\"14\":19,\"15\":30,\"16\":34,\"01\":4.5,\"02\":3.8,\"03\":5.1,\"04\":6.9,\"05\":10,\"06\":11}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -4567,8 +4567,8 @@
       "awayKey": "HOU",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T11:05:00+08:00",
-      "fetchedAt": "2026-12-30T06:56:54+08:00",
-      "expiresAt": "2026-12-30T07:56:54+08:00",
+      "fetchedAt": "2026-12-30T07:17:18+08:00",
+      "expiresAt": "2026-12-30T08:17:18+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -4720,7 +4720,7 @@
           },
           "eventId": "NBA_401910219"
         },
-        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 11:30\",\"周二314\",\"LAL\",\"HOU\",\"2026-12-30T06:56:54+08:00\",\"2026-12-30T07:56:54+08:00\",\"2026-12-30T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],1.4,2.15,4.5,1.7,1.7,228.5,1.66,1.74,{\"11\":4.1,\"12\":4.2,\"13\":6.9,\"14\":9.7,\"15\":13,\"16\":17,\"01\":5.15,\"02\":5.5,\"03\":9.5,\"04\":16,\"05\":26,\"06\":22}]",
+        "stamp": "[\"BKT\",\"2026-12-29\",\"2026-12-30\",\"12-30 11:30\",\"周二314\",\"LAL\",\"HOU\",\"2026-12-30T07:17:18+08:00\",\"2026-12-30T08:17:18+08:00\",\"2026-12-30T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],1.4,2.15,4.5,1.7,1.7,228.5,1.66,1.74,{\"11\":4.1,\"12\":4.2,\"13\":6.9,\"14\":9.7,\"15\":13,\"16\":17,\"01\":5.15,\"02\":5.5,\"03\":9.5,\"04\":16,\"05\":26,\"06\":22}]",
         "score": [
           113,
           112
@@ -4748,28 +4748,38 @@
   ],
   "latestIntel": [
     {
-      "id": "new_C_NBA_401910219_HDC_H_4.5",
-      "time": "2026-12-30 06:56:54",
-      "sport": "basketball",
-      "category": "line",
-      "title": "周二314 让分 让分主胜 (主+4.5)",
-      "summary": "赛前参考 SP 1.7，请核实临场数据。",
-      "source": "云端巡航",
-      "unread": true
-    },
-    {
       "id": "news_50913810",
-      "time": "2026-12-30 06:54",
+      "time": "2026-12-30 07:15",
       "sport": "football",
       "category": "news",
-      "title": "Roberto De Zerbi: I 'loved' Omar Marmoush's reaction to public dressing down",
+      "title": "Roberto De Zerbi: I 'love' Omar Marmoush's reaction to public dressing down",
       "summary": "Roberto De Zerbi loved the reaction of Tottenham forward Omar Marmoush after his public dressing down, but was critical of referee Jared Gillett following Tuesd",
       "source": "ESPN",
       "unread": true
     },
     {
+      "id": "news_50914002",
+      "time": "2026-12-30 07:12",
+      "sport": "football",
+      "category": "news",
+      "title": "Hislop: Spurs should have been prepared for quick Brighton free-kick",
+      "summary": "Shaka Hislop believes that Tottenham should have prepared for Brighton's free-kick, arguing that the team should have dealt with the situation better.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50911824",
+      "time": "2026-12-30 07:12",
+      "sport": "football",
+      "category": "news",
+      "title": "Donnarumma benched as replacement Rulli impresses in Man City draw at Everton",
+      "summary": "Manchester City boss Enzo Maresca said Gerónimo Rulli has given him a selection dilemma after impressing in place of Gianluigi Donnarumma during Tuesday's draw ",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
       "id": "news_50913830",
-      "time": "2026-12-30 06:50",
+      "time": "2026-12-30 07:12",
       "sport": "football",
       "category": "news",
       "title": "Onuoha: Man City 'missed an opportunity' against Everton",
@@ -4778,12 +4788,32 @@
       "unread": true
     },
     {
-      "id": "news_50911824",
-      "time": "2026-12-30 06:45",
+      "id": "news_50913113",
+      "time": "2026-12-30 06:57",
+      "sport": "basketball",
+      "category": "news",
+      "title": "Victor Wembanyama, Giannis Antetokounmpo lead All-Star vote",
+      "summary": "The Spurs' Victor Wembanyama is the early vote leader for the NBA All-Star Game in the Western Conference, while Miami's Giannis Antetokounmpo tops the East.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50913919",
+      "time": "2026-12-30 06:57",
       "sport": "football",
       "category": "news",
-      "title": "Gianluigi Donnarumma benched after series of errors as Man City draw at Everton",
-      "summary": "Gianluigi Donnarumma was dropped by Manchester City manager Enzo Maresca for their clash with Everton following a series of high-profile mistakes.",
+      "title": "Anton Stach nets excellent brace against Hull",
+      "summary": "Anton Stach scores a brace to help Leeds defeat Hull 5-0, bringing an end to the Tigers' unbeaten run at home in the Premier League.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546142_2026-12-29T22:50Z",
+      "time": "2026-12-30 06:50",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Darius Garland · Out",
+      "summary": "Garland (ankle) has been ruled out for Tuesday's game at Indiana.",
       "source": "ESPN",
       "unread": true
     },
@@ -4814,36 +4844,6 @@
       "category": "news",
       "title": "Mikel Arteta hints at increased Arsenal role for Max Dowman",
       "summary": "Arsenal boss Mikel Arteta has hinted Max Dowman is set to play a more prominent role in the second half of the season after suggesting he \"needs to feel importa",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50911531",
-      "time": "2026-12-30 06:29",
-      "sport": "football",
-      "category": "news",
-      "title": "Everton vs Manchester City LIVE: Premier League updates as Enzo Maresca drops Gianluigi Donnarumma from starting XI",
-      "summary": "The festive Premier League action continued as Manchester City were frustrated by Everton on Merseyside.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50813232",
-      "time": "2026-12-30 06:23",
-      "sport": "football",
-      "category": "news",
-      "title": "Haaland's scoring streak ends as Man City held to draw by Everton",
-      "summary": "A lackluster Manchester City missed the chance to put pressure on Premier League leaders Arsenal after a 0-0 draw at Everton.\n",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50913113",
-      "time": "2026-12-30 06:22",
-      "sport": "basketball",
-      "category": "news",
-      "title": "Victor Wembanyama, Giannis Antetokounmpo lead All-Star vote",
-      "summary": "The Spurs' Victor Wembanyama is the early vote leader for the NBA All-Star Game in the Western Conference, while Miami's Giannis Antetokounmpo tops the East.",
       "source": "ESPN",
       "unread": true
     },
@@ -5128,36 +5128,6 @@
       "unread": true
     },
     {
-      "id": "inj_546109_2026-12-29T17:51Z",
-      "time": "2026-12-30 01:51",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Baba Miller · Day-To-Day",
-      "summary": "Miller (foot) has been upgraded to probable for Tuesday's game at Indiana.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_546107_2026-12-29T17:47Z",
-      "time": "2026-12-30 01:47",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Isaiah Jackson · Out",
-      "summary": "Jackson (illness) has been upgraded to probable for Tuesday's game against Indiana, per the Clippers' official injury report.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_546105_2026-12-29T17:43Z",
-      "time": "2026-12-30 01:43",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Darius Garland · Day-To-Day",
-      "summary": "Garland (ankle) has been downgraded to doubtful for Tuesday's game against Indiana, per the Clippers' official injury report.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_546061_2026-12-29T15:42Z",
       "time": "2026-12-29 23:42",
       "sport": "basketball",
@@ -5364,66 +5334,6 @@
       "category": "injury",
       "title": "Jaylin Williams · Out",
       "summary": "Williams (illness) is out for Tuesday's game against the Bucks.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545993_2026-12-28T23:11Z",
-      "time": "2026-12-29 07:11",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Mouhamed Gueye · Out",
-      "summary": "Gueye (foot) will be re-evaluated in approximately two weeks, Brad Rowland of the Locked On Podcast Network reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545992_2026-12-28T23:11Z",
-      "time": "2026-12-29 07:11",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Aaron Wiggins · Out",
-      "summary": "Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximately seven to 10 days, per Brad Rowland of the Lock",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545991_2026-12-28T23:10Z",
-      "time": "2026-12-29 07:10",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Jalen Johnson · Out",
-      "summary": "Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked On Podcast Network reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545990_2026-12-28T23:05Z",
-      "time": "2026-12-29 07:05",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Jordan McLaughlin · Day-To-Day",
-      "summary": "McLaughlin (illness) is questionable for Tuesday's game against the Grizzlies.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545989_2026-12-28T23:03Z",
-      "time": "2026-12-29 07:03",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Victor Wembanyama · Day-To-Day",
-      "summary": "Wembanyama (left ankle sprain) is questionable for Tuesday's game against the Grizzlies.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545988_2026-12-28T22:58Z",
-      "time": "2026-12-29 06:58",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Tobi Lawal · Out",
-      "summary": "Lawal (ankle) has been ruled out for Tuesday's game against the Heat.",
       "source": "ESPN",
       "unread": true
     },
@@ -5646,6 +5556,96 @@
       "summary": "This week, ESPN's A-League Stocks delivers its Christmas verdict: who's getting presents, who's getting coal, and who's giving fans reason to worry?",
       "source": "ESPN",
       "unread": true
+    },
+    {
+      "id": "news_50846543",
+      "time": "2026-12-22 04:21",
+      "sport": "football",
+      "category": "news",
+      "title": "Transfer rumors, news: Arsenal prepared to sign Antonio Nusa in club-record deal",
+      "summary": "Arsenal could need to spend €100m in transfer fees to get Antonio Nusa from RB Leipzig, a figure they're prepared to pay. Transfer Talk has the latest.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50828608",
+      "time": "2026-12-20 07:43",
+      "sport": "football",
+      "category": "news",
+      "title": "USMNT star Christian Pulisic scores 50th AC Milan goal in draw with Como",
+      "summary": "Christian Pulisic scored his 50th goal for AC Milan in a 1-1 draw with Como at home on Saturday.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50825216",
+      "time": "2026-12-20 07:40",
+      "sport": "football",
+      "category": "news",
+      "title": "Players' union blasts Perth Glory over late payments as A-Leagues CBA nears",
+      "summary": "The PFA has blasted Perth Glory over what the players' union says is an unacceptable \"pattern of non-payment\" by the A-League side, as talks over a collective b",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50822547",
+      "time": "2026-12-19 10:14",
+      "sport": "football",
+      "category": "news",
+      "title": "Bayern overcome 'difficult times' to end 'outstanding' year with latest record",
+      "summary": "Bayern Munich coach Vincent Kompany said his team deserved to end an \"outstanding\" year with a victory, while acknowledging their challenging times in recent we",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50821749",
+      "time": "2026-12-19 08:18",
+      "sport": "football",
+      "category": "news",
+      "title": "Gattuso quips leader Lazio met 'safety' after rout of Frosinone",
+      "summary": "After unbeaten Serie A leaders Lazio demolished Frosinone 6-2 on Friday, coach Gennaro Gattuso quipped that his side has met only its preseason goal of avoiding",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50821440",
+      "time": "2026-12-19 07:03",
+      "sport": "football",
+      "category": "news",
+      "title": "Will Nusa end up at Arsenal or PSG?",
+      "summary": "The FC TV crew react to Antonio Nusa being linked to Arsenal and Paris Saint Germain in the January transfer window.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50821440",
+      "time": "2026-12-19 07:03",
+      "sport": "football",
+      "category": "news",
+      "title": "Will Nusa end up at Arsenal or PSG?",
+      "summary": "The FC TV crew react to Antonio Nusa being linked to Arsenal and Paris Saint Germain in the January transfer window.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50817775",
+      "time": "2026-12-19 03:18",
+      "sport": "football",
+      "category": "news",
+      "title": "Marseille docked one point in financial watchdog ruling",
+      "summary": "French soccer club Marseille has been docked one point by the French league's financial watchdog.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50819562",
+      "time": "2026-12-19 02:01",
+      "sport": "football",
+      "category": "news",
+      "title": "Amorim 'really happy' at AC Milan after 'difficult time' in career at Man United",
+      "summary": "Ruben Amorim is relishing his \"truly special\" period as AC Milan manager following a \"difficult time\" in his career at Manchester United.",
+      "source": "ESPN",
+      "unread": true
     }
   ],
   "games": [
@@ -5746,7 +5746,7 @@
       "completed": false,
       "spHome": 1.463,
       "spAway": 2.8,
-      "sharpTotLine": 233.5,
+      "sharpTotLine": 234.5,
       "sharpHdcLine": -5.5
     },
     {
