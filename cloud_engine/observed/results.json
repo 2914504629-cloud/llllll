@@ -248,5 +248,15 @@
     "sh": 110,
     "sport": "BKT",
     "time": "12-29 10:00"
+  },
+  "NBA_401910210": {
+    "awayKey": "MIN",
+    "homeKey": "DEN",
+    "league": "NBA",
+    "matchYmd": "2026-12-29",
+    "sa": 113,
+    "sh": 101,
+    "sport": "BKT",
+    "time": "12-29 11:30"
   }
 }
