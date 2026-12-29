@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-29T01:08:23.604752+00:00",
-  "beijing_time": "2026-12-29 09:08:23",
+  "updated_at": "2026-12-29T01:28:44.948501+00:00",
+  "beijing_time": "2026-12-29 09:28:44",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -974,8 +974,8 @@
       "awayKey": "WELPH",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T16:33:00+08:00",
-      "fetchedAt": "2026-12-29T09:08:23+08:00",
-      "expiresAt": "2026-12-29T10:08:23+08:00",
+      "fetchedAt": "2026-12-29T09:28:44+08:00",
+      "expiresAt": "2026-12-29T10:28:44+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1116,7 +1116,7 @@
           },
           "eventId": "FTB_401892112"
         },
-        "stamp": "[\"FTB\",\"2026-12-29\",\"2026-12-29\",\"12-29 16:45\",\"周二001\",\"MELVIC\",\"WELPH\",\"2026-12-29T09:08:23+08:00\",\"2026-12-29T10:08:23+08:00\",\"2026-12-29T16:33:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.01,3.3,2.95,-1,[4.17,3.8,1.57],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-29\",\"2026-12-29\",\"12-29 16:45\",\"周二001\",\"MELVIC\",\"WELPH\",\"2026-12-29T09:28:44+08:00\",\"2026-12-29T10:28:44+08:00\",\"2026-12-29T16:33:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.01,3.3,2.95,-1,[4.17,3.8,1.57],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -1169,8 +1169,8 @@
       "awayKey": "GSW",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-28T21:36:00+08:00",
-      "fetchedAt": "2026-12-29T09:08:23+08:00",
-      "expiresAt": "2026-12-29T10:08:23+08:00",
+      "fetchedAt": "2026-12-29T09:28:44+08:00",
+      "expiresAt": "2026-12-29T10:28:44+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1322,7 +1322,7 @@
           },
           "eventId": "NBA_401910209"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 10:00\",\"周一304\",\"PHX\",\"GSW\",\"2026-12-29T09:08:23+08:00\",\"2026-12-29T10:08:23+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.95,1.08,-9.5,1.7,1.7,219.5,1.7,1.7,{\"11\":8,\"12\":8.6,\"13\":16,\"14\":25,\"15\":40,\"16\":44,\"01\":5.35,\"02\":3.65,\"03\":4.6,\"04\":6.2,\"05\":8.3,\"06\":7}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 10:00\",\"周一304\",\"PHX\",\"GSW\",\"2026-12-29T09:28:44+08:00\",\"2026-12-29T10:28:44+08:00\",\"2026-12-28T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.95,1.08,-9.5,1.7,1.7,219.5,1.7,1.7,{\"11\":8,\"12\":8.6,\"13\":16,\"14\":25,\"15\":40,\"16\":44,\"01\":5.35,\"02\":3.65,\"03\":4.6,\"04\":6.2,\"05\":8.3,\"06\":7}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1368,8 +1368,8 @@
       "awayKey": "MIN",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T11:05:00+08:00",
-      "fetchedAt": "2026-12-29T09:08:23+08:00",
-      "expiresAt": "2026-12-29T10:08:23+08:00",
+      "fetchedAt": "2026-12-29T09:28:44+08:00",
+      "expiresAt": "2026-12-29T10:28:44+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1521,7 +1521,7 @@
           },
           "eventId": "NBA_401910210"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 11:30\",\"周一305\",\"DEN\",\"MIN\",\"2026-12-29T09:08:23+08:00\",\"2026-12-29T10:08:23+08:00\",\"2026-12-29T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,231.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":12,\"14\":19,\"15\":34,\"16\":40,\"01\":4,\"02\":3.95,\"03\":6,\"04\":8.75,\"05\":11,\"06\":12}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 11:30\",\"周一305\",\"DEN\",\"MIN\",\"2026-12-29T09:28:44+08:00\",\"2026-12-29T10:28:44+08:00\",\"2026-12-29T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,231.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":12,\"14\":19,\"15\":34,\"16\":40,\"01\":4,\"02\":3.95,\"03\":6,\"04\":8.75,\"05\":11,\"06\":12}]",
         "score": [
           112,
           118
@@ -1535,22 +1535,72 @@
   ],
   "latestIntel": [
     {
-      "id": "inj_-64956_2026-12-29T00:55Z",
-      "time": "2026-12-29 08:55",
+      "id": "inj_546021_2026-12-29T01:19Z",
+      "time": "2026-12-29 09:19",
       "sport": "basketball",
       "category": "injury",
-      "title": "Leaky Black · Out",
-      "summary": "Black (ankle) won't play in Sunday's game against the Jazz.",
+      "title": "Luka Doncic · Day-To-Day",
+      "summary": "Doncic (quadriceps) is listed as questionable for Tuesday's game against the Rockets.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546020_2026-12-29T01:14Z",
+      "time": "2026-12-29 09:14",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Cameron Carr · Out",
+      "summary": "Carr (hip) is out for Tuesday's game against the Rockets.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546019_2026-12-29T01:14Z",
+      "time": "2026-12-29 09:14",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Joel Embiid · Day-To-Day",
+      "summary": "Embiid (ankle) is listed as questionable for Tuesday's game against the Kings.",
       "source": "ESPN",
       "unread": true
     },
     {
       "id": "news_50905088",
-      "time": "2026-12-29 08:53",
+      "time": "2026-12-29 09:13",
       "sport": "basketball",
       "category": "news",
       "title": "Warriors' Stephen Curry day-to-day with right knee bone bruise",
-      "summary": "The Warriors say Stephen Curry will be listed as day-to-day with a right knee bone bruise after an MRI on Monday revealed no structural damage.",
+      "summary": "The Warriors say Stephen Curry will be listed as day-to-day because of a right knee bone bruise after an MRI on Monday revealed no structural damage.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546016_2026-12-29T01:08Z",
+      "time": "2026-12-29 09:08",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "LeBron James · Day-To-Day",
+      "summary": "James (back) is listed as questionable for Tuesday's game against the Kings.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_NBA_401910208_in_8_15",
+      "time": "2026-12-29 09:00",
+      "sport": "basketball",
+      "category": "score",
+      "title": "骑士 8:15 凯尔特人",
+      "summary": "NBA · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546014_2026-12-29T00:58Z",
+      "time": "2026-12-29 08:58",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Leaky Black · Out",
+      "summary": "Black (ankle) won't play in Tuesday's game against the 76ers.",
       "source": "ESPN",
       "unread": true
     },
@@ -1565,11 +1615,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910207_in_26_27",
+      "id": "score_NBA_401910207_in_39_36",
       "time": "2026-12-29 08:30",
       "sport": "basketball",
       "category": "score",
-      "title": "鹈鹕 26:27 猛龙",
+      "title": "鹈鹕 39:36 猛龙",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -2115,36 +2165,6 @@
       "unread": true
     },
     {
-      "id": "inj_-64931_2026-12-28T15:55Z",
-      "time": "2026-12-28 23:55",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Cameron Carr · Day-To-Day",
-      "summary": "Carr (hip) is out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_-64926_2026-12-28T15:28Z",
-      "time": "2026-12-28 23:28",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "LeBron James · Day-To-Day",
-      "summary": "James (back) has been ruled out for Sunday's game against the Clippers.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_-64919_2026-12-28T15:27Z",
-      "time": "2026-12-28 23:27",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Luka Doncic · Day-To-Day",
-      "summary": "Doncic (quadriceps) has been ruled out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_-64918_2026-12-28T15:26Z",
       "time": "2026-12-28 23:26",
       "sport": "basketball",
@@ -2161,16 +2181,6 @@
       "category": "injury",
       "title": "John Collins · Day-To-Day",
       "summary": "Collins (ankle) has been ruled out for Sunday's game against the Trail Blazers.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_-64916_2026-12-28T15:25Z",
-      "time": "2026-12-28 23:25",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Robert Williams III · Day-To-Day",
-      "summary": "Williams (rest) has been ruled out for Sunday's game against Detroit.",
       "source": "ESPN",
       "unread": true
     },
@@ -2421,16 +2431,6 @@
       "category": "news",
       "title": "Transfer rumors, news: Man United's Marcus Rashford to join Harry Kane at Bayern?",
       "summary": "Manchester United forward Marcus Rashford is being tracked by Bayern for a January move. Transfer Talk has the latest.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "score_FTB_401885351_post_0_4",
-      "time": "2026-12-27 23:30",
-      "sport": "football",
-      "category": "score",
-      "title": "圣克拉拉 4:0 阿马多拉之星",
-      "summary": "葡超 · 完场",
       "source": "ESPN",
       "unread": true
     }
@@ -2686,8 +2686,8 @@
       "awayKey": "NOP",
       "home": "猛龙",
       "away": "鹈鹕",
-      "sh": 27,
-      "sa": 26,
+      "sh": 36,
+      "sa": 39,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2706,15 +2706,15 @@
       "awayKey": "CLE",
       "home": "凯尔特人",
       "away": "骑士",
-      "sh": 0,
-      "sa": 0,
+      "sh": 15,
+      "sa": 8,
       "seasonType": 2,
-      "phase": "pre",
+      "phase": "in",
       "completed": false,
-      "spHome": 1.2538,
-      "spAway": 4.11,
-      "sharpTotLine": 221.5,
-      "sharpHdcLine": -9.5
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     },
     {
       "eventId": "NBA_401910209",
