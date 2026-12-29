@@ -298,10 +298,12 @@
     "GILV": -1.098,
     "AROU": 1.098,
     "FCPORTO": 6.902,
-    "NACPT": -6.902
+    "NACPT": -6.902,
+    "MELVIC": -9.098,
+    "WELPH": 9.098
   },
-  "ftbXpCount": 32,
-  "updated_at": "2026-12-29T10:40:37.847006+00:00",
+  "ftbXpCount": 33,
+  "updated_at": "2026-12-29T10:46:03.841058+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910208_HILO_U_227.5",
@@ -1436,6 +1438,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401892112": {
+      "eventId": "FTB_401892112",
+      "sport": "FTB",
+      "matchYmd": "2026-12-29",
+      "time": "12-29 16:45",
+      "league": "澳超",
+      "homeKey": "MELVIC",
+      "awayKey": "WELPH",
+      "home": "墨尔本胜利",
+      "away": "惠灵顿凤凰",
+      "sh": 1,
+      "sa": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1456,7 +1477,8 @@
     "FTB_401892113": true,
     "FTB_401885354": true,
     "FTB_401885355": true,
-    "FTB_401885352": true
+    "FTB_401885352": true,
+    "FTB_401892112": true
   },
   "ftbRatings": {
     "AVL": {
@@ -1602,6 +1624,14 @@
     "NACPT": {
       "off": -0.0072,
       "defense": 0.0604
+    },
+    "MELVIC": {
+      "off": -0.0196,
+      "defense": 0.0328
+    },
+    "WELPH": {
+      "off": 0.0328,
+      "defense": -0.0196
     }
   },
   "dynamicGates": {

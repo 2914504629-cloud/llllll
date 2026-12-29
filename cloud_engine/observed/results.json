@@ -69,6 +69,16 @@
     "sport": "FTB",
     "time": "12-29 02:45"
   },
+  "FTB_401892112": {
+    "awayKey": "WELPH",
+    "homeKey": "MELVIC",
+    "league": "澳超",
+    "matchYmd": "2026-12-29",
+    "sa": 2,
+    "sh": 1,
+    "sport": "FTB",
+    "time": "12-29 16:45"
+  },
   "FTB_401892113": {
     "awayKey": "MACFC",
     "homeKey": "SYDFC",
