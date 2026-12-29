@@ -1,5 +1,5 @@
 {
-  "xpCount": 40,
+  "xpCount": 41,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -25,7 +25,8 @@
     "NBA_401910203": true,
     "NBA_401910204": true,
     "NBA_401910205": true,
-    "NBA_401910206": true
+    "NBA_401910206": true,
+    "NBA_401910207": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -240,9 +241,9 @@
     "UTA": 0.207,
     "IND": 6.874,
     "BKN": -0.299,
-    "NOP": -6.744,
+    "NOP": -13.488,
     "ORL": 13.337,
-    "TOR": -6.744,
+    "TOR": 0.0,
     "CHI": -9.256,
     "DET": 15.644,
     "DAL": 6.744,
@@ -293,7 +294,7 @@
     "NACPT": -6.902
   },
   "ftbXpCount": 32,
-  "updated_at": "2026-12-29T02:55:06.183224+00:00",
+  "updated_at": "2026-12-29T03:10:39.372293+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910208_HILO_U_227.5",
@@ -1338,6 +1339,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910207": {
+      "eventId": "NBA_401910207",
+      "sport": "BKT",
+      "matchYmd": "2026-12-29",
+      "time": "12-29 08:30",
+      "league": "NBA",
+      "homeKey": "TOR",
+      "awayKey": "NOP",
+      "home": "猛龙",
+      "away": "鹈鹕",
+      "sh": 108,
+      "sa": 95,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1578,16 +1599,16 @@
       "defense": -0.0368
     },
     "NOP": {
-      "off": -0.08,
-      "defense": -0.04
+      "off": -0.7248,
+      "defense": -0.24
     },
     "ORL": {
       "off": -0.808,
       "defense": -1.7216
     },
     "TOR": {
-      "off": -0.96,
-      "defense": -0.8
+      "off": -1.16,
+      "defense": -1.4448
     },
     "CHI": {
       "off": -0.32,
