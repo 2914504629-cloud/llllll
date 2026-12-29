@@ -228,5 +228,15 @@
     "sh": 108,
     "sport": "BKT",
     "time": "12-29 08:30"
+  },
+  "NBA_401910208": {
+    "awayKey": "CLE",
+    "homeKey": "BOS",
+    "league": "NBA",
+    "matchYmd": "2026-12-29",
+    "sa": 120,
+    "sh": 134,
+    "sport": "BKT",
+    "time": "12-29 09:00"
   }
 }
