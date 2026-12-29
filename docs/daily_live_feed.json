@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-29T02:09:46.591690+00:00",
-  "beijing_time": "2026-12-29 10:09:46",
+  "updated_at": "2026-12-29T02:30:16.948375+00:00",
+  "beijing_time": "2026-12-29 10:30:16",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -972,8 +972,8 @@
       "awayKey": "WELPH",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T16:33:00+08:00",
-      "fetchedAt": "2026-12-29T10:09:46+08:00",
-      "expiresAt": "2026-12-29T11:09:46+08:00",
+      "fetchedAt": "2026-12-29T10:30:16+08:00",
+      "expiresAt": "2026-12-29T11:30:16+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1114,7 +1114,7 @@
           },
           "eventId": "FTB_401892112"
         },
-        "stamp": "[\"FTB\",\"2026-12-29\",\"2026-12-29\",\"12-29 16:45\",\"周二001\",\"MELVIC\",\"WELPH\",\"2026-12-29T10:09:46+08:00\",\"2026-12-29T11:09:46+08:00\",\"2026-12-29T16:33:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.01,3.3,2.95,-1,[4.17,3.8,1.57],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-29\",\"2026-12-29\",\"12-29 16:45\",\"周二001\",\"MELVIC\",\"WELPH\",\"2026-12-29T10:30:16+08:00\",\"2026-12-29T11:30:16+08:00\",\"2026-12-29T16:33:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.01,3.3,2.95,-1,[4.17,3.8,1.57],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
@@ -1167,8 +1167,8 @@
       "awayKey": "MIN",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-29T11:05:00+08:00",
-      "fetchedAt": "2026-12-29T10:09:46+08:00",
-      "expiresAt": "2026-12-29T11:09:46+08:00",
+      "fetchedAt": "2026-12-29T10:30:16+08:00",
+      "expiresAt": "2026-12-29T11:30:16+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1320,7 +1320,7 @@
           },
           "eventId": "NBA_401910210"
         },
-        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 11:30\",\"周一305\",\"DEN\",\"MIN\",\"2026-12-29T10:09:46+08:00\",\"2026-12-29T11:09:46+08:00\",\"2026-12-29T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,231.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":12,\"14\":19,\"15\":34,\"16\":40,\"01\":4,\"02\":3.95,\"03\":6,\"04\":8.75,\"05\":11,\"06\":12}]",
+        "stamp": "[\"BKT\",\"2026-12-28\",\"2026-12-29\",\"12-29 11:30\",\"周一305\",\"DEN\",\"MIN\",\"2026-12-29T10:30:16+08:00\",\"2026-12-29T11:30:16+08:00\",\"2026-12-29T11:05:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],false,null,[],0,0,0,0,[0,0,0],2.78,1.22,-5.5,1.7,1.7,231.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":12,\"14\":19,\"15\":34,\"16\":40,\"01\":4,\"02\":3.95,\"03\":6,\"04\":8.75,\"05\":11,\"06\":12}]",
         "score": [
           112,
           118
@@ -1333,6 +1333,36 @@
     }
   ],
   "latestIntel": [
+    {
+      "id": "news_50902680",
+      "time": "2026-12-29 10:16",
+      "sport": "basketball",
+      "category": "news",
+      "title": "Nuggets grant veteran DeMar DeRozan his release",
+      "summary": "The Nuggets granted veteran wing DeMar DeRozan his release on Monday, ending the partnership less than halfway through DeRozan's lone season in Denver.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546026_2026-12-29T02:05Z",
+      "time": "2026-12-29 10:05",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Rui Hachimura · Out",
+      "summary": "Hachimura (illness) is out for Monday's matchup with Minnesota.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_NBA_401910209_in_16_21",
+      "time": "2026-12-29 10:00",
+      "sport": "basketball",
+      "category": "score",
+      "title": "勇士 16:21 太阳",
+      "summary": "NBA · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
     {
       "id": "inj_546023_2026-12-29T01:29Z",
       "time": "2026-12-29 09:29",
@@ -1404,11 +1434,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910208_in_51_55",
+      "id": "score_NBA_401910208_in_56_60",
       "time": "2026-12-29 09:00",
       "sport": "basketball",
       "category": "score",
-      "title": "骑士 51:55 凯尔特人",
+      "title": "骑士 56:60 凯尔特人",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -1434,11 +1464,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910207_in_54_74",
+      "id": "score_NBA_401910207_in_69_86",
       "time": "2026-12-29 08:30",
       "sport": "basketball",
       "category": "score",
-      "title": "鹈鹕 54:74 猛龙",
+      "title": "鹈鹕 69:86 猛龙",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -1764,16 +1794,6 @@
       "unread": true
     },
     {
-      "id": "news_50902680",
-      "time": "2026-12-29 04:20",
-      "sport": "basketball",
-      "category": "news",
-      "title": "Sources: Nuggets granting veteran DeMar DeRozan his release",
-      "summary": "The Nuggets are granting veteran wing DeMar DeRozan his release, league sources told ESPN's Shams Charania, ending the partnership less than halfway through DeR",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_545963_2026-12-28T20:16Z",
       "time": "2026-12-29 04:16",
       "sport": "basketball",
@@ -1830,16 +1850,6 @@
       "category": "injury",
       "title": "Terrence Shannon Jr. · Out",
       "summary": "Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_545954_2026-12-28T20:06Z",
-      "time": "2026-12-29 04:06",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Rui Hachimura · Day-To-Day",
-      "summary": "Hachimura (illness) is doubtful for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",
       "source": "ESPN",
       "unread": true
     },
@@ -2222,16 +2232,6 @@
       "summary": "英超 · 完场",
       "source": "ESPN",
       "unread": true
-    },
-    {
-      "id": "score_FTB_401879195_post_0_2",
-      "time": "2026-12-28 00:30",
-      "sport": "football",
-      "category": "score",
-      "title": "曼联 2:0 诺丁汉森林",
-      "summary": "英超 · 完场",
-      "source": "ESPN",
-      "unread": true
     }
   ],
   "games": [
@@ -2485,8 +2485,8 @@
       "awayKey": "NOP",
       "home": "猛龙",
       "away": "鹈鹕",
-      "sh": 74,
-      "sa": 54,
+      "sh": 86,
+      "sa": 69,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2505,8 +2505,8 @@
       "awayKey": "CLE",
       "home": "凯尔特人",
       "away": "骑士",
-      "sh": 55,
-      "sa": 51,
+      "sh": 60,
+      "sa": 56,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2525,15 +2525,15 @@
       "awayKey": "GSW",
       "home": "太阳",
       "away": "勇士",
-      "sh": 0,
-      "sa": 0,
+      "sh": 21,
+      "sa": 16,
       "seasonType": 2,
-      "phase": "pre",
+      "phase": "in",
       "completed": false,
-      "spHome": 1.3067,
-      "spAway": 3.63,
-      "sharpTotLine": 219.5,
-      "sharpHdcLine": -8.5
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     },
     {
       "eventId": "NBA_401910210",
