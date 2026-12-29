@@ -251,7 +251,8 @@
     "inj_546117_2026-12-29T18:30Z": "2026-12-30 02:51:45",
     "inj_546122_2026-12-29T19:33Z": "2026-12-30 03:52:50",
     "inj_546121_2026-12-29T19:29Z": "2026-12-30 03:52:50",
-    "inj_-64977_2026-12-29T20:33Z": "2026-12-30 04:37:42"
+    "inj_-64977_2026-12-29T20:33Z": "2026-12-30 04:37:42",
+    "inj_546123_2026-12-29T20:34Z": "2026-12-30 04:54:00"
   },
   "teamEloOffsets": {
     "NYK": 0.543,
@@ -323,10 +324,12 @@
     "FCPORTO": 6.902,
     "NACPT": -6.902,
     "MELVIC": -9.098,
-    "WELPH": 9.098
+    "WELPH": 9.098,
+    "CASAPIA": -1.098,
+    "FAMPT": 1.098
   },
-  "ftbXpCount": 33,
-  "updated_at": "2026-12-29T20:37:42.911303+00:00",
+  "ftbXpCount": 34,
+  "updated_at": "2026-12-29T20:54:00.448762+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910208_HILO_U_227.5",
@@ -1480,6 +1483,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401885357": {
+      "eventId": "FTB_401885357",
+      "sport": "FTB",
+      "matchYmd": "2026-12-30",
+      "time": "12-30 02:45",
+      "league": "葡超",
+      "homeKey": "CASAPIA",
+      "awayKey": "FAMPT",
+      "home": "卡萨皮亚",
+      "away": "法马利康",
+      "sh": 2,
+      "sa": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1501,7 +1523,8 @@
     "FTB_401885354": true,
     "FTB_401885355": true,
     "FTB_401885352": true,
-    "FTB_401892112": true
+    "FTB_401892112": true,
+    "FTB_401885357": true
   },
   "ftbRatings": {
     "AVL": {
@@ -1655,6 +1678,14 @@
     "WELPH": {
       "off": 0.0328,
       "defense": -0.0196
+    },
+    "CASAPIA": {
+      "off": 0.0204,
+      "defense": 0.0328
+    },
+    "FAMPT": {
+      "off": 0.0328,
+      "defense": 0.0204
     }
   },
   "dynamicGates": {
