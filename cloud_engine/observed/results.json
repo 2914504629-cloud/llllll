@@ -49,6 +49,16 @@
     "sport": "FTB",
     "time": "12-31 03:30"
   },
+  "FTB_401879189": {
+    "awayKey": "CHE",
+    "homeKey": "IPS",
+    "league": "英超",
+    "matchYmd": "2026-12-31",
+    "sa": 4,
+    "sh": 0,
+    "sport": "FTB",
+    "time": "12-31 04:15"
+  },
   "FTB_401879190": {
     "awayKey": "LEE",
     "homeKey": "HUL",
