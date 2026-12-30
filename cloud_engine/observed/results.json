@@ -29,6 +29,16 @@
     "sport": "FTB",
     "time": "12-27 22:00"
   },
+  "FTB_401879187": {
+    "awayKey": "NFO",
+    "homeKey": "NEW",
+    "league": "英超",
+    "matchYmd": "2026-12-31",
+    "sa": 2,
+    "sh": 2,
+    "sport": "FTB",
+    "time": "12-31 03:30"
+  },
   "FTB_401879188": {
     "awayKey": "SUN",
     "homeKey": "MUN",
@@ -68,6 +78,16 @@
     "sh": 0,
     "sport": "FTB",
     "time": "12-30 04:15"
+  },
+  "FTB_401879193": {
+    "awayKey": "BOU",
+    "homeKey": "CRY",
+    "league": "英超",
+    "matchYmd": "2026-12-31",
+    "sa": 2,
+    "sh": 0,
+    "sport": "FTB",
+    "time": "12-31 03:30"
   },
   "FTB_401879195": {
     "awayKey": "NFO",
