@@ -327,7 +327,11 @@
     "inj_546345_2026-12-30T21:26Z": "2026-12-31 05:47:13",
     "inj_546344_2026-12-30T21:23Z": "2026-12-31 05:47:13",
     "inj_546347_2026-12-30T21:53Z": "2026-12-31 06:07:34",
-    "inj_546346_2026-12-30T21:51Z": "2026-12-31 06:07:34"
+    "inj_546346_2026-12-30T21:51Z": "2026-12-31 06:07:34",
+    "inj_546351_2026-12-30T22:10Z": "2026-12-31 06:28:02",
+    "inj_546349_2026-12-30T22:07Z": "2026-12-31 06:28:02",
+    "inj_546348_2026-12-30T22:07Z": "2026-12-31 06:28:02",
+    "inj_546350_2026-12-30T22:08Z": "2026-12-31 06:28:02"
   },
   "teamEloOffsets": {
     "NYK": 0.543,
@@ -362,12 +366,12 @@
     "SAC": -12.537
   },
   "ftbEloOffsets": {
-    "LIV": 9.992,
+    "LIV": 19.02,
     "ARS": 17.033,
     "BRE": 13.259,
     "TOT": 4.133,
     "IPS": -16.093,
-    "AVL": 6.902,
+    "AVL": -2.126,
     "LEE": 2.332,
     "EVE": -9.783,
     "SUN": 2.147,
@@ -405,10 +409,12 @@
     "SLB": 6.902,
     "SCPPT": -6.902,
     "BRIROAR": -9.098,
-    "PERGL": 9.098
+    "PERGL": 9.098,
+    "ESTORIL": -1.098,
+    "ALVERCA": 1.098
   },
-  "ftbXpCount": 45,
-  "updated_at": "2026-12-30T22:07:34.245277+00:00",
+  "ftbXpCount": 47,
+  "updated_at": "2026-12-30T22:28:02.949942+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910222_HILO_U_229.5",
@@ -2035,6 +2041,44 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401879194": {
+      "eventId": "FTB_401879194",
+      "sport": "FTB",
+      "matchYmd": "2026-12-31",
+      "time": "12-31 04:15",
+      "league": "英超",
+      "homeKey": "AVL",
+      "awayKey": "LIV",
+      "home": "阿斯顿维拉",
+      "away": "利物浦",
+      "sh": 2,
+      "sa": 5,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401885356": {
+      "eventId": "FTB_401885356",
+      "sport": "FTB",
+      "matchYmd": "2026-12-31",
+      "time": "12-31 04:15",
+      "league": "葡超",
+      "homeKey": "ESTORIL",
+      "awayKey": "ALVERCA",
+      "home": "埃斯托里尔",
+      "away": "艾华卡",
+      "sh": 1,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -2068,12 +2112,14 @@
     "FTB_401879188": true,
     "FTB_401879193": true,
     "FTB_401879187": true,
-    "FTB_401879189": true
+    "FTB_401879189": true,
+    "FTB_401879194": true,
+    "FTB_401885356": true
   },
   "ftbRatings": {
     "AVL": {
-      "off": 0.0204,
-      "defense": -0.0472
+      "off": 0.0408,
+      "defense": 0.0328
     },
     "LEE": {
       "off": 0.0328,
@@ -2116,8 +2162,8 @@
       "defense": 0.0728
     },
     "LIV": {
-      "off": -0.0072,
-      "defense": -0.0196
+      "off": 0.0728,
+      "defense": 0.0008
     },
     "NEW": {
       "off": 0.0008,
@@ -2245,6 +2291,14 @@
     },
     "PERGL": {
       "off": 0.0728,
+      "defense": -0.0196
+    },
+    "ESTORIL": {
+      "off": -0.0196,
+      "defense": -0.0072
+    },
+    "ALVERCA": {
+      "off": -0.0072,
       "defense": -0.0196
     }
   },

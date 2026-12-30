@@ -99,6 +99,16 @@
     "sport": "FTB",
     "time": "12-31 03:30"
   },
+  "FTB_401879194": {
+    "awayKey": "LIV",
+    "homeKey": "AVL",
+    "league": "英超",
+    "matchYmd": "2026-12-31",
+    "sa": 5,
+    "sh": 2,
+    "sport": "FTB",
+    "time": "12-31 04:15"
+  },
   "FTB_401879195": {
     "awayKey": "NFO",
     "homeKey": "MUN",
@@ -158,6 +168,16 @@
     "sh": 1,
     "sport": "FTB",
     "time": "12-29 02:45"
+  },
+  "FTB_401885356": {
+    "awayKey": "ALVERCA",
+    "homeKey": "ESTORIL",
+    "league": "葡超",
+    "matchYmd": "2026-12-31",
+    "sa": 1,
+    "sh": 1,
+    "sport": "FTB",
+    "time": "12-31 04:15"
   },
   "FTB_401885357": {
     "awayKey": "FAMPT",
