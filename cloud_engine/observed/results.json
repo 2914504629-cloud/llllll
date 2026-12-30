@@ -109,6 +109,16 @@
     "sport": "FTB",
     "time": "12-30 02:45"
   },
+  "FTB_401892111": {
+    "awayKey": "PERGL",
+    "homeKey": "BRIROAR",
+    "league": "澳超",
+    "matchYmd": "2026-12-30",
+    "sa": 3,
+    "sh": 1,
+    "sport": "FTB",
+    "time": "12-30 16:40"
+  },
   "FTB_401892112": {
     "awayKey": "WELPH",
     "homeKey": "MELVIC",

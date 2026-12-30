@@ -371,10 +371,12 @@
     "CASAPIA": -1.098,
     "FAMPT": 1.098,
     "SLB": 6.902,
-    "SCPPT": -6.902
+    "SCPPT": -6.902,
+    "BRIROAR": -9.098,
+    "PERGL": 9.098
   },
-  "ftbXpCount": 38,
-  "updated_at": "2026-12-30T10:31:39.185683+00:00",
+  "ftbXpCount": 39,
+  "updated_at": "2026-12-30T10:41:58.892268+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910219_HDC_H_4.5",
@@ -1838,6 +1840,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401892111": {
+      "eventId": "FTB_401892111",
+      "sport": "FTB",
+      "matchYmd": "2026-12-30",
+      "time": "12-30 16:40",
+      "league": "澳超",
+      "homeKey": "BRIROAR",
+      "awayKey": "PERGL",
+      "home": "布里斯班狮吼",
+      "away": "珀斯光荣",
+      "sh": 1,
+      "sa": 3,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1864,7 +1885,8 @@
     "FTB_401879190": true,
     "FTB_401879186": true,
     "FTB_401879192": true,
-    "FTB_401885350": true
+    "FTB_401885350": true,
+    "FTB_401892111": true
   },
   "ftbRatings": {
     "AVL": {
@@ -2034,6 +2056,14 @@
     "SCPPT": {
       "off": -0.0072,
       "defense": 0.0604
+    },
+    "BRIROAR": {
+      "off": -0.0196,
+      "defense": 0.0728
+    },
+    "PERGL": {
+      "off": 0.0728,
+      "defense": -0.0196
     }
   },
   "dynamicGates": {
