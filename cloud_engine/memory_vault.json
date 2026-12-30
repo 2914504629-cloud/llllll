@@ -320,7 +320,10 @@
     "inj_546334_2026-12-30T20:04Z": "2026-12-31 04:25:08",
     "inj_546339_2026-12-30T20:30Z": "2026-12-31 04:44:27",
     "inj_-65107_2026-12-30T20:33Z": "2026-12-31 04:44:27",
-    "news_50922635": "2026-12-31 05:06:04"
+    "news_50922635": "2026-12-31 05:06:04",
+    "inj_-65118_2026-12-30T21:23Z": "2026-12-31 05:26:31",
+    "inj_546343_2026-12-30T21:21Z": "2026-12-31 05:26:31",
+    "inj_546342_2026-12-30T21:19Z": "2026-12-31 05:26:31"
   },
   "teamEloOffsets": {
     "NYK": 0.543,
@@ -356,15 +359,15 @@
   },
   "ftbEloOffsets": {
     "LIV": 9.992,
-    "ARS": 8.331,
-    "BRE": 4.469,
+    "ARS": 17.033,
+    "BRE": 13.259,
     "TOT": 4.133,
     "IPS": -7.369,
     "AVL": 6.902,
     "LEE": 2.332,
     "EVE": -9.783,
-    "SUN": 9.098,
-    "FUL": -9.098,
+    "SUN": 2.147,
+    "FUL": -17.8,
     "BHA": 10.107,
     "BOU": -6.942,
     "HUL": -10.126,
@@ -376,11 +379,11 @@
     "AUKFC": -6.902,
     "ADELAIDE": 6.902,
     "CCMAR": -6.902,
-    "COV": -9.098,
+    "COV": -17.888,
     "CHE": 9.098,
     "SCLARA": 6.902,
     "ESTAM": -6.902,
-    "MUN": 6.902,
+    "MUN": 13.853,
     "NFO": -6.902,
     "CRY": -0.931,
     "SYDFC": -1.098,
@@ -400,8 +403,8 @@
     "BRIROAR": -9.098,
     "PERGL": 9.098
   },
-  "ftbXpCount": 39,
-  "updated_at": "2026-12-30T21:06:04.564348+00:00",
+  "ftbXpCount": 42,
+  "updated_at": "2026-12-30T21:26:31.302120+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910222_HILO_U_229.5",
@@ -1914,6 +1917,63 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401878730": {
+      "eventId": "FTB_401878730",
+      "sport": "FTB",
+      "matchYmd": "2026-12-31",
+      "time": "12-31 03:30",
+      "league": "英超",
+      "homeKey": "COV",
+      "awayKey": "BRE",
+      "home": "考文垂",
+      "away": "布伦特福德",
+      "sh": 1,
+      "sa": 3,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401879191": {
+      "eventId": "FTB_401879191",
+      "sport": "FTB",
+      "matchYmd": "2026-12-31",
+      "time": "12-31 03:30",
+      "league": "英超",
+      "homeKey": "FUL",
+      "awayKey": "ARS",
+      "home": "富勒姆",
+      "away": "阿森纳",
+      "sh": 1,
+      "sa": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401879188": {
+      "eventId": "FTB_401879188",
+      "sport": "FTB",
+      "matchYmd": "2026-12-31",
+      "time": "12-31 03:30",
+      "league": "英超",
+      "homeKey": "MUN",
+      "awayKey": "SUN",
+      "home": "曼联",
+      "away": "桑德兰",
+      "sh": 2,
+      "sa": 0,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -1941,7 +2001,10 @@
     "FTB_401879186": true,
     "FTB_401879192": true,
     "FTB_401885350": true,
-    "FTB_401892111": true
+    "FTB_401892111": true,
+    "FTB_401878730": true,
+    "FTB_401879191": true,
+    "FTB_401879188": true
   },
   "ftbRatings": {
     "AVL": {
@@ -1957,12 +2020,12 @@
       "defense": -0.017
     },
     "SUN": {
-      "off": 0.0328,
-      "defense": -0.0596
+      "off": -0.0138,
+      "defense": -0.0376
     },
     "FUL": {
-      "off": -0.0596,
-      "defense": 0.08
+      "off": -0.076,
+      "defense": 0.1099
     },
     "BHA": {
       "off": 0.0715,
@@ -1973,8 +2036,8 @@
       "defense": -0.0472
     },
     "BRE": {
-      "off": -0.0472,
-      "defense": -0.0596
+      "off": 0.0246,
+      "defense": -0.076
     },
     "TOT": {
       "off": -0.036,
@@ -2025,8 +2088,8 @@
       "defense": 0.0604
     },
     "COV": {
-      "off": -0.0196,
-      "defense": 0.0728
+      "off": -0.036,
+      "defense": 0.1446
     },
     "CHE": {
       "off": 0.0728,
@@ -2041,8 +2104,8 @@
       "defense": 0.08
     },
     "MUN": {
-      "off": 0.0204,
-      "defense": -0.0472
+      "off": 0.0424,
+      "defense": -0.0938
     },
     "NFO": {
       "off": -0.0472,
@@ -2053,8 +2116,8 @@
       "defense": -0.0072
     },
     "ARS": {
-      "off": -0.0072,
-      "defense": -0.0196
+      "off": 0.0227,
+      "defense": -0.036
     },
     "SYDFC": {
       "off": -0.0196,
