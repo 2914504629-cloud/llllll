@@ -388,5 +388,15 @@
     "sh": 85,
     "sport": "BKT",
     "time": "12-30 11:00"
+  },
+  "NBA_401910219": {
+    "awayKey": "HOU",
+    "homeKey": "LAL",
+    "league": "NBA",
+    "matchYmd": "2026-12-30",
+    "sa": 113,
+    "sh": 131,
+    "sport": "BKT",
+    "time": "12-30 11:30"
   }
 }
