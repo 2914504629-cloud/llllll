@@ -1,5 +1,5 @@
 {
-  "xpCount": 60,
+  "xpCount": 61,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -45,7 +45,8 @@
     "NBA_401910223": true,
     "NBA_401910224": true,
     "NBA_401910225": true,
-    "NBA_401910226": true
+    "NBA_401910226": true,
+    "NBA_401910227": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -411,7 +412,8 @@
     "inj_546515_2026-12-31T21:39Z": "2027-01-01 06:05:13",
     "inj_546518_2026-12-31T21:55Z": "2027-01-01 06:05:13",
     "inj_546517_2026-12-31T21:52Z": "2027-01-01 06:05:13",
-    "inj_546516_2026-12-31T21:49Z": "2027-01-01 06:05:13"
+    "inj_546516_2026-12-31T21:49Z": "2027-01-01 06:05:13",
+    "grade_C_NBA_401910227_HDC_A_-13.5": "2027-01-01 06:17:00"
   },
   "teamEloOffsets": {
     "NYK": 9.791,
@@ -426,7 +428,7 @@
     "DEN": -0.865,
     "WAS": -6.893,
     "POR": -6.098,
-    "ATL": -4.7,
+    "ATL": 1.862,
     "CHA": 17.312,
     "UTA": -9.041,
     "IND": 13.19,
@@ -442,7 +444,7 @@
     "MEM": -12.605,
     "HOU": -22.093,
     "CLE": 0.048,
-    "MIL": -12.844,
+    "MIL": -19.406,
     "SAC": -12.537
   },
   "ftbEloOffsets": {
@@ -494,7 +496,7 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 48,
-  "updated_at": "2026-12-31T22:15:31.075120+00:00",
+  "updated_at": "2026-12-31T22:17:00.070984+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910227_HDC_A_-13.5",
@@ -515,7 +517,7 @@
       "line": -13.5,
       "ruleKind": "BKT_HDC",
       "margin": "",
-      "status": "pending",
+      "status": "lost",
       "sp": 1.7,
       "market": "HDC_A",
       "projection": [
@@ -524,7 +526,12 @@
       ],
       "predProb": 0.62545,
       "evAtLock": 0.06326,
-      "shopWords": "周四307 让分 让分主负 (客+13.5)"
+      "shopWords": "周四307 让分 让分主负 (客+13.5)",
+      "settledDate": "2027-01-01 06:17:00",
+      "finalScore": "111:128",
+      "reflectionTitle": "大比分方向偏差",
+      "reflectionText": "大比分方向偏差，完场 111:128，按赛前盘口 -13.5 核分。复核让步、阵容与赛前估计，避免追补。",
+      "evolutionApplied": "独立经验库已核对"
     },
     {
       "id": "C_NBA_401910226_HILO_U_211.5",
@@ -2388,6 +2395,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910227": {
+      "eventId": "NBA_401910227",
+      "sport": "BKT",
+      "matchYmd": "2027-01-01",
+      "time": "01-01 04:00",
+      "league": "NBA",
+      "homeKey": "ATL",
+      "awayKey": "MIL",
+      "home": "老鹰",
+      "away": "雄鹿",
+      "sh": 128,
+      "sa": 111,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -2625,10 +2652,10 @@
     },
     "bkt_hdc": {
       "name": "篮彩让分",
-      "sampleN": 3,
-      "predAvg": 0.6129166666666667,
-      "actualHit": 1.0,
-      "streakLoss": 0,
+      "sampleN": 4,
+      "predAvg": 0.61605,
+      "actualHit": 0.75,
+      "streakLoss": 1,
       "currentGate": 0.045,
       "confMult": 1.0,
       "status": "基准"
@@ -2664,8 +2691,8 @@
       "defense": 0.1943
     },
     "ATL": {
-      "off": -0.5649,
-      "defense": 0.1769
+      "off": 0.0153,
+      "defense": 0.1711
     },
     "CHA": {
       "off": 0.1962,
@@ -2732,8 +2759,8 @@
       "defense": 0.479
     },
     "MIL": {
-      "off": -1.0319,
-      "defense": 0.0611
+      "off": -1.0377,
+      "defense": 0.6413
     },
     "SAC": {
       "off": -0.2256,
