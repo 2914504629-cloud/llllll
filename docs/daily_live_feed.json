@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-31T23:26:53.532216+00:00",
-  "beijing_time": "2027-01-01 07:26:53",
+  "updated_at": "2026-12-31T23:47:23.868516+00:00",
+  "beijing_time": "2027-01-01 07:47:23",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -1008,8 +1008,8 @@
       "awayKey": "MACFC",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-01T15:48:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1150,7 +1150,7 @@
           },
           "eventId": "FTB_401892108"
         },
-        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 16:00\",\"周五001\",\"WSW\",\"MACFC\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2027-01-01T15:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.47,4.27,4.45,-1,[2.4,3.55,2.27],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 16:00\",\"周五001\",\"WSW\",\"MACFC\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2027-01-01T15:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.47,4.27,4.45,-1,[2.4,3.55,2.27],0,0,0,0,0,0,0,0,null]",
         "score": [
           2,
           1
@@ -1242,8 +1242,8 @@
       "awayKey": "伍尔弗汉普顿",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-01T20:18:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1320,7 +1320,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 20:30\",\"周五002\",\"米尔沃尔\",\"伍尔弗汉普顿\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2027-01-01T20:18:00+08:00\",\"500彩票网\",null,null,[\"HAD\",\"HHAD\"],[],false,true,[],3.21,3.2,1.94,1,[1.65,3.7,3.8],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 20:30\",\"周五002\",\"米尔沃尔\",\"伍尔弗汉普顿\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2027-01-01T20:18:00+08:00\",\"500彩票网\",null,null,[\"HAD\",\"HHAD\"],[],false,true,[],3.21,3.2,1.94,1,[1.65,3.7,3.8],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "报价或场次存在冲突"
@@ -1407,8 +1407,8 @@
       "awayKey": "朴次茅斯",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-01T21:48:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1492,7 +1492,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 23:00\",\"周五003\",\"伯明翰\",\"朴次茅斯\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.6,3.4,4.53,-1,[2.95,3.3,2.01],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 23:00\",\"周五003\",\"伯明翰\",\"朴次茅斯\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.6,3.4,4.53,-1,[2.95,3.3,2.01],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "独立赛程或主客队尚未匹配"
@@ -1579,8 +1579,8 @@
       "awayKey": "女王巡游",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-01T21:48:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1664,7 +1664,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 23:00\",\"周五004\",\"沃特福德\",\"女王巡游\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.79,3.15,2.16,1,[1.52,3.93,4.4],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 23:00\",\"周五004\",\"沃特福德\",\"女王巡游\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.79,3.15,2.16,1,[1.52,3.93,4.4],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "独立赛程或主客队尚未匹配"
@@ -1751,8 +1751,8 @@
       "awayKey": "斯托克城",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-01T21:48:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1836,7 +1836,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 23:00\",\"周五005\",\"西布罗姆\",\"斯托克城\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.96,3,3.38,-1,[4.1,3.55,1.63],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 23:00\",\"周五005\",\"西布罗姆\",\"斯托克城\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.96,3,3.38,-1,[4.1,3.55,1.63],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "独立赛程或主客队尚未匹配"
@@ -1923,8 +1923,8 @@
       "awayKey": "博尔顿",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-01T21:48:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2008,7 +2008,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 23:00\",\"周五006\",\"雷克斯\",\"博尔顿\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.73,3.35,3.8,-1,[3.3,3.45,1.83],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 23:00\",\"周五006\",\"雷克斯\",\"博尔顿\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.73,3.35,3.8,-1,[3.3,3.45,1.83],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "独立赛程或主客队尚未匹配"
@@ -2095,8 +2095,8 @@
       "awayKey": "布莱克本",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-01T21:48:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2180,7 +2180,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 23:00\",\"周五007\",\"德比郡\",\"布莱克本\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.1,3.06,2.97,-1,[4.45,3.72,1.55],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-01\",\"01-01 23:00\",\"周五007\",\"德比郡\",\"布莱克本\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.1,3.06,2.97,-1,[4.45,3.72,1.55],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "缺少同一场赛前数据"
@@ -2267,8 +2267,8 @@
       "awayKey": "谢菲联",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-01T21:48:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2352,7 +2352,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-02\",\"01-02 01:30\",\"周五008\",\"BUR\",\"谢菲联\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.8,3.15,2.15,1,[1.52,3.9,4.45],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-02\",\"01-02 01:30\",\"周五008\",\"BUR\",\"谢菲联\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.8,3.15,2.15,1,[1.52,3.9,4.45],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "缺少同一场赛前数据"
@@ -2439,8 +2439,8 @@
       "awayKey": "EVE",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-01T21:48:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2581,7 +2581,7 @@
           },
           "eventId": "FTB_401879182"
         },
-        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-02\",\"01-02 04:00\",\"周五009\",\"LEE\",\"EVE\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.65,3.3,4.35,-1,[3.25,3.25,1.91],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-01\",\"2027-01-02\",\"01-02 04:00\",\"周五009\",\"LEE\",\"EVE\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2027-01-01T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.65,3.3,4.35,-1,[3.25,3.25,1.91],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           0
@@ -2634,8 +2634,8 @@
       "awayKey": "MIA",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-31T21:36:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -2787,7 +2787,7 @@
           },
           "eventId": "NBA_401910233"
         },
-        "stamp": "[\"BKT\",\"2026-12-31\",\"2027-01-01\",\"01-01 09:00\",\"周四310\",\"OKC\",\"MIA\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2026-12-31T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.81,1.6,-1.5,1.7,1.7,229.5,1.7,1.7,{\"11\":4.9,\"12\":4.95,\"13\":9.2,\"14\":13,\"15\":19,\"16\":21,\"01\":4.2,\"02\":4.45,\"03\":7.45,\"04\":10,\"05\":18,\"06\":20}]",
+        "stamp": "[\"BKT\",\"2026-12-31\",\"2027-01-01\",\"01-01 09:00\",\"周四310\",\"OKC\",\"MIA\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2026-12-31T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.81,1.6,-1.5,1.7,1.7,229.5,1.7,1.7,{\"11\":4.9,\"12\":4.95,\"13\":9.2,\"14\":13,\"15\":19,\"16\":21,\"01\":4.2,\"02\":4.45,\"03\":7.45,\"04\":10,\"05\":18,\"06\":20}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -2833,8 +2833,8 @@
       "awayKey": "LAL",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-31T21:36:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -2986,7 +2986,7 @@
           },
           "eventId": "NBA_401910232"
         },
-        "stamp": "[\"BKT\",\"2026-12-31\",\"2027-01-01\",\"01-01 09:00\",\"周四311\",\"NOP\",\"LAL\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2026-12-31T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.02,5.05,11.5,1.65,1.75,227.5,1.7,1.7,{\"11\":6.95,\"12\":4,\"13\":3.65,\"14\":4.95,\"15\":6,\"16\":4.6,\"01\":12,\"02\":15,\"03\":25,\"04\":40,\"05\":75,\"06\":80}]",
+        "stamp": "[\"BKT\",\"2026-12-31\",\"2027-01-01\",\"01-01 09:00\",\"周四311\",\"NOP\",\"LAL\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2026-12-31T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.02,5.05,11.5,1.65,1.75,227.5,1.7,1.7,{\"11\":6.95,\"12\":4,\"13\":3.65,\"14\":4.95,\"15\":6,\"16\":4.6,\"01\":12,\"02\":15,\"03\":25,\"04\":40,\"05\":75,\"06\":80}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3032,8 +3032,8 @@
       "awayKey": "NYK",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-31T21:36:00+08:00",
-      "fetchedAt": "2027-01-01T07:26:53+08:00",
-      "expiresAt": "2027-01-01T08:26:53+08:00",
+      "fetchedAt": "2027-01-01T07:47:23+08:00",
+      "expiresAt": "2027-01-01T08:47:23+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -3067,7 +3067,7 @@
             "rec": "44胜44负",
             "mins": 48,
             "elo": 1507.225,
-            "off": 106.35967500000001,
+            "off": 106.73467500000001,
             "def": 113.25645,
             "pace": 100,
             "efg": 0.5
@@ -3078,7 +3078,7 @@
             "rec": "63胜38负",
             "mins": 48,
             "elo": 1509.791,
-            "off": 107.31255,
+            "off": 107.68755,
             "def": 113.01755,
             "pace": 100,
             "efg": 0.5
@@ -3092,7 +3092,7 @@
           "ref": {
             "home": 1.7692,
             "away": 2.1,
-            "total": 211.5,
+            "total": 212.5,
             "line": -1.5
           },
           "issue": "独立赛程或主客队尚未匹配",
@@ -3185,7 +3185,7 @@
           },
           "eventId": "NBA_401910234"
         },
-        "stamp": "[\"BKT\",\"2026-12-31\",\"2027-01-01\",\"01-01 10:00\",\"周四312\",\"PHX\",\"NYK\",\"2027-01-01T07:26:53+08:00\",\"2027-01-01T08:26:53+08:00\",\"2026-12-31T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.55,1.87,2.5,1.65,1.75,215.5,1.66,1.74,{\"11\":4.05,\"12\":4.35,\"13\":7.4,\"14\":10,\"15\":16,\"16\":15,\"01\":4.9,\"02\":5,\"03\":9.2,\"04\":15,\"05\":26,\"06\":28}]",
+        "stamp": "[\"BKT\",\"2026-12-31\",\"2027-01-01\",\"01-01 10:00\",\"周四312\",\"PHX\",\"NYK\",\"2027-01-01T07:47:23+08:00\",\"2027-01-01T08:47:23+08:00\",\"2026-12-31T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.55,1.87,2.5,1.65,1.75,215.5,1.66,1.74,{\"11\":4.05,\"12\":4.35,\"13\":7.4,\"14\":10,\"15\":16,\"16\":15,\"01\":4.9,\"02\":5,\"03\":9.2,\"04\":15,\"05\":26,\"06\":28}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3194,12 +3194,72 @@
   ],
   "latestIntel": [
     {
+      "id": "news_50933215",
+      "time": "2027-01-01 07:45",
+      "sport": "basketball",
+      "category": "news",
+      "title": "Sources: Kristaps Porzingis to forgo nearly $20M in buyout with Wizards",
+      "summary": "Kristaps Porzingis is expected to forgo nearly $20 million in a Wizards buyout, sources told ESPN, while several contenders are monitoring Draymond Green's avai",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50933236",
+      "time": "2027-01-01 07:42",
+      "sport": "basketball",
+      "category": "news",
+      "title": "'Forever grateful' Warriors plan to retire Draymond Green's No. 23 jersey",
+      "summary": "The Warriors will retire Draymond Green's No. 23 jersey, with majority owner Joe Lacob saying he's \"forever grateful for his contributions.\"",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_-65454_2026-12-31T23:36Z",
+      "time": "2027-01-01 07:36",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Tim Hardaway Jr. · Out",
+      "summary": "Hardaway (illness) has been downgraded to questionable for Thursday's game at Oklahoma City.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50927856",
+      "time": "2027-01-01 07:32",
+      "sport": "football",
+      "category": "news",
+      "title": "Transfer rumors, news: Chelsea eye move for Oxford United's Mo Missanga",
+      "summary": "Could Chelsea end up signing Oxford United winger Mo Missanga? Transfer Talk has the latest.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546538_2026-12-31T23:28Z",
+      "time": "2027-01-01 07:28",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Draymond Green · Out",
+      "summary": "The Wizards will allow Green to remain away from the team while both sides navigate a potential trade, Shams Charania of ESPN reports.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
       "id": "inj_546535_2026-12-31T23:11Z",
       "time": "2027-01-01 07:11",
       "sport": "basketball",
       "category": "injury",
       "title": "Tristan Vukcevic · Out",
       "summary": "Vukcevic (hip) was waived by the Wizards on Thursday, per Josh Robbins of The Athletic.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546533_2026-12-31T23:10Z",
+      "time": "2027-01-01 07:10",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Walker Kessler · Out",
+      "summary": "Kessler (illness) is listed as out for Thursday's game versus New Orleans, Khobi Price of The California Post reports.",
       "source": "ESPN",
       "unread": true
     },
@@ -3224,16 +3284,6 @@
       "unread": true
     },
     {
-      "id": "inj_-65443_2026-12-31T23:07Z",
-      "time": "2027-01-01 07:07",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Walker Kessler · Out",
-      "summary": "Kessler (illness) has been downgraded to questionable for Thursday's game at New Orleans, Trevor Lane of LakersNation.com reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_546530_2026-12-31T23:06Z",
       "time": "2027-01-01 07:06",
       "sport": "basketball",
@@ -3244,11 +3294,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910231_in_18_17",
+      "id": "score_NBA_401910231_in_32_37",
       "time": "2027-01-01 07:00",
       "sport": "basketball",
       "category": "score",
-      "title": "篮网 18:17 国王",
+      "title": "篮网 32:37 国王",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -3270,16 +3320,6 @@
       "category": "injury",
       "title": "Tobi Lawal · Out",
       "summary": "Lawal (ankle) has been ruled out for Friday's game against the Rockets.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50932637",
-      "time": "2027-01-01 06:56",
-      "sport": "basketball",
-      "category": "news",
-      "title": "Milwaukee Bucks vs. Atlanta Hawks: Game Highlights",
-      "summary": "Milwaukee Bucks vs. Atlanta Hawks: Game Highlights",
       "source": "ESPN",
       "unread": true
     },
@@ -3384,16 +3424,6 @@
       "unread": true
     },
     {
-      "id": "news_50932724",
-      "time": "2027-01-01 06:30",
-      "sport": "basketball",
-      "category": "news",
-      "title": "Hawks get double-digit scoring from 8 players, send the Bucks to their 12th straight loss",
-      "summary": "— Nickeil Alexander-Walker shot 6 for 7 from 3-point distance and led eight Hawks in double figures with 32 points as Atlanta beat the Milwaukee Bucks 128-111 o",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "inj_-65411_2026-12-31T22:18Z",
       "time": "2027-01-01 06:18",
       "sport": "basketball",
@@ -3464,12 +3494,12 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910230_in_117_106",
+      "id": "score_NBA_401910230_post_123_114",
       "time": "2027-01-01 05:00",
       "sport": "basketball",
       "category": "score",
-      "title": "掘金 117:106 森林狼",
-      "summary": "NBA · 比赛中",
+      "title": "掘金 123:114 森林狼",
+      "summary": "NBA · 完场",
       "source": "ESPN",
       "unread": true
     },
@@ -3590,16 +3620,6 @@
       "category": "injury",
       "title": "Kyrie Irving · Out",
       "summary": "Irving (knee) has been ruled out for Friday's game at Houston, Mike Curtis of The Dallas Morning News reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_546477_2026-12-31T18:21Z",
-      "time": "2027-01-01 02:21",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Tim Hardaway Jr. · Day-To-Day",
-      "summary": "Hardaway (illness) has been downgraded to questionable for Thursday's game at Oklahoma City.",
       "source": "ESPN",
       "unread": true
     },
@@ -3730,16 +3750,6 @@
       "category": "news",
       "title": "Kobbie Mainoo 'one of the best midfielders' in the world - Mauricio Pochettino",
       "summary": "Kobbie Mainoo has been praised as \"one of the best\" midfielders in the world by Manchester United head coach Mauricio Pochettino.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50919001",
-      "time": "2026-12-31 20:50",
-      "sport": "football",
-      "category": "news",
-      "title": "Innovations that could alter soccer's future: A movement equation, turning stats, set piece focus",
-      "summary": "More set piece goal research? An equation to measure movement? The end of physical data? Here's what the future could hold, according to the latest Hudl confere",
       "source": "ESPN",
       "unread": true
     },
@@ -3914,26 +3924,6 @@
       "unread": true
     },
     {
-      "id": "inj_546368_2026-12-30T23:29Z",
-      "time": "2026-12-31 07:29",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Chet Holmgren · Out",
-      "summary": "Holmgren (knee) is out for Thursday's game against the Heat.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_546367_2026-12-30T23:28Z",
-      "time": "2026-12-31 07:28",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Jayden Quaintance · Out",
-      "summary": "Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "news_50918388",
       "time": "2026-12-31 07:03",
       "sport": "football",
@@ -4090,6 +4080,16 @@
       "category": "news",
       "title": "Central Coast Mariners turn to NZ World Cup coach for A-League Men job",
       "summary": "Central Coast have turned to former New Zealand boss Darren Bazeley as their new A-League Men boss.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50908728",
+      "time": "2026-12-29 19:32",
+      "sport": "football",
+      "category": "news",
+      "title": "Lamine Yamal will spend entire career at Barcelona - agent Jorge Mendes",
+      "summary": "Lamine Yamal will spend his whole career at Barcelona because the Spanish champions will never let him leave, the player's agent has said.",
       "source": "ESPN",
       "unread": true
     }
@@ -4305,11 +4305,11 @@
       "awayKey": "DEN",
       "home": "森林狼",
       "away": "掘金",
-      "sh": 106,
-      "sa": 117,
+      "sh": 114,
+      "sa": 123,
       "seasonType": 2,
-      "phase": "in",
-      "completed": false,
+      "phase": "post",
+      "completed": true,
       "spHome": 0,
       "spAway": 0,
       "sharpTotLine": 0,
@@ -4325,8 +4325,8 @@
       "awayKey": "BKN",
       "home": "国王",
       "away": "篮网",
-      "sh": 17,
-      "sa": 18,
+      "sh": 37,
+      "sa": 32,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -4392,7 +4392,7 @@
       "completed": false,
       "spHome": 1.7692,
       "spAway": 2.1,
-      "sharpTotLine": 211.5,
+      "sharpTotLine": 212.5,
       "sharpHdcLine": -1.5
     },
     {
@@ -7052,6 +7052,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    {
+      "eventId": "NBA_401910230",
+      "sport": "BKT",
+      "matchYmd": "2027-01-01",
+      "time": "01-01 05:00",
+      "league": "NBA",
+      "homeKey": "MIN",
+      "awayKey": "DEN",
+      "home": "森林狼",
+      "away": "掘金",
+      "sh": 114,
+      "sa": 123,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   ],
   "retainedArchive": [
@@ -7448,7 +7468,7 @@
       "status": "基准"
     }
   },
-  "xpCount": 63,
+  "xpCount": 64,
   "ftbXpCount": 48,
   "teamEloOffsets": {
     "NYK": 9.791,
@@ -7457,10 +7477,10 @@
     "MIA": -17.609,
     "LAL": 11.036,
     "PHI": 7.408,
-    "MIN": -3.497,
+    "MIN": -12.694,
     "OKC": 21.861,
     "GSW": -0.112,
-    "DEN": -0.865,
+    "DEN": 8.332,
     "WAS": -6.893,
     "POR": -6.098,
     "ATL": 1.862,
