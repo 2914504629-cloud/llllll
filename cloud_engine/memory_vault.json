@@ -377,7 +377,8 @@
     "inj_546406_2026-12-31T05:41Z": "2026-12-31 13:57:01",
     "inj_-65262_2026-12-31T05:43Z": "2026-12-31 14:07:15",
     "inj_-65259_2026-12-31T05:43Z": "2026-12-31 14:07:15",
-    "inj_-65258_2026-12-31T05:43Z": "2026-12-31 14:07:15"
+    "inj_-65258_2026-12-31T05:43Z": "2026-12-31 14:07:15",
+    "new_C_NBA_401910226_HILO_U_211.5": "2026-12-31 14:58:41"
   },
   "teamEloOffsets": {
     "NYK": 9.791,
@@ -460,8 +461,38 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 47,
-  "updated_at": "2026-12-31T06:48:47.596777+00:00",
+  "updated_at": "2026-12-31T06:58:41.010926+00:00",
   "predictionJournal": [
+    {
+      "id": "C_NBA_401910226_HILO_U_211.5",
+      "sport": "BKT",
+      "eventId": "NBA_401910226",
+      "lockedDate": "2026-12-31 14:58:49",
+      "matchYmd": "2027-01-01",
+      "homeKey": "CHA",
+      "awayKey": "SAS",
+      "code": "周四304",
+      "league": "美职篮",
+      "leftTeam": "马刺",
+      "rightTeam": "黄蜂",
+      "quoteSource": "500彩票网",
+      "saleYmd": "2026-12-31",
+      "bucket": "",
+      "pickSide": "under",
+      "line": 211.5,
+      "ruleKind": "BKT_TOT",
+      "margin": "",
+      "status": "pending",
+      "sp": 1.78,
+      "market": "HILO_U",
+      "projection": [
+        108,
+        100
+      ],
+      "predProb": 0.5921,
+      "evAtLock": 0.05394,
+      "shopWords": "周四304 大小分 小分 (<211.5)"
+    },
     {
       "id": "C_NBA_401910222_HILO_U_229.5",
       "sport": "BKT",
