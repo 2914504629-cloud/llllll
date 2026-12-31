@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-31T02:22:55.650136+00:00",
-  "beijing_time": "2026-12-31 10:22:55",
+  "updated_at": "2026-12-31T02:43:42.285510+00:00",
+  "beijing_time": "2026-12-31 10:43:42",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -934,25 +934,25 @@
       "sourceId": "2043779",
       "singles": [],
       "closed": false,
-      "spH": 4.3,
+      "spH": 4.47,
       "spD": 3.7,
-      "spA": 1.57,
+      "spA": 1.55,
       "spHhad": [
-        2.02,
-        3.42,
-        2.85
+        2.06,
+        3.4,
+        2.78
       ],
       "rqLine": 1.0,
       "otherSP": {
         "TTG": {
-          "0": 14.0,
-          "1": 5.7,
-          "2": 3.75,
-          "3": 3.5,
-          "4": 4.9,
-          "5": 8.2,
-          "6": 13.0,
-          "7": 19.0
+          "0": 16.0,
+          "1": 6.05,
+          "2": 3.8,
+          "3": 3.55,
+          "4": 4.7,
+          "5": 7.5,
+          "6": 12.5,
+          "7": 18.0
         },
         "HAFU": {
           "3-3": 7.35,
@@ -966,8 +966,8 @@
           "0-0": 2.5
         },
         "CRS": {
-          "1:0": 13.0,
-          "2:0": 25.0,
+          "1:0": 14.0,
+          "2:0": 27.0,
           "2:1": 12.0,
           "3:0": 70.0,
           "3:1": 35.0,
@@ -979,8 +979,8 @@
           "5:1": 400.0,
           "5:2": 400.0,
           "胜其它": 120.0,
-          "0:0": 14.0,
-          "1:1": 6.5,
+          "0:0": 16.0,
+          "1:1": 6.7,
           "2:2": 12.0,
           "3:3": 50.0,
           "平其它": 200.0,
@@ -988,15 +988,15 @@
           "0:2": 7.5,
           "1:2": 6.8,
           "0:3": 12.0,
-          "1:3": 11.5,
-          "2:3": 19.0,
-          "0:4": 26.0,
-          "1:4": 25.0,
-          "2:4": 45.0,
-          "0:5": 70.0,
-          "1:5": 55.0,
-          "2:5": 90.0,
-          "负其它": 32.0
+          "1:3": 11.0,
+          "2:3": 18.0,
+          "0:4": 25.0,
+          "1:4": 24.0,
+          "2:4": 40.0,
+          "0:5": 65.0,
+          "1:5": 50.0,
+          "2:5": 80.0,
+          "负其它": 30.0
         }
       },
       "sport": "FTB",
@@ -1006,8 +1006,8 @@
       "awayKey": "MELCITY",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-31T15:48:00+08:00",
-      "fetchedAt": "2026-12-31T10:22:55+08:00",
-      "expiresAt": "2026-12-31T11:22:55+08:00",
+      "fetchedAt": "2026-12-31T10:43:42+08:00",
+      "expiresAt": "2026-12-31T11:43:42+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1148,14 +1148,14 @@
           },
           "eventId": "FTB_401892110"
         },
-        "stamp": "[\"FTB\",\"2026-12-31\",\"2026-12-31\",\"12-31 16:00\",\"周四001\",\"CCMAR\",\"MELCITY\",\"2026-12-31T10:22:55+08:00\",\"2026-12-31T11:22:55+08:00\",\"2026-12-31T15:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.3,3.7,1.57,1,[2.02,3.42,2.85],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-31\",\"2026-12-31\",\"12-31 16:00\",\"周四001\",\"CCMAR\",\"MELCITY\",\"2026-12-31T10:43:42+08:00\",\"2026-12-31T11:43:42+08:00\",\"2026-12-31T15:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.47,3.7,1.55,1,[2.06,3.4,2.78],0,0,0,0,0,0,0,0,null]",
         "score": [
           0,
           1
         ],
         "pick": "",
         "reason": "未达到当前入选门槛",
-        "bestEV": -0.10590746437511955,
+        "bestEV": -0.09487431888377151,
         "requiredEV": 0.045
       }
     }
@@ -1201,8 +1201,8 @@
       "awayKey": "HOU",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:36:00+08:00",
-      "fetchedAt": "2026-12-31T10:22:55+08:00",
-      "expiresAt": "2026-12-31T11:22:55+08:00",
+      "fetchedAt": "2026-12-31T10:43:42+08:00",
+      "expiresAt": "2026-12-31T11:43:42+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1238,7 +1238,7 @@
             "rec": "37胜47负",
             "mins": 48,
             "elo": 1493.343,
-            "off": 107.29050000000001,
+            "off": 107.66550000000001,
             "def": 112.9688,
             "pace": 100,
             "efg": 0.5
@@ -1249,7 +1249,7 @@
             "rec": "56胜34负",
             "mins": 48,
             "elo": 1484.452,
-            "off": 113.31835,
+            "off": 113.69335,
             "def": 113.67745000000001,
             "pace": 100,
             "efg": 0.5
@@ -1258,7 +1258,7 @@
           "ref": {
             "home": 2.55,
             "away": 1.5405,
-            "total": 219.5,
+            "total": 220.5,
             "line": 4.5
           },
           "issue": "独立赛程或主客队尚未匹配",
@@ -1351,7 +1351,7 @@
           },
           "eventId": "NBA_401910225"
         },
-        "stamp": "[\"BKT\",\"2026-12-30\",\"2026-12-31\",\"12-31 11:00\",\"周三320\",\"GSW\",\"HOU\",\"2026-12-31T10:22:55+08:00\",\"2026-12-31T11:22:55+08:00\",\"2026-12-30T21:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],1.12,3.5,8.5,1.65,1.75,223.5,1.7,1.7,{\"11\":4.95,\"12\":3.75,\"13\":4.4,\"14\":6.8,\"15\":9.5,\"16\":8.5,\"01\":7.4,\"02\":7.7,\"03\":15,\"04\":22,\"05\":36,\"06\":42}]",
+        "stamp": "[\"BKT\",\"2026-12-30\",\"2026-12-31\",\"12-31 11:00\",\"周三320\",\"GSW\",\"HOU\",\"2026-12-31T10:43:42+08:00\",\"2026-12-31T11:43:42+08:00\",\"2026-12-30T21:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],1.12,3.5,8.5,1.65,1.75,223.5,1.7,1.7,{\"11\":4.95,\"12\":3.75,\"13\":4.4,\"14\":6.8,\"15\":9.5,\"16\":8.5,\"01\":7.4,\"02\":7.7,\"03\":15,\"04\":22,\"05\":36,\"06\":42}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1360,21 +1360,31 @@
   ],
   "latestIntel": [
     {
-      "id": "score_NBA_401910223_in_10_14",
+      "id": "news_50923822",
+      "time": "2026-12-31 10:41",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Pistons center Jalen Duren returns from injury vs. Pelicans",
+      "summary": "Pistons center Jalen Duren returned from a six-game absence to play 16 minutes in Wednesday night's 115-97 win over the New Orleans Pelicans.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_NBA_401910223_in_40_31",
       "time": "2026-12-31 10:00",
       "sport": "basketball",
       "category": "score",
-      "title": "76人 10:14 太阳",
+      "title": "76人 40:31 太阳",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
     },
     {
-      "id": "score_NBA_401910224_in_22_10",
+      "id": "score_NBA_401910224_in_44_29",
       "time": "2026-12-31 10:00",
       "sport": "basketball",
       "category": "score",
-      "title": "尼克斯 22:10 爵士",
+      "title": "尼克斯 44:29 爵士",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -1460,11 +1470,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910222_in_59_54",
+      "id": "score_NBA_401910222_in_80_76",
       "time": "2026-12-31 09:00",
       "sport": "basketball",
       "category": "score",
-      "title": "凯尔特人 59:54 公牛",
+      "title": "凯尔特人 80:76 公牛",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -1490,11 +1500,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910221_in_68_83",
+      "id": "score_NBA_401910221_in_85_97",
       "time": "2026-12-31 08:30",
       "sport": "basketball",
       "category": "score",
-      "title": "奇才 68:83 猛龙",
+      "title": "奇才 85:97 猛龙",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -1510,12 +1520,12 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910220_in_80_102",
+      "id": "score_NBA_401910220_post_97_115",
       "time": "2026-12-31 08:00",
       "sport": "basketball",
       "category": "score",
-      "title": "鹈鹕 80:102 活塞",
-      "summary": "NBA · 比赛中",
+      "title": "鹈鹕 97:115 活塞",
+      "summary": "NBA · 完场",
       "source": "ESPN",
       "unread": true
     },
@@ -1536,16 +1546,6 @@
       "category": "injury",
       "title": "Gary Payton II · Out",
       "summary": "Payton (knee) is out for Wednesday's game against the Rockets.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50923822",
-      "time": "2026-12-31 07:38",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Pistons center Jalen Duren to return Wednesday vs. Pelicans",
-      "summary": "Pistons center Jalen Duren will make his return Wednesday night against the New Orleans Pelicans following six games on the bench with a right hamstring injury.",
       "source": "ESPN",
       "unread": true
     },
@@ -1786,16 +1786,6 @@
       "category": "injury",
       "title": "Fred VanVleet · Out",
       "summary": "VanVleet (right knee injury management) is out for Wednesday's game against the Warriors.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "inj_546343_2026-12-30T21:21Z",
-      "time": "2026-12-31 05:21",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Alperen Sengun · Day-To-Day",
-      "summary": "Sengun (right hand sprain) is questionable for Wednesday's game against the Warriors.",
       "source": "ESPN",
       "unread": true
     },
@@ -2258,6 +2248,16 @@
       "summary": "葡超 · 完场",
       "source": "ESPN",
       "unread": true
+    },
+    {
+      "id": "score_FTB_401879192_post_0_0",
+      "time": "2026-12-30 04:15",
+      "sport": "football",
+      "category": "score",
+      "title": "埃弗顿 0:0 曼城",
+      "summary": "英超 · 完场",
+      "source": "ESPN",
+      "unread": true
     }
   ],
   "games": [
@@ -2451,11 +2451,11 @@
       "awayKey": "NOP",
       "home": "活塞",
       "away": "鹈鹕",
-      "sh": 102,
-      "sa": 80,
+      "sh": 115,
+      "sa": 97,
       "seasonType": 2,
-      "phase": "in",
-      "completed": false,
+      "phase": "post",
+      "completed": true,
       "spHome": 0,
       "spAway": 0,
       "sharpTotLine": 0,
@@ -2471,8 +2471,8 @@
       "awayKey": "WAS",
       "home": "猛龙",
       "away": "奇才",
-      "sh": 83,
-      "sa": 68,
+      "sh": 97,
+      "sa": 85,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2491,8 +2491,8 @@
       "awayKey": "BOS",
       "home": "公牛",
       "away": "凯尔特人",
-      "sh": 54,
-      "sa": 59,
+      "sh": 76,
+      "sa": 80,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2511,8 +2511,8 @@
       "awayKey": "PHI",
       "home": "太阳",
       "away": "76人",
-      "sh": 14,
-      "sa": 10,
+      "sh": 31,
+      "sa": 40,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2531,8 +2531,8 @@
       "awayKey": "NYK",
       "home": "爵士",
       "away": "尼克斯",
-      "sh": 10,
-      "sa": 22,
+      "sh": 29,
+      "sa": 44,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2558,7 +2558,7 @@
       "completed": false,
       "spHome": 2.55,
       "spAway": 1.5405,
-      "sharpTotLine": 219.5,
+      "sharpTotLine": 220.5,
       "sharpHdcLine": 4.5
     },
     {
@@ -2578,8 +2578,8 @@
       "completed": false,
       "spHome": 3.89,
       "spAway": 1.2755,
-      "sharpTotLine": 209.5,
-      "sharpHdcLine": 9.5
+      "sharpTotLine": 208.5,
+      "sharpHdcLine": 8.5
     },
     {
       "eventId": "NBA_401910227",
@@ -2656,8 +2656,8 @@
       "seasonType": 2,
       "phase": "pre",
       "completed": false,
-      "spHome": 1.9615,
-      "spAway": 1.885,
+      "spHome": 2.05,
+      "spAway": 1.8065,
       "sharpTotLine": 229.5,
       "sharpHdcLine": 1.5
     },
@@ -2676,8 +2676,8 @@
       "seasonType": 2,
       "phase": "pre",
       "completed": false,
-      "spHome": 2.48,
-      "spAway": 1.5682,
+      "spHome": 2.52,
+      "spAway": 1.5525,
       "sharpTotLine": 225.5,
       "sharpHdcLine": 4.5
     },
@@ -4634,6 +4634,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    {
+      "eventId": "NBA_401910220",
+      "sport": "BKT",
+      "matchYmd": "2026-12-31",
+      "time": "12-31 08:00",
+      "league": "NBA",
+      "homeKey": "DET",
+      "awayKey": "NOP",
+      "home": "活塞",
+      "away": "鹈鹕",
+      "sh": 115,
+      "sa": 97,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   ],
   "retainedArchive": [
@@ -4955,7 +4975,7 @@
       "status": "基准"
     }
   },
-  "xpCount": 53,
+  "xpCount": 54,
   "ftbXpCount": 47,
   "teamEloOffsets": {
     "NYK": 0.543,
@@ -4975,11 +4995,11 @@
     "UTA": 0.207,
     "IND": 13.19,
     "BKN": -7.333,
-    "NOP": -13.488,
+    "NOP": -19.588,
     "ORL": 11.015,
     "TOR": 0.0,
     "CHI": -16.05,
-    "DET": 15.644,
+    "DET": 21.744,
     "DAL": 13.087,
     "PHX": 0.157,
     "LAC": -18.688,
