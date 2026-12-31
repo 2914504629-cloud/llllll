@@ -189,6 +189,16 @@
     "sport": "FTB",
     "time": "12-30 02:45"
   },
+  "FTB_401892110": {
+    "awayKey": "MELCITY",
+    "homeKey": "CCMAR",
+    "league": "澳超",
+    "matchYmd": "2026-12-31",
+    "sa": 5,
+    "sh": 2,
+    "sport": "FTB",
+    "time": "12-31 16:00"
+  },
   "FTB_401892111": {
     "awayKey": "PERGL",
     "homeKey": "BRIROAR",
