@@ -1,5 +1,5 @@
 {
-  "xpCount": 55,
+  "xpCount": 56,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -40,7 +40,8 @@
     "NBA_401910218": true,
     "NBA_401910219": true,
     "NBA_401910220": true,
-    "NBA_401910221": true
+    "NBA_401910221": true,
+    "NBA_401910222": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -354,12 +355,13 @@
     "inj_546377_2026-12-31T01:00Z": "2026-12-31 09:21:39",
     "inj_546381_2026-12-31T01:09Z": "2026-12-31 09:21:39",
     "inj_546384_2026-12-31T01:26Z": "2026-12-31 09:52:27",
-    "inj_546386_2026-12-31T01:44Z": "2026-12-31 10:02:43"
+    "inj_546386_2026-12-31T01:44Z": "2026-12-31 10:02:43",
+    "grade_C_NBA_401910222_HILO_U_229.5": "2026-12-31 11:24:01"
   },
   "teamEloOffsets": {
     "NYK": 0.543,
     "SAS": 17.715,
-    "BOS": 9.118,
+    "BOS": 17.803,
     "MIA": -17.609,
     "LAL": 11.036,
     "PHI": 14.476,
@@ -377,7 +379,7 @@
     "NOP": -19.588,
     "ORL": 11.015,
     "TOR": 6.741,
-    "CHI": -16.05,
+    "CHI": -24.735,
     "DET": 21.744,
     "DAL": 13.087,
     "PHX": 0.157,
@@ -437,7 +439,7 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 47,
-  "updated_at": "2026-12-31T03:13:47.642439+00:00",
+  "updated_at": "2026-12-31T03:24:01.626985+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910222_HILO_U_229.5",
@@ -458,7 +460,7 @@
       "line": 229.5,
       "ruleKind": "BKT_TOT",
       "margin": "",
-      "status": "pending",
+      "status": "won",
       "sp": 1.78,
       "market": "HILO_U",
       "projection": [
@@ -467,7 +469,12 @@
       ],
       "predProb": 0.60962,
       "evAtLock": 0.08512,
-      "shopWords": "周三317 大小分 小分 (<229.5)"
+      "shopWords": "周三317 大小分 小分 (<229.5)",
+      "settledDate": "2026-12-31 11:24:01",
+      "finalScore": "115:100",
+      "reflectionTitle": "正向命中验证",
+      "reflectionText": "正向命中验证，完场 115:100，按赛前盘口 +229.5 核分。保持平注，单场结果无法验证长期胜率。",
+      "evolutionApplied": "独立经验库已核对"
     },
     {
       "id": "C_NBA_401910219_HDC_H_4.5",
@@ -2142,6 +2149,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910222": {
+      "eventId": "NBA_401910222",
+      "sport": "BKT",
+      "matchYmd": "2026-12-31",
+      "time": "12-31 09:00",
+      "league": "NBA",
+      "homeKey": "CHI",
+      "awayKey": "BOS",
+      "home": "公牛",
+      "away": "凯尔特人",
+      "sh": 100,
+      "sa": 115,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -2449,8 +2476,8 @@
       "defense": -1.868
     },
     "CHI": {
-      "off": -0.3557,
-      "defense": 0.0552
+      "off": -0.9137,
+      "defense": 0.1405
     },
     "DET": {
       "off": -0.2376,
@@ -2525,8 +2552,8 @@
       "defense": -0.4838
     },
     "BOS": {
-      "off": 0.8134,
-      "defense": 0.3057
+      "off": 0.8987,
+      "defense": -0.2523
     }
   },
   "leagueForm": {},
