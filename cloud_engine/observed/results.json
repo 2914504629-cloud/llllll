@@ -528,5 +528,15 @@
     "sh": 123,
     "sport": "BKT",
     "time": "12-31 10:00"
+  },
+  "NBA_401910224": {
+    "awayKey": "NYK",
+    "homeKey": "UTA",
+    "league": "NBA",
+    "matchYmd": "2026-12-31",
+    "sa": 115,
+    "sh": 111,
+    "sport": "BKT",
+    "time": "12-31 10:00"
   }
 }
