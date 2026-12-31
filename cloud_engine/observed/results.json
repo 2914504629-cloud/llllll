@@ -558,5 +558,15 @@
     "sh": 106,
     "sport": "BKT",
     "time": "12-31 11:00"
+  },
+  "NBA_401910226": {
+    "awayKey": "SAS",
+    "homeKey": "CHA",
+    "league": "NBA",
+    "matchYmd": "2027-01-01",
+    "sa": 115,
+    "sh": 93,
+    "sport": "BKT",
+    "time": "01-01 02:00"
   }
 }

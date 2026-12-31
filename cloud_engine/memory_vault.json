@@ -1,5 +1,5 @@
 {
-  "xpCount": 59,
+  "xpCount": 60,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -44,7 +44,8 @@
     "NBA_401910222": true,
     "NBA_401910223": true,
     "NBA_401910224": true,
-    "NBA_401910225": true
+    "NBA_401910225": true,
+    "NBA_401910226": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -403,11 +404,12 @@
     "inj_546496_2026-12-31T19:18Z": "2027-01-01 03:42:54",
     "inj_-65389_2026-12-31T20:06Z": "2027-01-01 04:23:39",
     "inj_546508_2026-12-31T20:04Z": "2027-01-01 04:23:39",
-    "inj_546507_2026-12-31T20:04Z": "2027-01-01 04:23:39"
+    "inj_546507_2026-12-31T20:04Z": "2027-01-01 04:23:39",
+    "grade_C_NBA_401910226_HILO_U_211.5": "2027-01-01 04:43:44"
   },
   "teamEloOffsets": {
     "NYK": 9.791,
-    "SAS": 17.715,
+    "SAS": 20.977,
     "BOS": 17.803,
     "MIA": -17.609,
     "LAL": 11.036,
@@ -419,7 +421,7 @@
     "WAS": -6.893,
     "POR": -6.098,
     "ATL": -4.7,
-    "CHA": 20.574,
+    "CHA": 17.312,
     "UTA": -9.041,
     "IND": 13.19,
     "BKN": -7.333,
@@ -486,7 +488,7 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 48,
-  "updated_at": "2026-12-31T20:23:39.637275+00:00",
+  "updated_at": "2026-12-31T20:43:44.229231+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910227_HDC_A_-13.5",
@@ -537,7 +539,7 @@
       "line": 211.5,
       "ruleKind": "BKT_TOT",
       "margin": "",
-      "status": "pending",
+      "status": "won",
       "sp": 1.78,
       "market": "HILO_U",
       "projection": [
@@ -546,7 +548,12 @@
       ],
       "predProb": 0.5921,
       "evAtLock": 0.05394,
-      "shopWords": "周四304 大小分 小分 (<211.5)"
+      "shopWords": "周四304 大小分 小分 (<211.5)",
+      "settledDate": "2027-01-01 04:43:44",
+      "finalScore": "115:93",
+      "reflectionTitle": "正向命中验证",
+      "reflectionText": "正向命中验证，完场 115:93，按赛前盘口 +211.5 核分。保持平注，单场结果无法验证长期胜率。",
+      "evolutionApplied": "独立经验库已核对 · 0.35× 降噪"
     },
     {
       "id": "C_NBA_401910222_HILO_U_229.5",
@@ -2355,6 +2362,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910226": {
+      "eventId": "NBA_401910226",
+      "sport": "BKT",
+      "matchYmd": "2027-01-01",
+      "time": "01-01 02:00",
+      "league": "NBA",
+      "homeKey": "CHA",
+      "awayKey": "SAS",
+      "home": "黄蜂",
+      "away": "马刺",
+      "sh": 93,
+      "sa": 115,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -2635,8 +2662,8 @@
       "defense": 0.1769
     },
     "CHA": {
-      "off": 0.4887,
-      "defense": -0.2448
+      "off": 0.1962,
+      "defense": -0.2091
     },
     "UTA": {
       "off": 0.2735,
@@ -2715,8 +2742,8 @@
       "defense": -0.3649
     },
     "SAS": {
-      "off": 0.6964,
-      "defense": -0.5943
+      "off": 0.7321,
+      "defense": -0.8868
     },
     "DEN": {
       "off": -0.3578,
