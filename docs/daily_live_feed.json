@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-31T02:02:43.390937+00:00",
-  "beijing_time": "2026-12-31 10:02:43",
+  "updated_at": "2026-12-31T02:22:55.650136+00:00",
+  "beijing_time": "2026-12-31 10:22:55",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -1006,8 +1006,8 @@
       "awayKey": "MELCITY",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-31T15:48:00+08:00",
-      "fetchedAt": "2026-12-31T10:02:43+08:00",
-      "expiresAt": "2026-12-31T11:02:43+08:00",
+      "fetchedAt": "2026-12-31T10:22:55+08:00",
+      "expiresAt": "2026-12-31T11:22:55+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1148,7 +1148,7 @@
           },
           "eventId": "FTB_401892110"
         },
-        "stamp": "[\"FTB\",\"2026-12-31\",\"2026-12-31\",\"12-31 16:00\",\"周四001\",\"CCMAR\",\"MELCITY\",\"2026-12-31T10:02:43+08:00\",\"2026-12-31T11:02:43+08:00\",\"2026-12-31T15:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.3,3.7,1.57,1,[2.02,3.42,2.85],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-31\",\"2026-12-31\",\"12-31 16:00\",\"周四001\",\"CCMAR\",\"MELCITY\",\"2026-12-31T10:22:55+08:00\",\"2026-12-31T11:22:55+08:00\",\"2026-12-31T15:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.3,3.7,1.57,1,[2.02,3.42,2.85],0,0,0,0,0,0,0,0,null]",
         "score": [
           0,
           1
@@ -1201,8 +1201,8 @@
       "awayKey": "HOU",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:36:00+08:00",
-      "fetchedAt": "2026-12-31T10:02:43+08:00",
-      "expiresAt": "2026-12-31T11:02:43+08:00",
+      "fetchedAt": "2026-12-31T10:22:55+08:00",
+      "expiresAt": "2026-12-31T11:22:55+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1238,7 +1238,7 @@
             "rec": "37胜47负",
             "mins": 48,
             "elo": 1493.343,
-            "off": 107.66550000000001,
+            "off": 107.29050000000001,
             "def": 112.9688,
             "pace": 100,
             "efg": 0.5
@@ -1249,7 +1249,7 @@
             "rec": "56胜34负",
             "mins": 48,
             "elo": 1484.452,
-            "off": 113.69335,
+            "off": 113.31835,
             "def": 113.67745000000001,
             "pace": 100,
             "efg": 0.5
@@ -1258,7 +1258,7 @@
           "ref": {
             "home": 2.55,
             "away": 1.5405,
-            "total": 220.5,
+            "total": 219.5,
             "line": 4.5
           },
           "issue": "独立赛程或主客队尚未匹配",
@@ -1351,7 +1351,7 @@
           },
           "eventId": "NBA_401910225"
         },
-        "stamp": "[\"BKT\",\"2026-12-30\",\"2026-12-31\",\"12-31 11:00\",\"周三320\",\"GSW\",\"HOU\",\"2026-12-31T10:02:43+08:00\",\"2026-12-31T11:02:43+08:00\",\"2026-12-30T21:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],1.12,3.5,8.5,1.65,1.75,223.5,1.7,1.7,{\"11\":4.95,\"12\":3.75,\"13\":4.4,\"14\":6.8,\"15\":9.5,\"16\":8.5,\"01\":7.4,\"02\":7.7,\"03\":15,\"04\":22,\"05\":36,\"06\":42}]",
+        "stamp": "[\"BKT\",\"2026-12-30\",\"2026-12-31\",\"12-31 11:00\",\"周三320\",\"GSW\",\"HOU\",\"2026-12-31T10:22:55+08:00\",\"2026-12-31T11:22:55+08:00\",\"2026-12-30T21:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],1.12,3.5,8.5,1.65,1.75,223.5,1.7,1.7,{\"11\":4.95,\"12\":3.75,\"13\":4.4,\"14\":6.8,\"15\":9.5,\"16\":8.5,\"01\":7.4,\"02\":7.7,\"03\":15,\"04\":22,\"05\":36,\"06\":42}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1359,6 +1359,26 @@
     }
   ],
   "latestIntel": [
+    {
+      "id": "score_NBA_401910223_in_10_14",
+      "time": "2026-12-31 10:00",
+      "sport": "basketball",
+      "category": "score",
+      "title": "76人 10:14 太阳",
+      "summary": "NBA · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_NBA_401910224_in_22_10",
+      "time": "2026-12-31 10:00",
+      "sport": "basketball",
+      "category": "score",
+      "title": "尼克斯 22:10 爵士",
+      "summary": "NBA · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
     {
       "id": "inj_546386_2026-12-31T01:44Z",
       "time": "2026-12-31 09:44",
@@ -1440,11 +1460,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910222_in_54_49",
+      "id": "score_NBA_401910222_in_59_54",
       "time": "2026-12-31 09:00",
       "sport": "basketball",
       "category": "score",
-      "title": "凯尔特人 54:49 公牛",
+      "title": "凯尔特人 59:54 公牛",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -1470,11 +1490,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910221_in_58_64",
+      "id": "score_NBA_401910221_in_68_83",
       "time": "2026-12-31 08:30",
       "sport": "basketball",
       "category": "score",
-      "title": "奇才 58:64 猛龙",
+      "title": "奇才 68:83 猛龙",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -1490,11 +1510,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910220_in_71_88",
+      "id": "score_NBA_401910220_in_80_102",
       "time": "2026-12-31 08:00",
       "sport": "basketball",
       "category": "score",
-      "title": "鹈鹕 71:88 活塞",
+      "title": "鹈鹕 80:102 活塞",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -2238,26 +2258,6 @@
       "summary": "葡超 · 完场",
       "source": "ESPN",
       "unread": true
-    },
-    {
-      "id": "score_FTB_401879192_post_0_0",
-      "time": "2026-12-30 04:15",
-      "sport": "football",
-      "category": "score",
-      "title": "埃弗顿 0:0 曼城",
-      "summary": "英超 · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "score_FTB_401879190_post_5_0",
-      "time": "2026-12-30 03:30",
-      "sport": "football",
-      "category": "score",
-      "title": "赫尔城 0:5 利兹联",
-      "summary": "英超 · 完场",
-      "source": "ESPN",
-      "unread": true
     }
   ],
   "games": [
@@ -2451,8 +2451,8 @@
       "awayKey": "NOP",
       "home": "活塞",
       "away": "鹈鹕",
-      "sh": 88,
-      "sa": 71,
+      "sh": 102,
+      "sa": 80,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2471,8 +2471,8 @@
       "awayKey": "WAS",
       "home": "猛龙",
       "away": "奇才",
-      "sh": 64,
-      "sa": 58,
+      "sh": 83,
+      "sa": 68,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2491,8 +2491,8 @@
       "awayKey": "BOS",
       "home": "公牛",
       "away": "凯尔特人",
-      "sh": 49,
-      "sa": 54,
+      "sh": 54,
+      "sa": 59,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2511,15 +2511,15 @@
       "awayKey": "PHI",
       "home": "太阳",
       "away": "76人",
-      "sh": 0,
-      "sa": 0,
+      "sh": 14,
+      "sa": 10,
       "seasonType": 2,
-      "phase": "pre",
+      "phase": "in",
       "completed": false,
-      "spHome": 1.5988,
-      "spAway": 2.4,
-      "sharpTotLine": 221.5,
-      "sharpHdcLine": -3.5
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     },
     {
       "eventId": "NBA_401910224",
@@ -2531,15 +2531,15 @@
       "awayKey": "NYK",
       "home": "爵士",
       "away": "尼克斯",
-      "sh": 0,
-      "sa": 0,
+      "sh": 10,
+      "sa": 22,
       "seasonType": 2,
-      "phase": "pre",
+      "phase": "in",
       "completed": false,
-      "spHome": 2.94,
-      "spAway": 1.4274,
-      "sharpTotLine": 224.5,
-      "sharpHdcLine": 5.5
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     },
     {
       "eventId": "NBA_401910225",
@@ -2558,7 +2558,7 @@
       "completed": false,
       "spHome": 2.55,
       "spAway": 1.5405,
-      "sharpTotLine": 220.5,
+      "sharpTotLine": 219.5,
       "sharpHdcLine": 4.5
     },
     {
@@ -2676,10 +2676,10 @@
       "seasonType": 2,
       "phase": "pre",
       "completed": false,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
+      "spHome": 2.48,
+      "spAway": 1.5682,
+      "sharpTotLine": 225.5,
+      "sharpHdcLine": 4.5
     },
     {
       "eventId": "NBA_401910232",
