@@ -1,5 +1,5 @@
 {
-  "xpCount": 61,
+  "xpCount": 63,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -46,7 +46,9 @@
     "NBA_401910224": true,
     "NBA_401910225": true,
     "NBA_401910226": true,
-    "NBA_401910227": true
+    "NBA_401910227": true,
+    "NBA_401910228": true,
+    "NBA_401910229": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -413,7 +415,8 @@
     "inj_546518_2026-12-31T21:55Z": "2027-01-01 06:05:13",
     "inj_546517_2026-12-31T21:52Z": "2027-01-01 06:05:13",
     "inj_546516_2026-12-31T21:49Z": "2027-01-01 06:05:13",
-    "grade_C_NBA_401910227_HDC_A_-13.5": "2027-01-01 06:17:00"
+    "grade_C_NBA_401910227_HDC_A_-13.5": "2027-01-01 06:17:00",
+    "inj_-65411_2026-12-31T22:18Z": "2027-01-01 06:36:00"
   },
   "teamEloOffsets": {
     "NYK": 9.791,
@@ -431,19 +434,19 @@
     "ATL": 1.862,
     "CHA": 17.312,
     "UTA": -9.041,
-    "IND": 13.19,
+    "IND": 9.933,
     "BKN": -7.333,
     "NOP": -19.588,
-    "ORL": 11.015,
+    "ORL": 14.272,
     "TOR": 6.741,
     "CHI": -24.735,
     "DET": 21.744,
     "DAL": 13.087,
     "PHX": 7.225,
-    "LAC": -18.688,
+    "LAC": -25.015,
     "MEM": -12.605,
     "HOU": -22.093,
-    "CLE": 0.048,
+    "CLE": 6.375,
     "MIL": -19.406,
     "SAC": -12.537
   },
@@ -496,7 +499,7 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 48,
-  "updated_at": "2026-12-31T22:17:00.070984+00:00",
+  "updated_at": "2026-12-31T22:36:00.314391+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910227_HDC_A_-13.5",
@@ -2415,6 +2418,46 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910228": {
+      "eventId": "NBA_401910228",
+      "sport": "BKT",
+      "matchYmd": "2027-01-01",
+      "time": "01-01 04:00",
+      "league": "NBA",
+      "homeKey": "CLE",
+      "awayKey": "LAC",
+      "home": "骑士",
+      "away": "快船",
+      "sh": 135,
+      "sa": 123,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "NBA_401910229": {
+      "eventId": "NBA_401910229",
+      "sport": "BKT",
+      "matchYmd": "2027-01-01",
+      "time": "01-01 04:00",
+      "league": "NBA",
+      "homeKey": "IND",
+      "awayKey": "ORL",
+      "home": "步行者",
+      "away": "魔术",
+      "sh": 110,
+      "sa": 135,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -2703,8 +2746,8 @@
       "defense": 0.4547
     },
     "IND": {
-      "off": 0.3162,
-      "defense": 0.3906
+      "off": 0.282,
+      "defense": 0.7231
     },
     "BKN": {
       "off": -0.0249,
@@ -2715,8 +2758,8 @@
       "defense": -0.1784
     },
     "ORL": {
-      "off": -1.144,
-      "defense": -1.8745
+      "off": -0.8115,
+      "defense": -1.9087
     },
     "TOR": {
       "off": -1.1695,
@@ -2739,8 +2782,8 @@
       "defense": 0.1129
     },
     "LAC": {
-      "off": 0.1684,
-      "defense": 0.634
+      "off": 0.5825,
+      "defense": 1.4221
     },
     "MEM": {
       "off": -0.7998,
@@ -2755,8 +2798,8 @@
       "defense": -0.7503
     },
     "CLE": {
-      "off": 0.6641,
-      "defense": 0.479
+      "off": 1.4522,
+      "defense": 0.8931
     },
     "MIL": {
       "off": -1.0377,
