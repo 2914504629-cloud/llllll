@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2026-12-31T01:01:24.542509+00:00",
-  "beijing_time": "2026-12-31 09:01:24",
+  "updated_at": "2026-12-31T01:21:39.388690+00:00",
+  "beijing_time": "2026-12-31 09:21:39",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -1008,8 +1008,8 @@
       "awayKey": "MELCITY",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-31T15:48:00+08:00",
-      "fetchedAt": "2026-12-31T09:01:24+08:00",
-      "expiresAt": "2026-12-31T10:01:24+08:00",
+      "fetchedAt": "2026-12-31T09:21:39+08:00",
+      "expiresAt": "2026-12-31T10:21:39+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1150,7 +1150,7 @@
           },
           "eventId": "FTB_401892110"
         },
-        "stamp": "[\"FTB\",\"2026-12-31\",\"2026-12-31\",\"12-31 16:00\",\"周四001\",\"CCMAR\",\"MELCITY\",\"2026-12-31T09:01:24+08:00\",\"2026-12-31T10:01:24+08:00\",\"2026-12-31T15:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.3,3.7,1.57,1,[2.02,3.42,2.85],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2026-12-31\",\"2026-12-31\",\"12-31 16:00\",\"周四001\",\"CCMAR\",\"MELCITY\",\"2026-12-31T09:21:39+08:00\",\"2026-12-31T10:21:39+08:00\",\"2026-12-31T15:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.3,3.7,1.57,1,[2.02,3.42,2.85],0,0,0,0,0,0,0,0,null]",
         "score": [
           0,
           1
@@ -1203,8 +1203,8 @@
       "awayKey": "PHI",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:36:00+08:00",
-      "fetchedAt": "2026-12-31T09:01:24+08:00",
-      "expiresAt": "2026-12-31T10:01:24+08:00",
+      "fetchedAt": "2026-12-31T09:21:39+08:00",
+      "expiresAt": "2026-12-31T10:21:39+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1356,7 +1356,7 @@
           },
           "eventId": "NBA_401910223"
         },
-        "stamp": "[\"BKT\",\"2026-12-30\",\"2026-12-31\",\"12-31 10:00\",\"周三318\",\"PHX\",\"PHI\",\"2026-12-31T09:01:24+08:00\",\"2026-12-31T10:01:24+08:00\",\"2026-12-30T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.81,1.6,-2.5,1.7,1.7,221.5,1.66,1.74,{\"11\":5.05,\"12\":5.45,\"13\":8.7,\"14\":12,\"15\":21,\"16\":22,\"01\":4.3,\"02\":4.4,\"03\":7.5,\"04\":9.7,\"05\":15,\"06\":17}]",
+        "stamp": "[\"BKT\",\"2026-12-30\",\"2026-12-31\",\"12-31 10:00\",\"周三318\",\"PHX\",\"PHI\",\"2026-12-31T09:21:39+08:00\",\"2026-12-31T10:21:39+08:00\",\"2026-12-30T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.81,1.6,-2.5,1.7,1.7,221.5,1.66,1.74,{\"11\":5.05,\"12\":5.45,\"13\":8.7,\"14\":12,\"15\":21,\"16\":22,\"01\":4.3,\"02\":4.4,\"03\":7.5,\"04\":9.7,\"05\":15,\"06\":17}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1402,8 +1402,8 @@
       "awayKey": "NYK",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:36:00+08:00",
-      "fetchedAt": "2026-12-31T09:01:24+08:00",
-      "expiresAt": "2026-12-31T10:01:24+08:00",
+      "fetchedAt": "2026-12-31T09:21:39+08:00",
+      "expiresAt": "2026-12-31T10:21:39+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1555,7 +1555,7 @@
           },
           "eventId": "NBA_401910224"
         },
-        "stamp": "[\"BKT\",\"2026-12-30\",\"2026-12-31\",\"12-31 10:00\",\"周三319\",\"UTA\",\"NYK\",\"2026-12-31T09:01:24+08:00\",\"2026-12-31T10:01:24+08:00\",\"2026-12-30T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.25,2.64,5.5,1.65,1.75,226.5,1.74,1.66,{\"11\":4.5,\"12\":3.8,\"13\":5.4,\"14\":7.6,\"15\":11,\"16\":13,\"01\":6.2,\"02\":6.45,\"03\":12,\"04\":20,\"05\":30,\"06\":24}]",
+        "stamp": "[\"BKT\",\"2026-12-30\",\"2026-12-31\",\"12-31 10:00\",\"周三319\",\"UTA\",\"NYK\",\"2026-12-31T09:21:39+08:00\",\"2026-12-31T10:21:39+08:00\",\"2026-12-30T21:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.25,2.64,5.5,1.65,1.75,226.5,1.74,1.66,{\"11\":4.5,\"12\":3.8,\"13\":5.4,\"14\":7.6,\"15\":11,\"16\":13,\"01\":6.2,\"02\":6.45,\"03\":12,\"04\":20,\"05\":30,\"06\":24}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1601,8 +1601,8 @@
       "awayKey": "HOU",
       "quoteSource": "500彩票网",
       "saleEnd": "2026-12-30T21:36:00+08:00",
-      "fetchedAt": "2026-12-31T09:01:24+08:00",
-      "expiresAt": "2026-12-31T10:01:24+08:00",
+      "fetchedAt": "2026-12-31T09:21:39+08:00",
+      "expiresAt": "2026-12-31T10:21:39+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -1751,7 +1751,7 @@
           },
           "eventId": "NBA_401910225"
         },
-        "stamp": "[\"BKT\",\"2026-12-30\",\"2026-12-31\",\"12-31 11:00\",\"周三320\",\"GSW\",\"HOU\",\"2026-12-31T09:01:24+08:00\",\"2026-12-31T10:01:24+08:00\",\"2026-12-30T21:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],1.12,3.5,8.5,1.65,1.75,223.5,1.7,1.7,{\"11\":4.95,\"12\":3.75,\"13\":4.4,\"14\":6.8,\"15\":9.5,\"16\":8.5,\"01\":7.4,\"02\":7.7,\"03\":15,\"04\":22,\"05\":36,\"06\":42}]",
+        "stamp": "[\"BKT\",\"2026-12-30\",\"2026-12-31\",\"12-31 11:00\",\"周三320\",\"GSW\",\"HOU\",\"2026-12-31T09:21:39+08:00\",\"2026-12-31T10:21:39+08:00\",\"2026-12-30T21:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],1.12,3.5,8.5,1.65,1.75,223.5,1.7,1.7,{\"11\":4.95,\"12\":3.75,\"13\":4.4,\"14\":6.8,\"15\":9.5,\"16\":8.5,\"01\":7.4,\"02\":7.7,\"03\":15,\"04\":22,\"05\":36,\"06\":42}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -1759,6 +1759,56 @@
     }
   ],
   "latestIntel": [
+    {
+      "id": "inj_546381_2026-12-31T01:09Z",
+      "time": "2026-12-31 09:09",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Jaxson Hayes · Out",
+      "summary": "Hayes (knee) has been ruled out for Wednesday's game against the Knicks.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546379_2026-12-31T01:04Z",
+      "time": "2026-12-31 09:04",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Gabe Vincent · Out",
+      "summary": "Vincent (knee) is on the inactive list for Thursday's game against the Nets.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546378_2026-12-31T01:04Z",
+      "time": "2026-12-31 09:04",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "De'Andre Hunter · Day-To-Day",
+      "summary": "Hunter is questionable for Thursday's game against the Nets due to right hip soreness.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "inj_546377_2026-12-31T01:00Z",
+      "time": "2026-12-31 09:00",
+      "sport": "basketball",
+      "category": "injury",
+      "title": "Keegan Murray · Out",
+      "summary": "Murray (ankle) is listed as questionable for Thursday's game against the Nets.",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_NBA_401910222_in_16_14",
+      "time": "2026-12-31 09:00",
+      "sport": "basketball",
+      "category": "score",
+      "title": "凯尔特人 16:14 公牛",
+      "summary": "NBA · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
     {
       "id": "news_50924166",
       "time": "2026-12-31 08:40",
@@ -1780,11 +1830,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910221_in_22_20",
+      "id": "score_NBA_401910221_in_33_44",
       "time": "2026-12-31 08:30",
       "sport": "basketball",
       "category": "score",
-      "title": "奇才 22:20 猛龙",
+      "title": "奇才 33:44 猛龙",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -1800,11 +1850,11 @@
       "unread": true
     },
     {
-      "id": "score_NBA_401910220_in_43_43",
+      "id": "score_NBA_401910220_in_57_54",
       "time": "2026-12-31 08:00",
       "sport": "basketball",
       "category": "score",
-      "title": "鹈鹕 43:43 活塞",
+      "title": "鹈鹕 57:54 活塞",
       "summary": "NBA · 比赛中",
       "source": "ESPN",
       "unread": true
@@ -2260,16 +2310,6 @@
       "unread": true
     },
     {
-      "id": "inj_546313_2026-12-30T18:33Z",
-      "time": "2026-12-31 02:33",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Jaxson Hayes · Day-To-Day",
-      "summary": "Hayes (left knee tendinitis) is questionable for Wednesday's game against the Knicks.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "news_49960162",
       "time": "2026-12-31 02:14",
       "sport": "basketball",
@@ -2460,16 +2500,6 @@
       "unread": true
     },
     {
-      "id": "inj_546200_2026-12-30T05:19Z",
-      "time": "2026-12-30 13:19",
-      "sport": "basketball",
-      "category": "injury",
-      "title": "Gabe Vincent · Day-To-Day",
-      "summary": "Vincent (knee) won't return to Tuesday's game against the Sixers after injuring his right knee, Sean Cunningham of Fox 40 Sacramento reports.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
       "id": "score_NBA_401910219_post_113_131",
       "time": "2026-12-30 11:30",
       "sport": "basketball",
@@ -2626,36 +2656,6 @@
       "category": "news",
       "title": "Lamine Yamal will spend entire career at Barcelona - agent Jorge Mendes",
       "summary": "Lamine Yamal will spend his whole career at Barcelona because the Spanish champions will never let him leave, the player's agent has said.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "score_FTB_401892112_post_2_1",
-      "time": "2026-12-29 16:45",
-      "sport": "football",
-      "category": "score",
-      "title": "墨尔本胜利 1:2 惠灵顿凤凰",
-      "summary": "澳超 · 完场",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50904180",
-      "time": "2026-12-29 06:50",
-      "sport": "football",
-      "category": "injury",
-      "title": "Could Arsenal return to sign Vinícius Júnior in January?",
-      "summary": "James Olley assesses Arsenal's hopes in the January transfer window.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50900895",
-      "time": "2026-12-29 00:16",
-      "sport": "football",
-      "category": "news",
-      "title": "Real Madrid's Vinícius Júnior to join Barcelona? Why story isn't all it seems",
-      "summary": "One sensational transfer story in the Catalan press appears to claim that Vinícius Júnior has been offered to Real Madrid's bitter rivals, Barcelona. Surely it'",
       "source": "ESPN",
       "unread": true
     }
@@ -2851,8 +2851,8 @@
       "awayKey": "NOP",
       "home": "活塞",
       "away": "鹈鹕",
-      "sh": 43,
-      "sa": 43,
+      "sh": 54,
+      "sa": 57,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2871,8 +2871,8 @@
       "awayKey": "WAS",
       "home": "猛龙",
       "away": "奇才",
-      "sh": 20,
-      "sa": 22,
+      "sh": 44,
+      "sa": 33,
       "seasonType": 2,
       "phase": "in",
       "completed": false,
@@ -2891,15 +2891,15 @@
       "awayKey": "BOS",
       "home": "公牛",
       "away": "凯尔特人",
-      "sh": 0,
-      "sa": 0,
+      "sh": 14,
+      "sa": 16,
       "seasonType": 2,
-      "phase": "pre",
+      "phase": "in",
       "completed": false,
-      "spHome": 5.45,
-      "spAway": 1.1667,
-      "sharpTotLine": 226.5,
-      "sharpHdcLine": 12.5
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     },
     {
       "eventId": "NBA_401910223",
@@ -3096,10 +3096,10 @@
       "seasonType": 2,
       "phase": "pre",
       "completed": false,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
+      "spHome": 5.47,
+      "spAway": 1.1639,
+      "sharpTotLine": 227.5,
+      "sharpHdcLine": 12.5
     },
     {
       "eventId": "NBA_401910233",
