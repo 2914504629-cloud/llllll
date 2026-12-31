@@ -378,7 +378,8 @@
     "inj_-65262_2026-12-31T05:43Z": "2026-12-31 14:07:15",
     "inj_-65259_2026-12-31T05:43Z": "2026-12-31 14:07:15",
     "inj_-65258_2026-12-31T05:43Z": "2026-12-31 14:07:15",
-    "new_C_NBA_401910226_HILO_U_211.5": "2026-12-31 14:58:41"
+    "new_C_NBA_401910226_HILO_U_211.5": "2026-12-31 14:58:41",
+    "new_C_NBA_401910227_HDC_A_-13.5": "2026-12-31 19:23:55"
   },
   "teamEloOffsets": {
     "NYK": 9.791,
@@ -461,8 +462,38 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 48,
-  "updated_at": "2026-12-31T11:14:03.328842+00:00",
+  "updated_at": "2026-12-31T11:23:55.777268+00:00",
   "predictionJournal": [
+    {
+      "id": "C_NBA_401910227_HDC_A_-13.5",
+      "sport": "BKT",
+      "eventId": "NBA_401910227",
+      "lockedDate": "2026-12-31 19:24:01",
+      "matchYmd": "2027-01-01",
+      "homeKey": "ATL",
+      "awayKey": "MIL",
+      "code": "周四307",
+      "league": "美职篮",
+      "leftTeam": "雄鹿",
+      "rightTeam": "老鹰",
+      "quoteSource": "500彩票网",
+      "saleYmd": "2026-12-31",
+      "bucket": "bkt_hdc",
+      "pickSide": "away",
+      "line": -13.5,
+      "ruleKind": "BKT_HDC",
+      "margin": "",
+      "status": "pending",
+      "sp": 1.7,
+      "market": "HDC_A",
+      "projection": [
+        109,
+        119
+      ],
+      "predProb": 0.62545,
+      "evAtLock": 0.06326,
+      "shopWords": "周四307 让分 让分主负 (客+13.5)"
+    },
     {
       "id": "C_NBA_401910226_HILO_U_211.5",
       "sport": "BKT",
