@@ -458,7 +458,8 @@
     "inj_-65515_2027-01-01T05:24Z": "2027-01-01 13:33:16",
     "inj_-65524_2027-01-01T05:25Z": "2027-01-01 13:33:16",
     "inj_-65512_2027-01-01T05:23Z": "2027-01-01 13:33:16",
-    "new_C_NBA_401910240_HDC_A_5.5": "2027-01-01 20:39:46"
+    "new_C_NBA_401910240_HDC_A_5.5": "2027-01-01 20:39:46",
+    "new_C_NBA_401910237_HDC_A_-10.5": "2027-01-01 20:49:54"
   },
   "teamEloOffsets": {
     "NYK": 2.989,
@@ -541,8 +542,38 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 50,
-  "updated_at": "2027-01-01T12:39:46.007607+00:00",
+  "updated_at": "2027-01-01T12:49:54.075517+00:00",
   "predictionJournal": [
+    {
+      "id": "C_NBA_401910237_HDC_A_-10.5",
+      "sport": "BKT",
+      "eventId": "NBA_401910237",
+      "lockedDate": "2027-01-01 20:50:05",
+      "matchYmd": "2027-01-02",
+      "homeKey": "TOR",
+      "awayKey": "LAC",
+      "code": "周五303",
+      "league": "美职篮",
+      "leftTeam": "快船",
+      "rightTeam": "猛龙",
+      "quoteSource": "500彩票网",
+      "saleYmd": "2027-01-01",
+      "bucket": "bkt_hdc",
+      "pickSide": "away",
+      "line": -10.5,
+      "ruleKind": "BKT_HDC",
+      "margin": "",
+      "status": "pending",
+      "sp": 1.81,
+      "market": "HDC_A",
+      "projection": [
+        105,
+        113
+      ],
+      "predProb": 0.5907,
+      "evAtLock": 0.06916,
+      "shopWords": "周五303 让分 让分主负 (客+10.5)"
+    },
     {
       "id": "C_NBA_401910240_HDC_A_5.5",
       "sport": "BKT",
