@@ -460,7 +460,10 @@
     "inj_-65512_2027-01-01T05:23Z": "2027-01-01 13:33:16",
     "new_C_NBA_401910240_HDC_A_5.5": "2027-01-01 20:39:46",
     "new_C_NBA_401910237_HDC_A_-10.5": "2027-01-01 20:49:54",
-    "news_50937581": "2027-01-01 21:10:10"
+    "news_50937581": "2027-01-01 21:10:10",
+    "inj_-65558_2027-01-01T15:43Z": "2027-01-02 00:02:12",
+    "new_C_FTB_401876362_HHAD_D_-1": "2027-01-02 00:02:12",
+    "new_C_FTB_401875020_HHAD_D_1": "2027-01-02 00:02:12"
   },
   "teamEloOffsets": {
     "NYK": 2.989,
@@ -543,8 +546,68 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 50,
-  "updated_at": "2027-01-01T15:42:00.648822+00:00",
+  "updated_at": "2027-01-01T16:02:12.722608+00:00",
   "predictionJournal": [
+    {
+      "id": "C_FTB_401875020_HHAD_D_1",
+      "sport": "FTB",
+      "eventId": "FTB_401875020",
+      "lockedDate": "2027-01-02 00:02:18",
+      "matchYmd": "2027-01-04",
+      "homeKey": "PAR",
+      "awayKey": "NAP",
+      "code": "周日012",
+      "league": "意甲",
+      "leftTeam": "帕尔马",
+      "rightTeam": "那不勒斯",
+      "quoteSource": "500彩票网",
+      "saleYmd": "2027-01-03",
+      "bucket": "ftb_hhad",
+      "pickSide": "draw",
+      "line": 1,
+      "ruleKind": "FTB_HHAD",
+      "margin": "",
+      "status": "pending",
+      "sp": 3.5,
+      "market": "HHAD_D",
+      "projection": [
+        0,
+        1
+      ],
+      "predProb": 0.32366,
+      "evAtLock": 0.13282,
+      "shopWords": "周日012 足球让球(+1) 让球平（客队那不勒斯刚好小胜1球）"
+    },
+    {
+      "id": "C_FTB_401876362_HHAD_D_-1",
+      "sport": "FTB",
+      "eventId": "FTB_401876362",
+      "lockedDate": "2027-01-02 00:02:18",
+      "matchYmd": "2027-01-04",
+      "homeKey": "PFC",
+      "awayKey": "HAV",
+      "code": "周日009",
+      "league": "法甲",
+      "leftTeam": "巴黎FC",
+      "rightTeam": "勒阿弗尔",
+      "quoteSource": "500彩票网",
+      "saleYmd": "2027-01-03",
+      "bucket": "ftb_hhad",
+      "pickSide": "draw",
+      "line": -1,
+      "ruleKind": "FTB_HHAD",
+      "margin": "",
+      "status": "pending",
+      "sp": 3.85,
+      "market": "HHAD_D",
+      "projection": [
+        1,
+        0
+      ],
+      "predProb": 0.29759,
+      "evAtLock": 0.14574,
+      "shopWords": "周日009 足球让球(-1) 让球平（巴黎FC刚好赢1球）"
+    },
     {
       "id": "C_NBA_401910237_HDC_A_-10.5",
       "sport": "BKT",
