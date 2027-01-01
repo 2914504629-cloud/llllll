@@ -618,5 +618,25 @@
     "sh": 105,
     "sport": "BKT",
     "time": "01-01 07:00"
+  },
+  "NBA_401910232": {
+    "awayKey": "LAL",
+    "homeKey": "NOP",
+    "league": "NBA",
+    "matchYmd": "2027-01-01",
+    "sa": 116,
+    "sh": 111,
+    "sport": "BKT",
+    "time": "01-01 09:00"
+  },
+  "NBA_401910233": {
+    "awayKey": "MIA",
+    "homeKey": "OKC",
+    "league": "NBA",
+    "matchYmd": "2027-01-01",
+    "sa": 109,
+    "sh": 114,
+    "sport": "BKT",
+    "time": "01-01 09:00"
   }
 }

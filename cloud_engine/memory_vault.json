@@ -1,5 +1,5 @@
 {
-  "xpCount": 65,
+  "xpCount": 67,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -50,7 +50,9 @@
     "NBA_401910228": true,
     "NBA_401910229": true,
     "NBA_401910230": true,
-    "NBA_401910231": true
+    "NBA_401910231": true,
+    "NBA_401910232": true,
+    "NBA_401910233": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -448,11 +450,11 @@
     "NYK": 9.791,
     "SAS": 20.977,
     "BOS": 17.803,
-    "MIA": -17.609,
-    "LAL": 11.036,
+    "MIA": -23.486,
+    "LAL": 19.596,
     "PHI": 7.408,
     "MIN": -12.694,
-    "OKC": 21.861,
+    "OKC": 27.738,
     "GSW": -0.112,
     "DEN": 8.332,
     "WAS": -6.893,
@@ -462,7 +464,7 @@
     "UTA": -9.041,
     "IND": 9.933,
     "BKN": -4.134,
-    "NOP": -19.588,
+    "NOP": -28.148,
     "ORL": 14.272,
     "TOR": 6.741,
     "CHI": -24.735,
@@ -525,7 +527,7 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 48,
-  "updated_at": "2027-01-01T03:31:16.582097+00:00",
+  "updated_at": "2027-01-01T03:41:31.582343+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910227_HDC_A_-13.5",
@@ -2524,6 +2526,46 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910232": {
+      "eventId": "NBA_401910232",
+      "sport": "BKT",
+      "matchYmd": "2027-01-01",
+      "time": "01-01 09:00",
+      "league": "NBA",
+      "homeKey": "NOP",
+      "awayKey": "LAL",
+      "home": "鹈鹕",
+      "away": "湖人",
+      "sh": 111,
+      "sa": 116,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "NBA_401910233": {
+      "eventId": "NBA_401910233",
+      "sport": "BKT",
+      "matchYmd": "2027-01-01",
+      "time": "01-01 09:00",
+      "league": "NBA",
+      "homeKey": "OKC",
+      "awayKey": "MIA",
+      "home": "雷霆",
+      "away": "热火",
+      "sh": 114,
+      "sa": 109,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -2820,8 +2862,8 @@
       "defense": 0.5739
     },
     "NOP": {
-      "off": -1.2595,
-      "defense": -0.1784
+      "off": -1.3098,
+      "defense": -0.0322
     },
     "ORL": {
       "off": -0.8115,
@@ -2860,8 +2902,8 @@
       "defense": 0.6187
     },
     "OKC": {
-      "off": 0.3491,
-      "defense": -0.7503
+      "off": 0.3076,
+      "defense": -0.8339
     },
     "CLE": {
       "off": 1.4522,
@@ -2876,8 +2918,8 @@
       "defense": 0.8443
     },
     "MIA": {
-      "off": -0.1588,
-      "defense": 0.6895
+      "off": -0.2424,
+      "defense": 0.648
     },
     "NYK": {
       "off": 0.1475,
@@ -2904,8 +2946,8 @@
       "defense": 0.1706
     },
     "LAL": {
-      "off": 0.5227,
-      "defense": -0.4838
+      "off": 0.6689,
+      "defense": -0.5341
     },
     "BOS": {
       "off": 0.8987,
