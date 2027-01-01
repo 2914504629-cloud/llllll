@@ -510,8 +510,8 @@
     "WSW": 6.902,
     "NEWJETS": -6.902,
     "MELCITY": 15.687,
-    "AUKFC": -6.902,
-    "ADELAIDE": 6.902,
+    "AUKFC": -15.687,
+    "ADELAIDE": 15.687,
     "CCMAR": -15.687,
     "COV": -17.888,
     "CHE": 17.822,
@@ -539,8 +539,8 @@
     "ESTORIL": -1.098,
     "ALVERCA": 1.098
   },
-  "ftbXpCount": 48,
-  "updated_at": "2027-01-01T05:53:38.963147+00:00",
+  "ftbXpCount": 49,
+  "updated_at": "2027-01-01T06:03:42.763110+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910227_HDC_A_-13.5",
@@ -2599,6 +2599,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401892109": {
+      "eventId": "FTB_401892109",
+      "sport": "FTB",
+      "matchYmd": "2027-01-01",
+      "time": "01-01 12:00",
+      "league": "澳超",
+      "homeKey": "AUKFC",
+      "awayKey": "ADELAIDE",
+      "home": "奥克兰FC",
+      "away": "阿德莱德联",
+      "sh": 1,
+      "sa": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -2635,7 +2654,8 @@
     "FTB_401879189": true,
     "FTB_401879194": true,
     "FTB_401885356": true,
-    "FTB_401892110": true
+    "FTB_401892110": true,
+    "FTB_401892109": true
   },
   "ftbRatings": {
     "AVL": {
@@ -2707,12 +2727,12 @@
       "defense": -0.023
     },
     "AUKFC": {
-      "off": -0.0472,
-      "defense": 0.0604
+      "off": -0.063,
+      "defense": 0.0884
     },
     "ADELAIDE": {
-      "off": 0.0604,
-      "defense": -0.0472
+      "off": 0.0884,
+      "defense": -0.063
     },
     "CCMAR": {
       "off": -0.023,
