@@ -457,7 +457,8 @@
     "inj_-65520_2027-01-01T05:24Z": "2027-01-01 13:33:16",
     "inj_-65515_2027-01-01T05:24Z": "2027-01-01 13:33:16",
     "inj_-65524_2027-01-01T05:25Z": "2027-01-01 13:33:16",
-    "inj_-65512_2027-01-01T05:23Z": "2027-01-01 13:33:16"
+    "inj_-65512_2027-01-01T05:23Z": "2027-01-01 13:33:16",
+    "new_C_NBA_401910240_HDC_A_5.5": "2027-01-01 20:39:46"
   },
   "teamEloOffsets": {
     "NYK": 2.989,
@@ -540,8 +541,38 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 50,
-  "updated_at": "2027-01-01T12:29:14.315109+00:00",
+  "updated_at": "2027-01-01T12:39:46.007607+00:00",
   "predictionJournal": [
+    {
+      "id": "C_NBA_401910240_HDC_A_5.5",
+      "sport": "BKT",
+      "eventId": "NBA_401910240",
+      "lockedDate": "2027-01-01 20:39:52",
+      "matchYmd": "2027-01-02",
+      "homeKey": "UTA",
+      "awayKey": "BOS",
+      "code": "周五307",
+      "league": "美职篮",
+      "leftTeam": "凯尔特人",
+      "rightTeam": "爵士",
+      "quoteSource": "500彩票网",
+      "saleYmd": "2027-01-01",
+      "bucket": "bkt_hdc",
+      "pickSide": "away",
+      "line": 5.5,
+      "ruleKind": "BKT_HDC",
+      "margin": "",
+      "status": "pending",
+      "sp": 1.81,
+      "market": "HDC_A",
+      "projection": [
+        117,
+        109
+      ],
+      "predProb": 0.59797,
+      "evAtLock": 0.08233,
+      "shopWords": "周五307 让分 让分主负 (客-5.5)"
+    },
     {
       "id": "C_NBA_401910227_HDC_A_-13.5",
       "sport": "BKT",
