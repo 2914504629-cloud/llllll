@@ -507,7 +507,7 @@
     "HUL": -10.126,
     "NEW": -10.147,
     "MCI": 9.783,
-    "WSW": 6.902,
+    "WSW": 13.673,
     "NEWJETS": -6.902,
     "MELCITY": 15.687,
     "AUKFC": -15.687,
@@ -521,7 +521,7 @@
     "NFO": -5.853,
     "CRY": -10.165,
     "SYDFC": -1.098,
-    "MACFC": 1.098,
+    "MACFC": -5.673,
     "MARPT": -9.098,
     "BRAGAPT": 9.098,
     "GILV": -1.098,
@@ -539,8 +539,8 @@
     "ESTORIL": -1.098,
     "ALVERCA": 1.098
   },
-  "ftbXpCount": 49,
-  "updated_at": "2027-01-01T09:46:25.403241+00:00",
+  "ftbXpCount": 50,
+  "updated_at": "2027-01-01T09:56:36.266619+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910227_HDC_A_-13.5",
@@ -2618,6 +2618,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401892108": {
+      "eventId": "FTB_401892108",
+      "sport": "FTB",
+      "matchYmd": "2027-01-01",
+      "time": "01-01 16:00",
+      "league": "澳超",
+      "homeKey": "WSW",
+      "awayKey": "MACFC",
+      "home": "西悉尼流浪者",
+      "away": "麦克阿瑟FC",
+      "sh": 3,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -2655,7 +2674,8 @@
     "FTB_401879194": true,
     "FTB_401885356": true,
     "FTB_401892110": true,
-    "FTB_401892109": true
+    "FTB_401892109": true,
+    "FTB_401892108": true
   },
   "ftbRatings": {
     "AVL": {
@@ -2715,8 +2735,8 @@
       "defense": -0.076
     },
     "WSW": {
-      "off": 0.08,
-      "defense": 0.0328
+      "off": 0.138,
+      "defense": 0.0246
     },
     "NEWJETS": {
       "off": 0.0328,
@@ -2775,8 +2795,8 @@
       "defense": -0.0072
     },
     "MACFC": {
-      "off": -0.0072,
-      "defense": -0.0196
+      "off": -0.0154,
+      "defense": 0.0384
     },
     "MARPT": {
       "off": -0.0596,
