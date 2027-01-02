@@ -59,6 +59,36 @@
     "sport": "FTB",
     "time": "12-27 22:00"
   },
+  "FTB_401879178": {
+    "awayKey": "HUL",
+    "homeKey": "SUN",
+    "league": "英超",
+    "matchYmd": "2027-01-02",
+    "sa": 1,
+    "sh": 0,
+    "sport": "FTB",
+    "time": "01-02 23:00"
+  },
+  "FTB_401879179": {
+    "awayKey": "FUL",
+    "homeKey": "NFO",
+    "league": "英超",
+    "matchYmd": "2027-01-02",
+    "sa": 0,
+    "sh": 1,
+    "sport": "FTB",
+    "time": "01-02 23:00"
+  },
+  "FTB_401879181": {
+    "awayKey": "COV",
+    "homeKey": "LIV",
+    "league": "英超",
+    "matchYmd": "2027-01-02",
+    "sa": 1,
+    "sh": 2,
+    "sport": "FTB",
+    "time": "01-02 23:00"
+  },
   "FTB_401879182": {
     "awayKey": "EVE",
     "homeKey": "LEE",
@@ -68,6 +98,16 @@
     "sh": 3,
     "sport": "FTB",
     "time": "01-02 04:00"
+  },
+  "FTB_401879185": {
+    "awayKey": "IPS",
+    "homeKey": "ARS",
+    "league": "英超",
+    "matchYmd": "2027-01-02",
+    "sa": 0,
+    "sh": 2,
+    "sport": "FTB",
+    "time": "01-02 23:00"
   },
   "FTB_401879187": {
     "awayKey": "NFO",

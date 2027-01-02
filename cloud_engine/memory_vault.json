@@ -573,19 +573,19 @@
     "SAC": -15.736
   },
   "ftbEloOffsets": {
-    "LIV": 19.02,
-    "ARS": 17.033,
+    "LIV": 25.103,
+    "ARS": 23.198,
     "BRE": 13.259,
     "TOT": 4.133,
-    "IPS": -16.093,
+    "IPS": -22.258,
     "AVL": -2.126,
     "LEE": 8.961,
     "EVE": -16.412,
-    "SUN": 2.147,
-    "FUL": -17.8,
+    "SUN": -7.227,
+    "FUL": -24.433,
     "BHA": 17.093,
     "BOU": 2.292,
-    "HUL": -10.126,
+    "HUL": -0.752,
     "NEW": -10.147,
     "MCI": 9.783,
     "WSW": 13.673,
@@ -594,12 +594,12 @@
     "AUKFC": -15.687,
     "ADELAIDE": 15.687,
     "CCMAR": -15.687,
-    "COV": -17.888,
+    "COV": -23.971,
     "CHE": 17.822,
     "SCLARA": 6.902,
     "ESTAM": -6.902,
     "MUN": 6.867,
-    "NFO": -5.853,
+    "NFO": 0.78,
     "CRY": -10.165,
     "SYDFC": -2.376,
     "MACFC": -5.673,
@@ -628,8 +628,8 @@
     "TORINO": 6.902,
     "VENEZIA": -6.902
   },
-  "ftbXpCount": 58,
-  "updated_at": "2027-01-02T16:34:59.158943+00:00",
+  "ftbXpCount": 62,
+  "updated_at": "2027-01-02T16:55:51.495787+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910244_HILO_U_234.5",
@@ -3188,6 +3188,82 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401879185": {
+      "eventId": "FTB_401879185",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:00",
+      "league": "英超",
+      "homeKey": "ARS",
+      "awayKey": "IPS",
+      "home": "阿森纳",
+      "away": "伊普斯维奇",
+      "sh": 2,
+      "sa": 0,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401879181": {
+      "eventId": "FTB_401879181",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:00",
+      "league": "英超",
+      "homeKey": "LIV",
+      "awayKey": "COV",
+      "home": "利物浦",
+      "away": "考文垂",
+      "sh": 2,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401879179": {
+      "eventId": "FTB_401879179",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:00",
+      "league": "英超",
+      "homeKey": "NFO",
+      "awayKey": "FUL",
+      "home": "诺丁汉森林",
+      "away": "富勒姆",
+      "sh": 1,
+      "sa": 0,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    "FTB_401879178": {
+      "eventId": "FTB_401879178",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:00",
+      "league": "英超",
+      "homeKey": "SUN",
+      "awayKey": "HUL",
+      "home": "桑德兰",
+      "away": "赫尔城",
+      "sh": 0,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -3234,7 +3310,11 @@
     "FTB_401878728": true,
     "FTB_401882750": true,
     "FTB_401875014": true,
-    "FTB_401875042": true
+    "FTB_401875042": true,
+    "FTB_401879185": true,
+    "FTB_401879181": true,
+    "FTB_401879179": true,
+    "FTB_401879178": true
   },
   "ftbRatings": {
     "AVL": {
@@ -3250,20 +3330,20 @@
       "defense": 0.0428
     },
     "SUN": {
-      "off": -0.0138,
-      "defense": -0.0376
+      "off": -0.0758,
+      "defense": -0.0401
     },
     "FUL": {
-      "off": -0.076,
-      "defense": 0.1099
+      "off": -0.1218,
+      "defense": 0.0865
     },
     "BHA": {
       "off": 0.1515,
       "defense": -0.0419
     },
     "IPS": {
-      "off": -0.116,
-      "defense": 0.0328
+      "off": -0.1571,
+      "defense": 0.051
     },
     "BRE": {
       "off": 0.0246,
@@ -3278,12 +3358,12 @@
       "defense": -0.0776
     },
     "HUL": {
-      "off": -0.0792,
-      "defense": 0.0728
+      "off": -0.0817,
+      "defense": 0.0108
     },
     "LIV": {
-      "off": 0.0728,
-      "defense": 0.0008
+      "off": 0.0845,
+      "defense": -0.005
     },
     "NEW": {
       "off": 0.0008,
@@ -3318,8 +3398,8 @@
       "defense": 0.1404
     },
     "COV": {
-      "off": -0.036,
-      "defense": 0.1446
+      "off": -0.0418,
+      "defense": 0.1563
     },
     "CHE": {
       "off": 0.1528,
@@ -3338,16 +3418,16 @@
       "defense": -0.0138
     },
     "NFO": {
-      "off": -0.0138,
-      "defense": 0.0408
+      "off": -0.0372,
+      "defense": -0.005
     },
     "CRY": {
       "off": -0.0776,
       "defense": 0.0278
     },
     "ARS": {
-      "off": 0.0227,
-      "defense": -0.036
+      "off": 0.0409,
+      "defense": -0.0771
     },
     "SYDFC": {
       "off": -0.0413,
