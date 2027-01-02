@@ -539,7 +539,9 @@
     "new_C_NBA_401910244_HILO_U_234.5": "2027-01-02 20:31:17",
     "inj_546777_2027-01-02T14:13Z": "2027-01-02 22:32:53",
     "inj_546796_2027-01-02T15:21Z": "2027-01-02 23:44:24",
-    "inj_-65848_2027-01-02T16:58Z": "2027-01-03 01:05:36"
+    "inj_-65848_2027-01-02T16:58Z": "2027-01-03 01:05:36",
+    "inj_546819_2027-01-02T17:12Z": "2027-01-03 01:25:49",
+    "inj_546812_2027-01-02T17:03Z": "2027-01-03 01:25:49"
   },
   "teamEloOffsets": {
     "NYK": 2.989,
@@ -627,10 +629,12 @@
     "FIO": 6.902,
     "LAZ": -6.902,
     "TORINO": 6.902,
-    "VENEZIA": -6.902
+    "VENEZIA": -6.902,
+    "LEV": -1.098,
+    "VAL": 1.098
   },
-  "ftbXpCount": 63,
-  "updated_at": "2027-01-02T17:05:36.958790+00:00",
+  "ftbXpCount": 64,
+  "updated_at": "2027-01-02T17:25:49.927812+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910244_HILO_U_234.5",
@@ -3284,6 +3288,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401882753": {
+      "eventId": "FTB_401882753",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:15",
+      "league": "西甲",
+      "homeKey": "LEV",
+      "awayKey": "VAL",
+      "home": "莱万特",
+      "away": "瓦伦西亚",
+      "sh": 0,
+      "sa": 0,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -3335,7 +3358,8 @@
     "FTB_401879181": true,
     "FTB_401879179": true,
     "FTB_401879178": true,
-    "FTB_401879184": true
+    "FTB_401879184": true,
+    "FTB_401882753": true
   },
   "ftbRatings": {
     "AVL": {
@@ -3553,6 +3577,14 @@
     "VENEZIA": {
       "off": -0.0072,
       "defense": 0.0204
+    },
+    "LEV": {
+      "off": -0.0596,
+      "defense": -0.0472
+    },
+    "VAL": {
+      "off": -0.0472,
+      "defense": -0.0596
     }
   },
   "dynamicGates": {
