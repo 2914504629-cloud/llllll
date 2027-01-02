@@ -535,7 +535,8 @@
     "inj_-65793_2027-01-02T05:27Z": "2027-01-02 13:35:05",
     "inj_-65790_2027-01-02T05:26Z": "2027-01-02 13:35:05",
     "new_C_NBA_401910250_HILO_U_222.5": "2027-01-02 13:35:05",
-    "inj_546762_2027-01-02T06:01Z": "2027-01-02 14:05:23"
+    "inj_546762_2027-01-02T06:01Z": "2027-01-02 14:05:23",
+    "new_C_NBA_401910244_HILO_U_234.5": "2027-01-02 20:31:17"
   },
   "teamEloOffsets": {
     "NYK": 2.989,
@@ -618,8 +619,38 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 53,
-  "updated_at": "2027-01-02T12:21:11.613967+00:00",
+  "updated_at": "2027-01-02T12:31:17.456733+00:00",
   "predictionJournal": [
+    {
+      "id": "C_NBA_401910244_HILO_U_234.5",
+      "sport": "BKT",
+      "eventId": "NBA_401910244",
+      "lockedDate": "2027-01-02 20:31:23",
+      "matchYmd": "2027-01-03",
+      "homeKey": "NOP",
+      "awayKey": "MIA",
+      "code": "周六315",
+      "league": "美职篮",
+      "leftTeam": "热火",
+      "rightTeam": "鹈鹕",
+      "quoteSource": "500彩票网",
+      "saleYmd": "2027-01-02",
+      "bucket": "",
+      "pickSide": "under",
+      "line": 234.5,
+      "ruleKind": "BKT_TOT",
+      "margin": "",
+      "status": "pending",
+      "sp": 1.74,
+      "market": "HILO_U",
+      "projection": [
+        118,
+        112
+      ],
+      "predProb": 0.60743,
+      "evAtLock": 0.05692,
+      "shopWords": "周六315 大小分 小分 (<234.5)"
+    },
     {
       "id": "C_NBA_401910250_HILO_U_222.5",
       "sport": "BKT",
