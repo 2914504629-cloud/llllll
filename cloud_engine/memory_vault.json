@@ -538,7 +538,8 @@
     "inj_546762_2027-01-02T06:01Z": "2027-01-02 14:05:23",
     "new_C_NBA_401910244_HILO_U_234.5": "2027-01-02 20:31:17",
     "inj_546777_2027-01-02T14:13Z": "2027-01-02 22:32:53",
-    "inj_546796_2027-01-02T15:21Z": "2027-01-02 23:44:24"
+    "inj_546796_2027-01-02T15:21Z": "2027-01-02 23:44:24",
+    "inj_-65848_2027-01-02T16:58Z": "2027-01-03 01:05:36"
   },
   "teamEloOffsets": {
     "NYK": 2.989,
@@ -575,7 +576,7 @@
   "ftbEloOffsets": {
     "LIV": 25.103,
     "ARS": 23.198,
-    "BRE": 13.259,
+    "BRE": 11.637,
     "TOT": 4.133,
     "IPS": -22.258,
     "AVL": -2.126,
@@ -600,7 +601,7 @@
     "ESTAM": -6.902,
     "MUN": 6.867,
     "NFO": 0.78,
-    "CRY": -10.165,
+    "CRY": -8.543,
     "SYDFC": -2.376,
     "MACFC": -5.673,
     "MARPT": -9.098,
@@ -628,8 +629,8 @@
     "TORINO": 6.902,
     "VENEZIA": -6.902
   },
-  "ftbXpCount": 62,
-  "updated_at": "2027-01-02T16:55:51.495787+00:00",
+  "ftbXpCount": 63,
+  "updated_at": "2027-01-02T17:05:36.958790+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910244_HILO_U_234.5",
@@ -3264,6 +3265,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401879184": {
+      "eventId": "FTB_401879184",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:00",
+      "league": "英超",
+      "homeKey": "BRE",
+      "awayKey": "CRY",
+      "home": "布伦特福德",
+      "away": "水晶宫",
+      "sh": 4,
+      "sa": 4,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -3314,7 +3334,8 @@
     "FTB_401879185": true,
     "FTB_401879181": true,
     "FTB_401879179": true,
-    "FTB_401879178": true
+    "FTB_401879178": true,
+    "FTB_401879184": true
   },
   "ftbRatings": {
     "AVL": {
@@ -3346,8 +3367,8 @@
       "defense": 0.051
     },
     "BRE": {
-      "off": 0.0246,
-      "defense": -0.076
+      "off": 0.1046,
+      "defense": 0.004
     },
     "TOT": {
       "off": -0.036,
@@ -3422,8 +3443,8 @@
       "defense": -0.005
     },
     "CRY": {
-      "off": -0.0776,
-      "defense": 0.0278
+      "off": 0.0024,
+      "defense": 0.1078
     },
     "ARS": {
       "off": 0.0409,

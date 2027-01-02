@@ -99,6 +99,16 @@
     "sport": "FTB",
     "time": "01-02 04:00"
   },
+  "FTB_401879184": {
+    "awayKey": "CRY",
+    "homeKey": "BRE",
+    "league": "英超",
+    "matchYmd": "2027-01-02",
+    "sa": 4,
+    "sh": 4,
+    "sport": "FTB",
+    "time": "01-02 23:00"
+  },
   "FTB_401879185": {
     "awayKey": "IPS",
     "homeKey": "ARS",
