@@ -1,7 +1,7 @@
 {
   "decisionVersion": 2,
-  "updated_at": "2027-01-02T15:44:24.699430+00:00",
-  "beijing_time": "2027-01-02 23:44:24",
+  "updated_at": "2027-01-02T16:04:41.355425+00:00",
+  "beijing_time": "2027-01-03 00:04:41",
   "sources": {
     "basketballOfficial": "HTTP 567",
     "basketball": "ok",
@@ -9,56 +9,48 @@
     "football": "ok",
     "injuries": "ok",
     "NBA news": "ok",
-    "NBA 20261231": "ok",
     "NBA 20270101": "ok",
     "NBA 20270102": "ok",
     "NBA 20270103": "ok",
     "NBA 20270104": "ok",
     "NBA 20270105": "ok",
     "英超 news": "ok",
-    "英超 20261231": "ok",
     "英超 20270101": "ok",
     "英超 20270102": "ok",
     "英超 20270103": "ok",
     "英超 20270104": "ok",
     "英超 20270105": "ok",
     "西甲 news": "ok",
-    "西甲 20261231": "ok",
     "西甲 20270101": "ok",
     "西甲 20270102": "ok",
     "西甲 20270103": "ok",
     "西甲 20270104": "ok",
     "西甲 20270105": "ok",
     "德甲 news": "ok",
-    "德甲 20261231": "ok",
     "德甲 20270101": "ok",
     "德甲 20270102": "ok",
     "德甲 20270103": "ok",
     "德甲 20270104": "ok",
     "德甲 20270105": "ok",
     "意甲 news": "ok",
-    "意甲 20261231": "ok",
     "意甲 20270101": "ok",
     "意甲 20270102": "ok",
     "意甲 20270103": "ok",
     "意甲 20270104": "ok",
     "意甲 20270105": "ok",
     "法甲 news": "ok",
-    "法甲 20261231": "ok",
     "法甲 20270101": "ok",
     "法甲 20270102": "ok",
     "法甲 20270103": "ok",
     "法甲 20270104": "ok",
     "法甲 20270105": "ok",
     "澳超 news": "ok",
-    "澳超 20261231": "ok",
     "澳超 20270101": "ok",
     "澳超 20270102": "ok",
     "澳超 20270103": "ok",
     "澳超 20270104": "ok",
     "澳超 20270105": "ok",
     "葡超 news": "ok",
-    "葡超 20261231": "ok",
     "葡超 20270101": "ok",
     "葡超 20270102": "ok",
     "葡超 20270103": "ok",
@@ -88,6 +80,38 @@
       "count": 18,
       "closed": 18,
       "bySaleDate": {
+        "2027-01-03": {
+          "status": "ok",
+          "url": "https://www.jingcai.com/basketballlive_lqjc-20270103.html",
+          "listed": 19,
+          "started": 0,
+          "priced": 0,
+          "missing": [
+            "周日301",
+            "周日302",
+            "周日303",
+            "周日304",
+            "周日305",
+            "周日306",
+            "周日307",
+            "周日308",
+            "周日309",
+            "周日310",
+            "周日311",
+            "周日312",
+            "周日313",
+            "周日314",
+            "周日315",
+            "周日316",
+            "周日317",
+            "周日318",
+            "周日319"
+          ],
+          "disputed": [],
+          "closed": [],
+          "crossMidnight": 12,
+          "extra": []
+        },
         "2027-01-02": {
           "status": "ok",
           "url": "https://www.jingcai.com/basketballlive_lqjc-20270102.html",
@@ -123,48 +147,16 @@
           "crossMidnight": 18,
           "extra": []
         },
-        "2027-01-01": {
-          "status": "ok",
-          "url": "https://www.jingcai.com/basketballlive_lqjc-20270101.html",
-          "listed": 7,
-          "started": 7,
+        "2027-01-04": {
+          "status": "empty",
+          "url": "https://www.jingcai.com/basketballlive_lqjc-20270104.html",
+          "listed": 0,
+          "started": 0,
           "priced": 0,
           "missing": [],
           "disputed": [],
           "closed": [],
-          "crossMidnight": 6,
-          "extra": []
-        },
-        "2027-01-03": {
-          "status": "ok",
-          "url": "https://www.jingcai.com/basketballlive_lqjc-20270103.html",
-          "listed": 19,
-          "started": 0,
-          "priced": 0,
-          "missing": [
-            "周日301",
-            "周日302",
-            "周日303",
-            "周日304",
-            "周日305",
-            "周日306",
-            "周日307",
-            "周日308",
-            "周日309",
-            "周日310",
-            "周日311",
-            "周日312",
-            "周日313",
-            "周日314",
-            "周日315",
-            "周日316",
-            "周日317",
-            "周日318",
-            "周日319"
-          ],
-          "disputed": [],
-          "closed": [],
-          "crossMidnight": 12,
+          "crossMidnight": 0,
           "extra": []
         }
       }
@@ -174,33 +166,44 @@
       "fallback": {
         "500彩票网": {
           "status": "ok",
-          "rows": 34,
+          "rows": 33,
           "url": "https://trade.500.com/jczq/index.php?playid=312&g=2"
         },
         "彩票宝": {
           "status": "ok",
-          "rows": 34,
+          "rows": 33,
           "url": "https://m.cpbao.com/jczq/scheme!editNew.action?playType=HT&passMode=PASS"
         }
       },
-      "checked": 34,
+      "checked": 33,
       "conflicts": 0,
       "providers": [
         "500彩票网"
       ],
-      "count": 34,
-      "closed": 11,
+      "count": 33,
+      "closed": 10,
       "bySaleDate": {
+        "2027-01-03": {
+          "status": "ok",
+          "url": "https://www.jingcai.com/footballlive_zqjc-20270103.html",
+          "listed": 18,
+          "started": 0,
+          "priced": 18,
+          "missing": [],
+          "disputed": [],
+          "closed": [],
+          "crossMidnight": 10,
+          "extra": []
+        },
         "2027-01-02": {
           "status": "ok",
           "url": "https://www.jingcai.com/footballlive_zqjc-20270102.html",
           "listed": 22,
-          "started": 11,
-          "priced": 11,
+          "started": 12,
+          "priced": 10,
           "missing": [],
           "disputed": [],
           "closed": [
-            "周六012",
             "周六013",
             "周六014",
             "周六015",
@@ -215,468 +218,22 @@
           "crossMidnight": 11,
           "extra": []
         },
-        "2027-01-01": {
+        "2027-01-04": {
           "status": "ok",
-          "url": "https://www.jingcai.com/footballlive_zqjc-20270101.html",
-          "listed": 9,
-          "started": 9,
-          "priced": 0,
-          "missing": [],
-          "disputed": [],
-          "closed": [],
-          "crossMidnight": 2,
-          "extra": []
-        },
-        "2027-01-03": {
-          "status": "ok",
-          "url": "https://www.jingcai.com/footballlive_zqjc-20270103.html",
-          "listed": 18,
+          "url": "https://www.jingcai.com/footballlive_zqjc-20270104.html",
+          "listed": 5,
           "started": 0,
-          "priced": 18,
+          "priced": 5,
           "missing": [],
           "disputed": [],
           "closed": [],
-          "crossMidnight": 10,
+          "crossMidnight": 5,
           "extra": []
         }
       }
     }
   },
   "marketSchedule": [
-    {
-      "sport": "FTB",
-      "code": "周六001",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 16:40",
-      "home": "悉尼FC",
-      "away": "布里斯班狮吼",
-      "homeKey": "SYDFC",
-      "awayKey": "BRIROAR",
-      "league": "澳超",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六002",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 19:30",
-      "home": "卡利亚里",
-      "away": "热那亚",
-      "homeKey": "CAG",
-      "awayKey": "GEN",
-      "league": "意甲",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六003",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 21:00",
-      "home": "巴列卡诺",
-      "away": "马竞",
-      "homeKey": "RAY",
-      "awayKey": "ATM",
-      "league": "西甲",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六004",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 22:00",
-      "home": "佛罗伦萨",
-      "away": "拉齐奥",
-      "homeKey": "FIO",
-      "awayKey": "LAZ",
-      "league": "意甲",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六005",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 22:00",
-      "home": "都灵",
-      "away": "威尼斯",
-      "homeKey": "TORINO",
-      "awayKey": "VENEZIA",
-      "league": "意甲",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六006",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 23:00",
-      "home": "阿森纳",
-      "away": "伊普斯维奇",
-      "homeKey": "ARS",
-      "awayKey": "IPS",
-      "league": "英超",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六007",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 23:00",
-      "home": "布伦特福德",
-      "away": "水晶宫",
-      "homeKey": "BRE",
-      "awayKey": "CRY",
-      "league": "英超",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六008",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 23:00",
-      "home": "桑德兰",
-      "away": "赫尔城",
-      "homeKey": "SUN",
-      "awayKey": "HUL",
-      "league": "英超",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六009",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 23:00",
-      "home": "利物浦",
-      "away": "考文垂",
-      "homeKey": "LIV",
-      "awayKey": "COV",
-      "league": "英超",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六010",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 23:00",
-      "home": "诺丁汉森林",
-      "away": "富勒姆",
-      "homeKey": "NFO",
-      "awayKey": "FUL",
-      "league": "英超",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六011",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 23:15",
-      "home": "莱万特",
-      "away": "瓦伦西亚",
-      "homeKey": "LEV",
-      "awayKey": "VAL",
-      "league": "西甲",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六012",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 00:00",
-      "home": "布雷斯特",
-      "away": "马赛",
-      "homeKey": "BST",
-      "awayKey": "MAR",
-      "league": "法甲",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六013",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 01:00",
-      "home": "罗马",
-      "away": "弗罗西诺内",
-      "homeKey": "ROM",
-      "awayKey": "FROSINONE",
-      "league": "意甲",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六014",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 01:30",
-      "home": "伯恩茅斯",
-      "away": "阿斯顿维拉",
-      "homeKey": "BOU",
-      "awayKey": "AVL",
-      "league": "英超",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六015",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 01:30",
-      "home": "皇家社会",
-      "away": "奥萨苏纳",
-      "homeKey": "RSO",
-      "awayKey": "OSA",
-      "league": "西甲",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六016",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 03:45",
-      "home": "蒙扎",
-      "away": "AC米兰",
-      "homeKey": "MONZA",
-      "awayKey": "MILAN",
-      "league": "意甲",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六017",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 04:00",
-      "home": "西班牙人",
-      "away": "巴萨",
-      "homeKey": "ESP",
-      "awayKey": "BAR",
-      "league": "西甲",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六018",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 04:00",
-      "home": "图卢兹",
-      "away": "昂热",
-      "homeKey": "TOU",
-      "awayKey": "ANG",
-      "league": "法甲",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六019",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 04:00",
-      "home": "特鲁瓦",
-      "away": "雷恩",
-      "homeKey": "TROYES",
-      "awayKey": "REN",
-      "league": "法甲",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六020",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 04:00",
-      "home": "洛里昂",
-      "away": "欧塞尔",
-      "homeKey": "LOR",
-      "awayKey": "AUX",
-      "league": "法甲",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六021",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 04:00",
-      "home": "摩纳哥",
-      "away": "尼斯",
-      "homeKey": "MON",
-      "awayKey": "NIC",
-      "league": "法甲",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周六022",
-      "saleYmd": "2027-01-02",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 04:30",
-      "home": "葡萄牙体育",
-      "away": "圣克拉拉",
-      "homeKey": "SCPPT",
-      "awayKey": "SCLARA",
-      "league": "葡超",
-      "scheduled": true,
-      "state": "closed"
-    },
-    {
-      "sport": "FTB",
-      "code": "周五001",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 16:00",
-      "home": "西悉尼流浪者",
-      "away": "麦克阿瑟FC",
-      "homeKey": "WSW",
-      "awayKey": "MACFC",
-      "league": "澳超",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周五002",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 20:30",
-      "home": "米尔沃尔",
-      "away": "狼队",
-      "homeKey": "米尔沃尔",
-      "awayKey": "WOL",
-      "league": "英冠",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周五003",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 23:00",
-      "home": "伯明翰",
-      "away": "朴茨茅斯",
-      "homeKey": "伯明翰",
-      "awayKey": "朴茨茅斯",
-      "league": "英冠",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周五004",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 23:00",
-      "home": "沃特福德",
-      "away": "女王公园",
-      "homeKey": "沃特福德",
-      "awayKey": "女王公园",
-      "league": "英冠",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周五005",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 23:00",
-      "home": "西布罗姆维奇",
-      "away": "斯托克城",
-      "homeKey": "西布罗姆维奇",
-      "awayKey": "斯托克城",
-      "league": "英冠",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周五006",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 23:00",
-      "home": "雷克瑟姆",
-      "away": "博尔顿",
-      "homeKey": "雷克瑟姆",
-      "awayKey": "博尔顿",
-      "league": "英冠",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周五007",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 23:00",
-      "home": "德比郡",
-      "away": "布莱克本",
-      "homeKey": "德比郡",
-      "awayKey": "布莱克本",
-      "league": "英冠",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周五008",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 01:30",
-      "home": "伯恩利",
-      "away": "谢菲联",
-      "homeKey": "BUR",
-      "awayKey": "谢菲联",
-      "league": "英冠",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "FTB",
-      "code": "周五009",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 04:00",
-      "home": "利兹联",
-      "away": "埃弗顿",
-      "homeKey": "LEE",
-      "awayKey": "EVE",
-      "league": "英超",
-      "scheduled": false,
-      "state": "started"
-    },
     {
       "sport": "FTB",
       "code": "周日001",
@@ -928,6 +485,659 @@
       "league": "葡超",
       "scheduled": true,
       "state": "priced"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六001",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 16:40",
+      "home": "悉尼FC",
+      "away": "布里斯班狮吼",
+      "homeKey": "SYDFC",
+      "awayKey": "BRIROAR",
+      "league": "澳超",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六002",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 19:30",
+      "home": "卡利亚里",
+      "away": "热那亚",
+      "homeKey": "CAG",
+      "awayKey": "GEN",
+      "league": "意甲",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六003",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 21:00",
+      "home": "巴列卡诺",
+      "away": "马竞",
+      "homeKey": "RAY",
+      "awayKey": "ATM",
+      "league": "西甲",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六004",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 22:00",
+      "home": "佛罗伦萨",
+      "away": "拉齐奥",
+      "homeKey": "FIO",
+      "awayKey": "LAZ",
+      "league": "意甲",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六005",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 22:00",
+      "home": "都灵",
+      "away": "威尼斯",
+      "homeKey": "TORINO",
+      "awayKey": "VENEZIA",
+      "league": "意甲",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六006",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:00",
+      "home": "阿森纳",
+      "away": "伊普斯维奇",
+      "homeKey": "ARS",
+      "awayKey": "IPS",
+      "league": "英超",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六007",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:00",
+      "home": "布伦特福德",
+      "away": "水晶宫",
+      "homeKey": "BRE",
+      "awayKey": "CRY",
+      "league": "英超",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六008",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:00",
+      "home": "桑德兰",
+      "away": "赫尔城",
+      "homeKey": "SUN",
+      "awayKey": "HUL",
+      "league": "英超",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六009",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:00",
+      "home": "利物浦",
+      "away": "考文垂",
+      "homeKey": "LIV",
+      "awayKey": "COV",
+      "league": "英超",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六010",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:00",
+      "home": "诺丁汉森林",
+      "away": "富勒姆",
+      "homeKey": "NFO",
+      "awayKey": "FUL",
+      "league": "英超",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六011",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 23:15",
+      "home": "莱万特",
+      "away": "瓦伦西亚",
+      "homeKey": "LEV",
+      "awayKey": "VAL",
+      "league": "西甲",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六012",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 00:00",
+      "home": "布雷斯特",
+      "away": "马赛",
+      "homeKey": "BST",
+      "awayKey": "MAR",
+      "league": "法甲",
+      "scheduled": false,
+      "state": "started"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六013",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 01:00",
+      "home": "罗马",
+      "away": "弗罗西诺内",
+      "homeKey": "ROM",
+      "awayKey": "FROSINONE",
+      "league": "意甲",
+      "scheduled": true,
+      "state": "closed"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六014",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 01:30",
+      "home": "伯恩茅斯",
+      "away": "阿斯顿维拉",
+      "homeKey": "BOU",
+      "awayKey": "AVL",
+      "league": "英超",
+      "scheduled": true,
+      "state": "closed"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六015",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 01:30",
+      "home": "皇家社会",
+      "away": "奥萨苏纳",
+      "homeKey": "RSO",
+      "awayKey": "OSA",
+      "league": "西甲",
+      "scheduled": true,
+      "state": "closed"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六016",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 03:45",
+      "home": "蒙扎",
+      "away": "AC米兰",
+      "homeKey": "MONZA",
+      "awayKey": "MILAN",
+      "league": "意甲",
+      "scheduled": true,
+      "state": "closed"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六017",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 04:00",
+      "home": "西班牙人",
+      "away": "巴萨",
+      "homeKey": "ESP",
+      "awayKey": "BAR",
+      "league": "西甲",
+      "scheduled": true,
+      "state": "closed"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六018",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 04:00",
+      "home": "图卢兹",
+      "away": "昂热",
+      "homeKey": "TOU",
+      "awayKey": "ANG",
+      "league": "法甲",
+      "scheduled": true,
+      "state": "closed"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六019",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 04:00",
+      "home": "特鲁瓦",
+      "away": "雷恩",
+      "homeKey": "TROYES",
+      "awayKey": "REN",
+      "league": "法甲",
+      "scheduled": true,
+      "state": "closed"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六020",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 04:00",
+      "home": "洛里昂",
+      "away": "欧塞尔",
+      "homeKey": "LOR",
+      "awayKey": "AUX",
+      "league": "法甲",
+      "scheduled": true,
+      "state": "closed"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六021",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 04:00",
+      "home": "摩纳哥",
+      "away": "尼斯",
+      "homeKey": "MON",
+      "awayKey": "NIC",
+      "league": "法甲",
+      "scheduled": true,
+      "state": "closed"
+    },
+    {
+      "sport": "FTB",
+      "code": "周六022",
+      "saleYmd": "2027-01-02",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 04:30",
+      "home": "葡萄牙体育",
+      "away": "圣克拉拉",
+      "homeKey": "SCPPT",
+      "awayKey": "SCLARA",
+      "league": "葡超",
+      "scheduled": true,
+      "state": "closed"
+    },
+    {
+      "sport": "FTB",
+      "code": "周一001",
+      "saleYmd": "2027-01-04",
+      "matchYmd": "2027-01-05",
+      "time": "01-05 03:45",
+      "home": "昂纳西",
+      "away": "圣埃蒂安",
+      "homeKey": "昂纳西",
+      "awayKey": "圣埃蒂安",
+      "league": "法乙",
+      "scheduled": true,
+      "state": "priced"
+    },
+    {
+      "sport": "FTB",
+      "code": "周一002",
+      "saleYmd": "2027-01-04",
+      "matchYmd": "2027-01-05",
+      "time": "01-05 03:45",
+      "home": "梅斯",
+      "away": "南锡",
+      "homeKey": "MET",
+      "awayKey": "南锡",
+      "league": "法乙",
+      "scheduled": true,
+      "state": "priced"
+    },
+    {
+      "sport": "FTB",
+      "code": "周一003",
+      "saleYmd": "2027-01-04",
+      "matchYmd": "2027-01-05",
+      "time": "01-05 03:45",
+      "home": "兰斯",
+      "away": "拉瓦勒",
+      "homeKey": "兰斯",
+      "awayKey": "拉瓦勒",
+      "league": "法乙",
+      "scheduled": true,
+      "state": "priced"
+    },
+    {
+      "sport": "FTB",
+      "code": "周一004",
+      "saleYmd": "2027-01-04",
+      "matchYmd": "2027-01-05",
+      "time": "01-05 04:00",
+      "home": "贝蒂斯",
+      "away": "阿拉维斯",
+      "homeKey": "BET",
+      "awayKey": "ALA",
+      "league": "西甲",
+      "scheduled": true,
+      "state": "priced"
+    },
+    {
+      "sport": "FTB",
+      "code": "周一005",
+      "saleYmd": "2027-01-04",
+      "matchYmd": "2027-01-05",
+      "time": "01-05 04:15",
+      "home": "埃斯托里尔",
+      "away": "马里迪莫",
+      "homeKey": "ESTORIL",
+      "awayKey": "MARPT",
+      "league": "葡超",
+      "scheduled": true,
+      "state": "priced"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日301",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 12:00",
+      "home": "新西兰破坏者",
+      "away": "珀斯野猫",
+      "homeKey": "新西兰破坏者",
+      "awayKey": "珀斯野猫",
+      "league": "NBL",
+      "scheduled": true,
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日302",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 14:00",
+      "home": "布里斯班子弹",
+      "away": "墨尔本联",
+      "homeKey": "布里斯班子弹",
+      "awayKey": "墨尔本联",
+      "league": "NBL",
+      "scheduled": true,
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日303",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 19:00",
+      "home": "莱里达",
+      "away": "吉罗纳",
+      "homeKey": "LLEIDA",
+      "awayKey": "GIRONAB",
+      "league": "西篮甲",
+      "scheduled": true,
+      "detailId": "3932882",
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日304",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 19:00",
+      "home": "卢戈",
+      "away": "穆尔西亚",
+      "homeKey": "卢戈",
+      "awayKey": "UCAM",
+      "league": "西篮甲",
+      "scheduled": true,
+      "detailId": "3932850",
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日305",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 19:30",
+      "home": "安道尔BC",
+      "away": "圣帕罗布哥斯",
+      "homeKey": "安道尔BC",
+      "awayKey": "BURGOS",
+      "league": "西篮甲",
+      "scheduled": true,
+      "detailId": "3932844",
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日306",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 22:00",
+      "home": "中央德国",
+      "away": "哈根",
+      "homeKey": "中央德国",
+      "awayKey": "哈根",
+      "league": "德篮甲",
+      "scheduled": true,
+      "detailId": "3936280",
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日307",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 23:30",
+      "home": "奥尔登堡",
+      "away": "布伦瑞克",
+      "homeKey": "奥尔登堡",
+      "awayKey": "布伦瑞克",
+      "league": "德篮甲",
+      "scheduled": true,
+      "detailId": "3936309",
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日308",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 00:00",
+      "home": "尤文图特",
+      "away": "拉科鲁尼亚",
+      "homeKey": "JOVB",
+      "awayKey": "CORUNAB",
+      "league": "西篮甲",
+      "scheduled": true,
+      "detailId": "3932876",
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日309",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 01:00",
+      "home": "萨拉戈萨",
+      "away": "曼雷萨",
+      "homeKey": "萨拉戈萨",
+      "awayKey": "曼雷萨",
+      "league": "西篮甲",
+      "scheduled": true,
+      "detailId": "3932907",
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日310",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 01:00",
+      "home": "耶拿",
+      "away": "ALBA柏林",
+      "homeKey": "JENA",
+      "awayKey": "ALBAB",
+      "league": "德篮甲",
+      "scheduled": true,
+      "detailId": "3936220",
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日311",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 02:00",
+      "home": "巴塞罗那",
+      "away": "巴斯克尼亚",
+      "homeKey": "BARB",
+      "awayKey": "BASKON",
+      "league": "西篮甲",
+      "scheduled": true,
+      "detailId": "3932937",
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日312",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 06:00",
+      "home": "掘金",
+      "away": "活塞",
+      "homeKey": "DEN",
+      "awayKey": "DET",
+      "league": "NBA",
+      "scheduled": true,
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日313",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 06:30",
+      "home": "雄鹿",
+      "away": "黄蜂",
+      "homeKey": "MIL",
+      "awayKey": "CHA",
+      "league": "NBA",
+      "scheduled": true,
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日314",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 07:00",
+      "home": "魔术",
+      "away": "灰熊",
+      "homeKey": "ORL",
+      "awayKey": "MEM",
+      "league": "NBA",
+      "scheduled": true,
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日315",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 08:00",
+      "home": "森林狼",
+      "away": "马刺",
+      "homeKey": "MIN",
+      "awayKey": "SAS",
+      "league": "NBA",
+      "scheduled": true,
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日316",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 08:00",
+      "home": "火箭",
+      "away": "骑士",
+      "homeKey": "HOU",
+      "awayKey": "CLE",
+      "league": "NBA",
+      "scheduled": true,
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日317",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 08:00",
+      "home": "奇才",
+      "away": "快船",
+      "homeKey": "WAS",
+      "awayKey": "LAC",
+      "league": "NBA",
+      "scheduled": true,
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日318",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 08:00",
+      "home": "猛龙",
+      "away": "湖人",
+      "homeKey": "TOR",
+      "awayKey": "LAL",
+      "league": "NBA",
+      "scheduled": true,
+      "state": "waiting"
+    },
+    {
+      "sport": "BKT",
+      "code": "周日319",
+      "saleYmd": "2027-01-03",
+      "matchYmd": "2027-01-04",
+      "time": "01-04 09:00",
+      "home": "雷霆",
+      "away": "国王",
+      "homeKey": "OKC",
+      "awayKey": "SAC",
+      "league": "NBA",
+      "scheduled": true,
+      "state": "waiting"
     },
     {
       "sport": "BKT",
@@ -1231,612 +1441,10 @@
       "league": "NBA",
       "scheduled": true,
       "state": "closed"
-    },
-    {
-      "sport": "BKT",
-      "code": "周五301",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 16:30",
-      "home": "塔斯马尼亚跳伞蚁",
-      "away": "珀斯野猫",
-      "homeKey": "塔斯马尼亚跳伞蚁",
-      "awayKey": "珀斯野猫",
-      "league": "NBL",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "BKT",
-      "code": "周五302",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 06:00",
-      "home": "奇才",
-      "away": "马刺",
-      "homeKey": "WAS",
-      "awayKey": "SAS",
-      "league": "NBA",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "BKT",
-      "code": "周五303",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 08:30",
-      "home": "猛龙",
-      "away": "快船",
-      "homeKey": "TOR",
-      "awayKey": "LAC",
-      "league": "NBA",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "BKT",
-      "code": "周五304",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 08:30",
-      "home": "活塞",
-      "away": "魔术",
-      "homeKey": "DET",
-      "awayKey": "ORL",
-      "league": "NBA",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "BKT",
-      "code": "周五305",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 09:00",
-      "home": "雄鹿",
-      "away": "76人",
-      "homeKey": "MIL",
-      "awayKey": "PHI",
-      "league": "NBA",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "BKT",
-      "code": "周五306",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 09:30",
-      "home": "火箭",
-      "away": "独行侠",
-      "homeKey": "HOU",
-      "awayKey": "DAL",
-      "league": "NBA",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "BKT",
-      "code": "周五307",
-      "saleYmd": "2027-01-01",
-      "matchYmd": "2027-01-02",
-      "time": "01-02 10:30",
-      "home": "爵士",
-      "away": "凯尔特人",
-      "homeKey": "UTA",
-      "awayKey": "BOS",
-      "league": "NBA",
-      "scheduled": false,
-      "state": "started"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日301",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 12:00",
-      "home": "新西兰破坏者",
-      "away": "珀斯野猫",
-      "homeKey": "新西兰破坏者",
-      "awayKey": "珀斯野猫",
-      "league": "NBL",
-      "scheduled": true,
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日302",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 14:00",
-      "home": "布里斯班子弹",
-      "away": "墨尔本联",
-      "homeKey": "布里斯班子弹",
-      "awayKey": "墨尔本联",
-      "league": "NBL",
-      "scheduled": true,
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日303",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 19:00",
-      "home": "莱里达",
-      "away": "吉罗纳",
-      "homeKey": "LLEIDA",
-      "awayKey": "GIRONAB",
-      "league": "西篮甲",
-      "scheduled": true,
-      "detailId": "3932882",
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日304",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 19:00",
-      "home": "卢戈",
-      "away": "穆尔西亚",
-      "homeKey": "卢戈",
-      "awayKey": "UCAM",
-      "league": "西篮甲",
-      "scheduled": true,
-      "detailId": "3932850",
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日305",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 19:30",
-      "home": "安道尔BC",
-      "away": "圣帕罗布哥斯",
-      "homeKey": "安道尔BC",
-      "awayKey": "BURGOS",
-      "league": "西篮甲",
-      "scheduled": true,
-      "detailId": "3932844",
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日306",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 22:00",
-      "home": "中央德国",
-      "away": "哈根",
-      "homeKey": "中央德国",
-      "awayKey": "哈根",
-      "league": "德篮甲",
-      "scheduled": true,
-      "detailId": "3936280",
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日307",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 23:30",
-      "home": "奥尔登堡",
-      "away": "布伦瑞克",
-      "homeKey": "奥尔登堡",
-      "awayKey": "布伦瑞克",
-      "league": "德篮甲",
-      "scheduled": true,
-      "detailId": "3936309",
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日308",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 00:00",
-      "home": "尤文图特",
-      "away": "拉科鲁尼亚",
-      "homeKey": "JOVB",
-      "awayKey": "CORUNAB",
-      "league": "西篮甲",
-      "scheduled": true,
-      "detailId": "3932876",
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日309",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 01:00",
-      "home": "萨拉戈萨",
-      "away": "曼雷萨",
-      "homeKey": "萨拉戈萨",
-      "awayKey": "曼雷萨",
-      "league": "西篮甲",
-      "scheduled": true,
-      "detailId": "3932907",
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日310",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 01:00",
-      "home": "耶拿",
-      "away": "ALBA柏林",
-      "homeKey": "JENA",
-      "awayKey": "ALBAB",
-      "league": "德篮甲",
-      "scheduled": true,
-      "detailId": "3936220",
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日311",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 02:00",
-      "home": "巴塞罗那",
-      "away": "巴斯克尼亚",
-      "homeKey": "BARB",
-      "awayKey": "BASKON",
-      "league": "西篮甲",
-      "scheduled": true,
-      "detailId": "3932937",
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日312",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 06:00",
-      "home": "掘金",
-      "away": "活塞",
-      "homeKey": "DEN",
-      "awayKey": "DET",
-      "league": "NBA",
-      "scheduled": true,
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日313",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 06:30",
-      "home": "雄鹿",
-      "away": "黄蜂",
-      "homeKey": "MIL",
-      "awayKey": "CHA",
-      "league": "NBA",
-      "scheduled": true,
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日314",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 07:00",
-      "home": "魔术",
-      "away": "灰熊",
-      "homeKey": "ORL",
-      "awayKey": "MEM",
-      "league": "NBA",
-      "scheduled": true,
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日315",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 08:00",
-      "home": "森林狼",
-      "away": "马刺",
-      "homeKey": "MIN",
-      "awayKey": "SAS",
-      "league": "NBA",
-      "scheduled": true,
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日316",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 08:00",
-      "home": "火箭",
-      "away": "骑士",
-      "homeKey": "HOU",
-      "awayKey": "CLE",
-      "league": "NBA",
-      "scheduled": true,
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日317",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 08:00",
-      "home": "奇才",
-      "away": "快船",
-      "homeKey": "WAS",
-      "awayKey": "LAC",
-      "league": "NBA",
-      "scheduled": true,
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日318",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 08:00",
-      "home": "猛龙",
-      "away": "湖人",
-      "homeKey": "TOR",
-      "awayKey": "LAL",
-      "league": "NBA",
-      "scheduled": true,
-      "state": "waiting"
-    },
-    {
-      "sport": "BKT",
-      "code": "周日319",
-      "saleYmd": "2027-01-03",
-      "matchYmd": "2027-01-04",
-      "time": "01-04 09:00",
-      "home": "雷霆",
-      "away": "国王",
-      "homeKey": "OKC",
-      "awayKey": "SAC",
-      "league": "NBA",
-      "scheduled": true,
-      "state": "waiting"
     }
   ],
-  "marketDay": "2027-01-02",
+  "marketDay": "2027-01-03",
   "sportteryFootball": [
-    {
-      "code": "周六012",
-      "saleYmd": "2027-01-02",
-      "home": "布雷斯特",
-      "away": "马赛",
-      "league": "法甲",
-      "sourceId": "2043853",
-      "singles": [],
-      "closed": true,
-      "spH": 2.91,
-      "spD": 3.5,
-      "spA": 1.96,
-      "spHhad": [
-        1.62,
-        3.8,
-        3.86
-      ],
-      "rqLine": 1.0,
-      "otherSP": {
-        "TTG": {
-          "0": 14.0,
-          "1": 6.1,
-          "2": 3.95,
-          "3": 3.45,
-          "4": 4.6,
-          "5": 8.0,
-          "6": 13.0,
-          "7": 18.0
-        },
-        "HAFU": {
-          "3-3": 4.1,
-          "3-1": 14.0,
-          "3-0": 26.0,
-          "1-3": 7.1,
-          "1-1": 5.55,
-          "1-0": 5.7,
-          "0-3": 29.0,
-          "0-1": 14.0,
-          "0-0": 3.35
-        },
-        "CRS": {
-          "1:0": 10.5,
-          "2:0": 15.0,
-          "2:1": 8.75,
-          "3:0": 32.0,
-          "3:1": 19.0,
-          "3:2": 23.0,
-          "4:0": 80.0,
-          "4:1": 50.0,
-          "4:2": 60.0,
-          "5:0": 300.0,
-          "5:1": 200.0,
-          "5:2": 200.0,
-          "胜其它": 70.0,
-          "0:0": 14.0,
-          "1:1": 6.4,
-          "2:2": 10.5,
-          "3:3": 45.0,
-          "平其它": 250.0,
-          "0:1": 8.75,
-          "0:2": 11.0,
-          "1:2": 7.0,
-          "0:3": 20.0,
-          "1:3": 15.0,
-          "2:3": 20.0,
-          "0:4": 60.0,
-          "1:4": 35.0,
-          "2:4": 40.0,
-          "0:5": 150.0,
-          "1:5": 100.0,
-          "2:5": 120.0,
-          "负其它": 50.0
-        }
-      },
-      "sport": "FTB",
-      "matchYmd": "2027-01-03",
-      "time": "01-03 00:00",
-      "homeKey": "BST",
-      "awayKey": "MAR",
-      "quoteSource": "500彩票网",
-      "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
-      "spAway": 0.0,
-      "spHome": 0.0,
-      "spHdcAway": 0.0,
-      "spHdcHome": 0.0,
-      "spHdcLine": 0.0,
-      "spOver": 0.0,
-      "spUnder": 0.0,
-      "spTotLine": 0.0,
-      "pools": [
-        "HAD",
-        "HHAD"
-      ],
-      "verifiedExtras": [
-        "TTG",
-        "HAFU",
-        "CRS"
-      ],
-      "disputedExtras": [],
-      "verifiedBy": "彩票宝",
-      "verifiedPools": [
-        "HAD",
-        "HHAD"
-      ],
-      "analysis": {
-        "version": 1,
-        "inputs": {
-          "home": {
-            "elo": 1500,
-            "off": 0.9798040794417606,
-            "def": 1
-          },
-          "away": {
-            "elo": 1500,
-            "off": 1.258050847457627,
-            "def": 1
-          },
-          "verified": [
-            "HAD",
-            "HHAD",
-            "TTG",
-            "HAFU",
-            "CRS"
-          ],
-          "ref": {
-            "had": [
-              2.8,
-              3.6,
-              2.45
-            ]
-          },
-          "issue": "独立赛程或主客队尚未匹配",
-          "history": {
-            "source": "ESPN",
-            "league": "法甲",
-            "homeKey": "BST",
-            "awayKey": "MAR",
-            "before": "2027-01-02",
-            "home": {
-              "n": 32,
-              "w": 11,
-              "d": 8,
-              "l": 13,
-              "recent": {
-                "n": 5,
-                "w": 3,
-                "d": 0,
-                "l": 2
-              },
-              "latest": "2026-12-13"
-            },
-            "away": {
-              "n": 32,
-              "w": 17,
-              "d": 3,
-              "l": 12,
-              "recent": {
-                "n": 5,
-                "w": 4,
-                "d": 0,
-                "l": 1
-              },
-              "latest": "2026-12-14"
-            },
-            "h2h": {
-              "n": 1,
-              "w": 1,
-              "d": 0,
-              "l": 0
-            },
-            "meanHome": 1.4603,
-            "meanAway": 1.4845,
-            "baseHome": 1.5205,
-            "baseAway": 1.3244,
-            "eventId": "FTB_401876367"
-          },
-          "formScale": 1,
-          "gates": {
-            "bkt_ml": {
-              "name": "篮彩胜负",
-              "sampleN": 0,
-              "predAvg": 0,
-              "actualHit": 0,
-              "streakLoss": 0,
-              "currentGate": 0.045,
-              "confMult": 1,
-              "status": "基准"
-            },
-            "bkt_hdc": {
-              "name": "篮彩让分",
-              "sampleN": 6,
-              "predAvg": 0.6088116666666666,
-              "actualHit": 0.6666666666666666,
-              "streakLoss": 0,
-              "currentGate": 0.045,
-              "confMult": 1,
-              "status": "基准"
-            },
-            "ftb_had": {
-              "name": "足彩胜平负",
-              "sampleN": 0,
-              "predAvg": 0,
-              "actualHit": 0,
-              "streakLoss": 0,
-              "currentGate": 0.045,
-              "confMult": 1,
-              "status": "基准"
-            },
-            "ftb_hhad": {
-              "name": "足彩让球",
-              "sampleN": 1,
-              "predAvg": 0.26728,
-              "actualHit": 0,
-              "streakLoss": 1,
-              "currentGate": 0.045,
-              "confMult": 1,
-              "status": "基准"
-            }
-          },
-          "eventId": "FTB_401876367"
-        },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 00:00\",\"周六012\",\"BST\",\"MAR\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],2.91,3.5,1.96,1,[1.62,3.8,3.86],0,0,0,0,0,0,0,0,null]",
-        "score": [],
-        "pick": "",
-        "reason": "已开赛或停售"
-      }
-    },
     {
       "code": "周六013",
       "saleYmd": "2027-01-02",
@@ -1918,8 +1526,8 @@
       "awayKey": "FROSINONE",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -1948,12 +1556,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.5984299516908211,
+            "off": 1.6015163714439076,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.4895762711864409,
+            "off": 1.4834745762711865,
             "def": 1
           },
           "verified": [
@@ -1976,7 +1584,7 @@
             "league": "意甲",
             "homeKey": "ROM",
             "awayKey": "FROSINONE",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 37,
               "w": 22,
@@ -2009,10 +1617,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 2.3823,
-            "meanAway": 1.7577,
-            "baseHome": 1.4538,
-            "baseAway": 1.301,
+            "meanHome": 2.3869,
+            "meanAway": 1.7505,
+            "baseHome": 1.4655,
+            "baseAway": 1.3013,
             "eventId": "FTB_401875076"
           },
           "formScale": 1,
@@ -2060,7 +1668,7 @@
           },
           "eventId": "FTB_401875076"
         },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:00\",\"周六013\",\"ROM\",\"FROSINONE\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.23,5.75,6.55,-1,[1.7,4.3,3.15],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:00\",\"周六013\",\"ROM\",\"FROSINONE\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.23,5.75,6.55,-1,[1.7,4.3,3.15],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -2149,8 +1757,8 @@
       "awayKey": "AVL",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2179,12 +1787,12 @@
         "inputs": {
           "home": {
             "elo": 1502.292,
-            "off": 1.0119431025228127,
+            "off": 1.0147611379495438,
             "def": 1
           },
           "away": {
             "elo": 1497.874,
-            "off": 1.2657627118644068,
+            "off": 1.258813559322034,
             "def": 1
           },
           "verified": [
@@ -2207,7 +1815,7 @@
             "league": "英超",
             "homeKey": "BOU",
             "awayKey": "AVL",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 37,
               "w": 15,
@@ -2240,10 +1848,10 @@
               "d": 1,
               "l": 0
             },
-            "meanHome": 1.5082,
-            "meanAway": 1.4936,
-            "baseHome": 1.4868,
-            "baseAway": 1.2604,
+            "meanHome": 1.5124,
+            "meanAway": 1.4854,
+            "baseHome": 1.5097,
+            "baseAway": 1.2719,
             "eventId": "FTB_401878729"
           },
           "formScale": 1,
@@ -2291,7 +1899,7 @@
           },
           "eventId": "FTB_401878729"
         },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:30\",\"周六014\",\"BOU\",\"AVL\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[\"HAD\"],true,null,[],2.08,3.4,2.75,-1,[4.05,4,1.56],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:30\",\"周六014\",\"BOU\",\"AVL\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[\"HAD\"],true,null,[],2.08,3.4,2.75,-1,[4.05,4,1.56],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -2378,8 +1986,8 @@
       "awayKey": "OSA",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2408,12 +2016,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.2820719269994634,
+            "off": 1.280595813204509,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.1703389830508475,
+            "off": 1.1715254237288137,
             "def": 1
           },
           "verified": [
@@ -2436,7 +2044,7 @@
             "league": "西甲",
             "homeKey": "RSO",
             "awayKey": "OSA",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 39,
               "w": 15,
@@ -2469,10 +2077,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.9108,
-            "meanAway": 1.381,
-            "baseHome": 1.6329,
-            "baseAway": 1.2708,
+            "meanHome": 1.9086,
+            "meanAway": 1.3824,
+            "baseHome": 1.6313,
+            "baseAway": 1.2726,
             "eventId": "FTB_401882748"
           },
           "formScale": 1,
@@ -2520,7 +2128,7 @@
           },
           "eventId": "FTB_401882748"
         },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:30\",\"周六015\",\"RSO\",\"OSA\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.43,4.15,5.05,-1,[2.48,3.2,2.36],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:30\",\"周六015\",\"RSO\",\"OSA\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.43,4.15,5.05,-1,[2.48,3.2,2.36],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -2607,8 +2215,8 @@
       "awayKey": "MILAN",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2637,12 +2245,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 0.9353193773483628,
+            "off": 0.9392780461621041,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.4217796610169493,
+            "off": 1.4156779661016952,
             "def": 1
           },
           "verified": [
@@ -2665,7 +2273,7 @@
             "league": "意甲",
             "homeKey": "MONZA",
             "awayKey": "MILAN",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 16,
               "w": 6,
@@ -2698,10 +2306,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.394,
-            "meanAway": 1.6777,
-            "baseHome": 1.4538,
-            "baseAway": 1.301,
+            "meanHome": 1.3999,
+            "meanAway": 1.6705,
+            "baseHome": 1.4655,
+            "baseAway": 1.3013,
             "eventId": "FTB_401874986"
           },
           "formScale": 1,
@@ -2749,7 +2357,7 @@
           },
           "eventId": "FTB_401874986"
         },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 03:45\",\"周六016\",\"MONZA\",\"MILAN\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],4.23,3.65,1.59,1,[1.98,3.25,3.06],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 03:45\",\"周六016\",\"MONZA\",\"MILAN\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],4.23,3.65,1.59,1,[1.98,3.25,3.06],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -2836,8 +2444,8 @@
       "awayKey": "BAR",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -2864,12 +2472,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 0.7449006977992486,
+            "off": 0.7441626409017713,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.693728813559322,
+            "off": 1.694491525423729,
             "def": 1
           },
           "verified": [
@@ -2891,7 +2499,7 @@
             "league": "西甲",
             "homeKey": "ESP",
             "awayKey": "BAR",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 38,
               "w": 7,
@@ -2924,10 +2532,10 @@
               "d": 0,
               "l": 2
             },
-            "meanHome": 1.1102,
-            "meanAway": 1.9986,
-            "baseHome": 1.6329,
-            "baseAway": 1.2708,
+            "meanHome": 1.1091,
+            "meanAway": 1.9995,
+            "baseHome": 1.6313,
+            "baseAway": 1.2726,
             "eventId": "FTB_401882754"
           },
           "formScale": 1,
@@ -2975,7 +2583,7 @@
           },
           "eventId": "FTB_401882754"
         },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六017\",\"ESP\",\"BAR\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HHAD\"],[\"HHAD\"],[],true,null,[],0,0,0,2,[2.62,3.88,2],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六017\",\"ESP\",\"BAR\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HHAD\"],[\"HHAD\"],[],true,null,[],0,0,0,2,[2.62,3.88,2],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3062,8 +2670,8 @@
       "awayKey": "ANG",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -3092,12 +2700,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.2334272678475577,
+            "off": 1.2330246913580247,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 0.9035593220338984,
+            "off": 0.9039830508474577,
             "def": 1
           },
           "verified": [
@@ -3120,7 +2728,7 @@
             "league": "法甲",
             "homeKey": "TOU",
             "awayKey": "ANG",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 31,
               "w": 10,
@@ -3153,8 +2761,8 @@
               "d": 0,
               "l": 1
             },
-            "meanHome": 1.8383,
-            "meanAway": 1.0662,
+            "meanHome": 1.8377,
+            "meanAway": 1.0667,
             "baseHome": 1.5205,
             "baseAway": 1.3244,
             "eventId": "FTB_401876361"
@@ -3204,7 +2812,7 @@
           },
           "eventId": "FTB_401876361"
         },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六018\",\"TOU\",\"ANG\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.35,4.4,5.85,-1,[2.19,3.4,2.57],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六018\",\"TOU\",\"ANG\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.35,4.4,5.85,-1,[2.19,3.4,2.57],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3291,8 +2899,8 @@
       "awayKey": "REN",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -3321,12 +2929,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.1468062265163714,
+            "off": 1.146604938271605,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.6129661016949153,
+            "off": 1.6121186440677968,
             "def": 1
           },
           "verified": [
@@ -3349,7 +2957,7 @@
             "league": "法甲",
             "homeKey": "TROYES",
             "awayKey": "REN",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 14,
               "w": 4,
@@ -3382,8 +2990,8 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.7092,
-            "meanAway": 1.9033,
+            "meanHome": 1.7089,
+            "meanAway": 1.9023,
             "baseHome": 1.5205,
             "baseAway": 1.3244,
             "eventId": "FTB_401876360"
@@ -3433,7 +3041,7 @@
           },
           "eventId": "FTB_401876360"
         },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六019\",\"TROYES\",\"REN\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],3.7,3.75,1.66,1,[1.88,3.65,3],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六019\",\"TROYES\",\"REN\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],3.7,3.75,1.66,1,[1.88,3.65,3],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3520,8 +3128,8 @@
       "awayKey": "AUX",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -3550,12 +3158,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 0.9967122920021472,
+            "off": 0.996779388083736,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 0.7017796610169491,
+            "off": 0.7024576271186441,
             "def": 1
           },
           "verified": [
@@ -3578,7 +3186,7 @@
             "league": "法甲",
             "homeKey": "LOR",
             "awayKey": "AUX",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 32,
               "w": 13,
@@ -3611,8 +3219,8 @@
               "d": 1,
               "l": 0
             },
-            "meanHome": 1.4855,
-            "meanAway": 0.8281,
+            "meanHome": 1.4856,
+            "meanAway": 0.8289,
             "baseHome": 1.5205,
             "baseAway": 1.3244,
             "eventId": "FTB_401876364"
@@ -3662,7 +3270,7 @@
           },
           "eventId": "FTB_401876364"
         },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六020\",\"LOR\",\"AUX\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.46,3.6,5.65,-1,[2.75,3,2.26],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六020\",\"LOR\",\"AUX\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.46,3.6,5.65,-1,[2.75,3,2.26],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3749,8 +3357,8 @@
       "awayKey": "NIC",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -3779,12 +3387,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.1053408480944713,
+            "off": 1.1052066559312936,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.2467796610169493,
+            "off": 1.2465254237288137,
             "def": 1
           },
           "verified": [
@@ -3807,7 +3415,7 @@
             "league": "法甲",
             "homeKey": "MON",
             "awayKey": "NIC",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 32,
               "w": 15,
@@ -3840,8 +3448,8 @@
               "d": 1,
               "l": 0
             },
-            "meanHome": 1.6474,
-            "meanAway": 1.4712,
+            "meanHome": 1.6472,
+            "meanAway": 1.4709,
             "baseHome": 1.5205,
             "baseAway": 1.3244,
             "eventId": "FTB_401876363"
@@ -3891,7 +3499,7 @@
           },
           "eventId": "FTB_401876363"
         },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六021\",\"MON\",\"NIC\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.7,3.6,3.67,-1,[3.56,3.2,1.83],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六021\",\"MON\",\"NIC\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.7,3.6,3.67,-1,[3.56,3.2,1.83],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -3978,8 +3586,8 @@
       "awayKey": "SCLARA",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -4008,12 +3616,12 @@
         "inputs": {
           "home": {
             "elo": 1493.098,
-            "off": 1.1659286097691894,
+            "off": 1.165727321524423,
             "def": 1
           },
           "away": {
             "elo": 1506.902,
-            "off": 1.0617796610169492,
+            "off": 1.0616949152542372,
             "def": 1
           },
           "verified": [
@@ -4036,7 +3644,7 @@
             "league": "葡超",
             "homeKey": "SCPPT",
             "awayKey": "SCLARA",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 34,
               "w": 22,
@@ -4069,8 +3677,8 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.7377,
-            "meanAway": 1.2529,
+            "meanHome": 1.7374,
+            "meanAway": 1.2528,
             "baseHome": 1.4917,
             "baseAway": 1.2418,
             "eventId": "FTB_401885340"
@@ -4120,7 +3728,7 @@
           },
           "eventId": "FTB_401885340"
         },
-        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:30\",\"周六022\",\"SCPPT\",\"SCLARA\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.25,4.65,8.1,-1,[1.97,3.26,3.08],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:30\",\"周六022\",\"SCPPT\",\"SCLARA\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],true,null,[],1.25,4.65,8.1,-1,[1.97,3.26,3.08],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -4207,8 +3815,8 @@
       "awayKey": "PERGL",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T13:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -4237,12 +3845,12 @@
         "inputs": {
           "home": {
             "elo": 1490.902,
-            "off": 0.8957997852925389,
+            "off": 0.8780193236714976,
             "def": 1
           },
           "away": {
             "elo": 1509.098,
-            "off": 1.0223728813559323,
+            "off": 1.045593220338983,
             "def": 1
           },
           "verified": [
@@ -4265,10 +3873,10 @@
             "league": "澳超",
             "homeKey": "MELVIC",
             "awayKey": "PERGL",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
-              "n": 26,
-              "w": 8,
+              "n": 25,
+              "w": 7,
               "d": 11,
               "l": 7,
               "recent": {
@@ -4280,10 +3888,10 @@
               "latest": "2026-12-29"
             },
             "away": {
-              "n": 25,
+              "n": 24,
               "w": 7,
               "d": 7,
-              "l": 11,
+              "l": 10,
               "recent": {
                 "n": 5,
                 "w": 1,
@@ -4293,15 +3901,15 @@
               "latest": "2026-12-30"
             },
             "h2h": {
-              "n": 1,
-              "w": 1,
+              "n": 0,
+              "w": 0,
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.3351,
-            "meanAway": 1.2064,
-            "baseHome": 1.5303,
-            "baseAway": 1.3749,
+            "meanHome": 1.3086,
+            "meanAway": 1.2338,
+            "baseHome": 1.5216,
+            "baseAway": 1.3784,
             "eventId": "FTB_401892105"
           },
           "formScale": 1,
@@ -4349,14 +3957,14 @@
           },
           "eventId": "FTB_401892105"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 14:00\",\"周日001\",\"MELVIC\",\"PERGL\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T13:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.64,3.55,4.03,-1,[3.05,3.47,1.91],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 14:00\",\"周日001\",\"MELVIC\",\"PERGL\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T13:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.64,3.55,4.03,-1,[3.05,3.47,1.91],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           0
         ],
         "pick": "",
         "reason": "未达到当前入选门槛",
-        "bestEV": -0.023290451461010053,
+        "bestEV": -0.013431368194128046,
         "requiredEV": 0.045
       }
     },
@@ -4441,8 +4049,8 @@
       "awayKey": "SASU",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T19:18:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -4469,12 +4077,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.7955582393988192,
+            "off": 1.7980407944176062,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.194491525423729,
+            "off": 1.1884745762711866,
             "def": 1
           },
           "verified": [
@@ -4496,7 +4104,7 @@
             "league": "意甲",
             "homeKey": "INT",
             "awayKey": "SASU",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 38,
               "w": 26,
@@ -4529,10 +4137,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 2.6761,
-            "meanAway": 1.4095,
-            "baseHome": 1.4538,
-            "baseAway": 1.301,
+            "meanHome": 2.6798,
+            "meanAway": 1.4024,
+            "baseHome": 1.4655,
+            "baseAway": 1.3013,
             "eventId": "FTB_401874793"
           },
           "formScale": 1,
@@ -4580,7 +4188,7 @@
           },
           "eventId": "FTB_401874793"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 19:30\",\"周日002\",\"INT\",\"SASU\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T19:18:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HHAD\"],[\"HHAD\"],[],false,null,[],0,0,0,-2,[2.2,4.2,2.24],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 19:30\",\"周日002\",\"INT\",\"SASU\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T19:18:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HHAD\"],[\"HHAD\"],[],false,null,[],0,0,0,-2,[2.2,4.2,2.24],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "玩法缺项或未交叉核实"
@@ -4667,8 +4275,8 @@
       "awayKey": "SEV",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T20:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -4697,12 +4305,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.1493558776167472,
+            "off": 1.1480139559849705,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.165677966101695,
+            "off": 1.166949152542373,
             "def": 1
           },
           "verified": [
@@ -4725,7 +4333,7 @@
             "league": "西甲",
             "homeKey": "VIL",
             "awayKey": "SEV",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 39,
               "w": 19,
@@ -4758,10 +4366,10 @@
               "d": 0,
               "l": 1
             },
-            "meanHome": 1.713,
-            "meanAway": 1.3755,
-            "baseHome": 1.6329,
-            "baseAway": 1.2708,
+            "meanHome": 1.711,
+            "meanAway": 1.377,
+            "baseHome": 1.6313,
+            "baseAway": 1.2726,
             "eventId": "FTB_401882747"
           },
           "formScale": 1,
@@ -4809,14 +4417,14 @@
           },
           "eventId": "FTB_401882747"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 21:00\",\"周日003\",\"VIL\",\"SEV\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T20:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.75,3.55,3.5,-1,[3.25,3.65,1.8],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 21:00\",\"周日003\",\"VIL\",\"SEV\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T20:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.75,3.55,3.5,-1,[3.25,3.65,1.8],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
         ],
         "pick": "",
         "reason": "比分与胜负概率方向不一致",
-        "bestEV": -0.09588465741113061,
+        "bestEV": -0.09554590190225964,
         "requiredEV": 0.045
       }
     },
@@ -4903,8 +4511,8 @@
       "awayKey": "NEW",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T21:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -4933,12 +4541,12 @@
         "inputs": {
           "home": {
             "elo": 1517.822,
-            "off": 1.2143048845947397,
+            "off": 1.2165190552871712,
             "def": 1
           },
           "away": {
             "elo": 1489.853,
-            "off": 1.293135593220339,
+            "off": 1.2854237288135593,
             "def": 1
           },
           "verified": [
@@ -4961,7 +4569,7 @@
             "league": "英超",
             "homeKey": "CHE",
             "awayKey": "NEW",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 37,
               "w": 15,
@@ -4994,10 +4602,10 @@
               "d": 0,
               "l": 1
             },
-            "meanHome": 1.8098,
-            "meanAway": 1.5259,
-            "baseHome": 1.4868,
-            "baseAway": 1.2604,
+            "meanHome": 1.8131,
+            "meanAway": 1.5168,
+            "baseHome": 1.5097,
+            "baseAway": 1.2719,
             "eventId": "FTB_401879183"
           },
           "formScale": 1,
@@ -5045,14 +4653,14 @@
           },
           "eventId": "FTB_401879183"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 22:00\",\"周日004\",\"CHE\",\"NEW\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[\"HAD\"],false,null,[],1.67,3.65,3.75,-1,[3,3.6,1.9],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 22:00\",\"周日004\",\"CHE\",\"NEW\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[\"HAD\"],false,null,[],1.67,3.65,3.75,-1,[3,3.6,1.9],0,0,0,0,0,0,0,0,null]",
         "score": [
           2,
           1
         ],
         "pick": "",
         "reason": "未达到当前入选门槛",
-        "bestEV": -0.1160092457788463,
+        "bestEV": -0.11738367191805077,
         "requiredEV": 0.045
       }
     },
@@ -5137,8 +4745,8 @@
       "awayKey": "ATA",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T21:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -5167,12 +4775,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.0345544820182502,
+            "off": 1.038311862587225,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.5669491525423729,
+            "off": 1.5602542372881356,
             "def": 1
           },
           "verified": [
@@ -5195,7 +4803,7 @@
             "league": "意甲",
             "homeKey": "UDI",
             "awayKey": "ATA",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 37,
               "w": 11,
@@ -5228,10 +4836,10 @@
               "d": 1,
               "l": 0
             },
-            "meanHome": 1.5419,
-            "meanAway": 1.849,
-            "baseHome": 1.4538,
-            "baseAway": 1.301,
+            "meanHome": 1.5475,
+            "meanAway": 1.8411,
+            "baseHome": 1.4655,
+            "baseAway": 1.3013,
             "eventId": "FTB_401874770"
           },
           "formScale": 1,
@@ -5279,14 +4887,14 @@
           },
           "eventId": "FTB_401874770"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 22:00\",\"周日005\",\"UDI\",\"ATA\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],3.1,3.55,1.87,1,[1.67,3.75,3.65],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 22:00\",\"周日005\",\"UDI\",\"ATA\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],3.1,3.55,1.87,1,[1.67,3.75,3.65],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
         ],
         "pick": "",
         "reason": "比分与胜负概率方向不一致",
-        "bestEV": -0.06319145755184408,
+        "bestEV": -0.06680773750445157,
         "requiredEV": 0.045
       }
     },
@@ -5371,8 +4979,8 @@
       "awayKey": "LEC",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T21:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -5401,12 +5009,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.2749597423510466,
+            "off": 1.278180354267311,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 0.5955084745762712,
+            "off": 0.5907627118644069,
             "def": 1
           },
           "verified": [
@@ -5429,7 +5037,7 @@
             "league": "意甲",
             "homeKey": "COM",
             "awayKey": "LEC",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 38,
               "w": 23,
@@ -5462,10 +5070,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.9002,
-            "meanAway": 0.7027,
-            "baseHome": 1.4538,
-            "baseAway": 1.301,
+            "meanHome": 1.905,
+            "meanAway": 0.6971,
+            "baseHome": 1.4655,
+            "baseAway": 1.3013,
             "eventId": "FTB_401874830"
           },
           "formScale": 1,
@@ -5513,14 +5121,14 @@
           },
           "eventId": "FTB_401874830"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 22:00\",\"周日006\",\"COM\",\"LEC\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.13,6.4,10.2,-2,[2.5,4.05,2.03],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 22:00\",\"周日006\",\"COM\",\"LEC\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.13,6.4,10.2,-2,[2.5,4.05,2.03],0,0,0,0,0,0,0,0,null]",
         "score": [
           2,
           0
         ],
         "pick": "",
         "reason": "未达到当前入选门槛",
-        "bestEV": -0.06020598622896056,
+        "bestEV": -0.06103055681735148,
         "requiredEV": 0.045
       }
     },
@@ -5605,8 +5213,8 @@
       "awayKey": "LYO",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T21:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -5635,7 +5243,7 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 0.8671497584541064,
+            "off": 0.8674181427804616,
             "def": 1
           },
           "away": {
@@ -5663,7 +5271,7 @@
             "league": "法甲",
             "homeKey": "LEMANS",
             "awayKey": "LYO",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 14,
               "w": 3,
@@ -5696,7 +5304,7 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.2924,
+            "meanHome": 1.2928,
             "meanAway": 1.3446,
             "baseHome": 1.5205,
             "baseAway": 1.3244,
@@ -5747,14 +5355,14 @@
           },
           "eventId": "FTB_401876366"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 22:00\",\"周日007\",\"LEMANS\",\"LYO\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],3.85,3.35,1.72,1,[1.82,3.45,3.33],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 22:00\",\"周日007\",\"LEMANS\",\"LYO\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],3.85,3.35,1.72,1,[1.82,3.45,3.33],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
         ],
         "pick": "",
         "reason": "比分与胜负概率方向不一致",
-        "bestEV": 0.007163104528062236,
+        "bestEV": 0.007220141772320776,
         "requiredEV": 0.045
       }
     },
@@ -5839,8 +5447,8 @@
       "awayKey": "ACVIS",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -5874,7 +5482,7 @@
           },
           "away": {
             "elo": 1500,
-            "off": 1.2199152542372882,
+            "off": 1.2195762711864409,
             "def": 1
           },
           "verified": [
@@ -5897,7 +5505,7 @@
             "league": "葡超",
             "homeKey": "MOREIR",
             "awayKey": "ACVIS",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 34,
               "w": 10,
@@ -5931,7 +5539,7 @@
               "l": 0
             },
             "meanHome": 1.5153,
-            "meanAway": 1.4395,
+            "meanAway": 1.4391,
             "baseHome": 1.4917,
             "baseAway": 1.2418,
             "eventId": "FTB_401885353"
@@ -5981,14 +5589,14 @@
           },
           "eventId": "FTB_401885353"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 23:30\",\"周日008\",\"MOREIR\",\"ACVIS\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.3,3,2.7,-1,[5.5,3.8,1.44],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-03\",\"01-03 23:30\",\"周日008\",\"MOREIR\",\"ACVIS\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.3,3,2.7,-1,[5.5,3.8,1.44],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
         ],
         "pick": "",
         "reason": "比分与胜负概率方向不一致",
-        "bestEV": -0.06756165874505882,
+        "bestEV": -0.06759922151492126,
         "requiredEV": 0.045
       }
     },
@@ -6073,8 +5681,8 @@
       "awayKey": "HAV",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -6103,12 +5711,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.1851851851851851,
+            "off": 1.18491680085883,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 0.7632203389830509,
+            "off": 0.7638135593220339,
             "def": 1
           },
           "verified": [
@@ -6131,7 +5739,7 @@
             "league": "法甲",
             "homeKey": "PFC",
             "awayKey": "HAV",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 32,
               "w": 14,
@@ -6164,8 +5772,8 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.7664,
-            "meanAway": 0.9006,
+            "meanHome": 1.766,
+            "meanAway": 0.9013,
             "baseHome": 1.5205,
             "baseAway": 1.3244,
             "eventId": "FTB_401876362"
@@ -6215,14 +5823,14 @@
           },
           "eventId": "FTB_401876362"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 00:15\",\"周日009\",\"PFC\",\"HAV\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.2,5.3,8.5,-1,[1.71,3.85,3.4],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 00:15\",\"周日009\",\"PFC\",\"HAV\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.2,5.3,8.5,-1,[1.71,3.85,3.4],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           0
         ],
         "pick": "HHAD_D",
         "reason": "",
-        "bestEV": 0.14573528154877113,
+        "bestEV": 0.14599956942229664,
         "requiredEV": 0.045,
         "rule": {
           "sport": "FTB",
@@ -6232,8 +5840,8 @@
           "margin": ""
         },
         "sp": 3.85,
-        "prob": 0.29759357962305744,
-        "ev": 0.14573528154877113,
+        "prob": 0.29766222582397317,
+        "ev": 0.14599956942229664,
         "bucket": "ftb_hhad",
         "gate": 0.045,
         "label": "让球平（巴黎FC刚好赢1球）",
@@ -6321,8 +5929,8 @@
       "awayKey": "STR",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -6356,7 +5964,7 @@
           },
           "away": {
             "elo": 1500,
-            "off": 0.9239830508474577,
+            "off": 0.924406779661017,
             "def": 1
           },
           "verified": [
@@ -6379,7 +5987,7 @@
             "league": "法甲",
             "homeKey": "LIL",
             "awayKey": "STR",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 32,
               "w": 14,
@@ -6413,7 +6021,7 @@
               "l": 1
             },
             "meanHome": 1.4534,
-            "meanAway": 1.0903,
+            "meanAway": 1.0908,
             "baseHome": 1.5205,
             "baseAway": 1.3244,
             "eventId": "FTB_401876365"
@@ -6463,14 +6071,14 @@
           },
           "eventId": "FTB_401876365"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 00:15\",\"周日010\",\"LIL\",\"STR\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.67,3.4,4.05,-1,[3.21,3.35,1.89],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 00:15\",\"周日010\",\"LIL\",\"STR\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.67,3.4,4.05,-1,[3.21,3.35,1.89],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
         ],
         "pick": "",
         "reason": "比分与胜负概率方向不一致",
-        "bestEV": -0.03130886065503424,
+        "bestEV": -0.031234271884831855,
         "requiredEV": 0.045
       }
     },
@@ -6555,8 +6163,8 @@
       "awayKey": "TOT",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -6585,12 +6193,12 @@
         "inputs": {
           "home": {
             "elo": 1509.783,
-            "off": 0.9641035963499732,
+            "off": 0.967055823939882,
             "def": 1
           },
           "away": {
             "elo": 1504.133,
-            "off": 0.8376271186440678,
+            "off": 0.8301694915254237,
             "def": 1
           },
           "verified": [
@@ -6613,11 +6221,11 @@
             "league": "英超",
             "homeKey": "MCI",
             "awayKey": "TOT",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
-              "n": 38,
+              "n": 37,
               "w": 20,
-              "d": 13,
+              "d": 12,
               "l": 5,
               "recent": {
                 "n": 5,
@@ -6628,9 +6236,9 @@
               "latest": "2026-12-30"
             },
             "away": {
-              "n": 38,
+              "n": 37,
               "w": 9,
-              "d": 13,
+              "d": 12,
               "l": 16,
               "recent": {
                 "n": 5,
@@ -6646,10 +6254,10 @@
               "d": 1,
               "l": 0
             },
-            "meanHome": 1.4369,
-            "meanAway": 0.9884,
-            "baseHome": 1.4868,
-            "baseAway": 1.2604,
+            "meanHome": 1.4413,
+            "meanAway": 0.9796,
+            "baseHome": 1.5097,
+            "baseAway": 1.2719,
             "eventId": "FTB_401879180"
           },
           "formScale": 1,
@@ -6697,14 +6305,14 @@
           },
           "eventId": "FTB_401879180"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 00:30\",\"周日011\",\"MCI\",\"TOT\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.48,4,4.7,-1,[2.53,3.45,2.2],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 00:30\",\"周日011\",\"MCI\",\"TOT\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.48,4,4.7,-1,[2.53,3.45,2.2],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           0
         ],
         "pick": "",
         "reason": "未达到当前入选门槛",
-        "bestEV": -0.03172255215845321,
+        "bestEV": -0.033724738294994006,
         "requiredEV": 0.045
       }
     },
@@ -6789,8 +6397,8 @@
       "awayKey": "NAP",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -6819,12 +6427,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 0.6633789586688138,
+            "off": 0.6675389157273216,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.2545762711864408,
+            "off": 1.2485593220338984,
             "def": 1
           },
           "verified": [
@@ -6847,7 +6455,7 @@
             "league": "意甲",
             "homeKey": "PAR",
             "awayKey": "NAP",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 38,
               "w": 10,
@@ -6880,10 +6488,10 @@
               "d": 2,
               "l": 0
             },
-            "meanHome": 0.9887,
-            "meanAway": 1.4804,
-            "baseHome": 1.4538,
-            "baseAway": 1.301,
+            "meanHome": 0.9949,
+            "meanAway": 1.4733,
+            "baseHome": 1.4655,
+            "baseAway": 1.3013,
             "eventId": "FTB_401875020"
           },
           "formScale": 1,
@@ -6931,14 +6539,14 @@
           },
           "eventId": "FTB_401875020"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 01:00\",\"周日012\",\"PAR\",\"NAP\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],6.6,4.25,1.33,1,[2.7,3.5,2.07],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 01:00\",\"周日012\",\"PAR\",\"NAP\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],6.6,4.25,1.33,1,[2.7,3.5,2.07],0,0,0,0,0,0,0,0,null]",
         "score": [
           0,
           1
         ],
         "pick": "HHAD_D",
         "reason": "",
-        "bestEV": 0.1266231170143255,
+        "bestEV": 0.13015888905940032,
         "requiredEV": 0.045,
         "rule": {
           "sport": "FTB",
@@ -6948,8 +6556,8 @@
           "margin": ""
         },
         "sp": 3.5,
-        "prob": 0.32189231914695016,
-        "ev": 0.1266231170143255,
+        "prob": 0.3229025397312572,
+        "ev": 0.13015888905940032,
         "bucket": "ftb_hhad",
         "gate": 0.045,
         "label": "让球平（客队那不勒斯刚好小胜1球）",
@@ -7037,8 +6645,8 @@
       "awayKey": "ATH",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -7067,12 +6675,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 0.9553811057434246,
+            "off": 0.954441760601181,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.5322881355932205,
+            "off": 1.5330508474576272,
             "def": 1
           },
           "verified": [
@@ -7095,7 +6703,7 @@
             "league": "西甲",
             "homeKey": "RACINGSANTANDER",
             "awayKey": "ATH",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 17,
               "w": 6,
@@ -7128,10 +6736,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.4239,
-            "meanAway": 1.8081,
-            "baseHome": 1.6329,
-            "baseAway": 1.2708,
+            "meanHome": 1.4225,
+            "meanAway": 1.809,
+            "baseHome": 1.6313,
+            "baseAway": 1.2726,
             "eventId": "FTB_401882751"
           },
           "formScale": 1,
@@ -7179,14 +6787,14 @@
           },
           "eventId": "FTB_401882751"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 01:30\",\"周日013\",\"RACINGSANTANDER\",\"ATH\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.2,4.05,1.53,1,[2.1,3.6,2.6],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 01:30\",\"周日013\",\"RACINGSANTANDER\",\"ATH\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.2,4.05,1.53,1,[2.1,3.6,2.6],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           2
         ],
         "pick": "",
         "reason": "未达到当前入选门槛",
-        "bestEV": -0.04056877115210633,
+        "bestEV": -0.04084502661215006,
         "requiredEV": 0.045
       }
     },
@@ -7271,8 +6879,8 @@
       "awayKey": "ELC",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -7301,12 +6909,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 0.9500134192163178,
+            "off": 0.949141170155663,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.3357627118644069,
+            "off": 1.3367796610169491,
             "def": 1
           },
           "verified": [
@@ -7329,7 +6937,7 @@
             "league": "西甲",
             "homeKey": "MALAGA",
             "awayKey": "ELC",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 17,
               "w": 0,
@@ -7362,10 +6970,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.4159,
-            "meanAway": 1.5762,
-            "baseHome": 1.6329,
-            "baseAway": 1.2708,
+            "meanHome": 1.4146,
+            "meanAway": 1.5774,
+            "baseHome": 1.6313,
+            "baseAway": 1.2726,
             "eventId": "FTB_401882752"
           },
           "formScale": 1,
@@ -7413,14 +7021,14 @@
           },
           "eventId": "FTB_401882752"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 01:30\",\"周日014\",\"MALAGA\",\"ELC\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.25,3.25,2.58,-1,[4.75,4.05,1.47],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 01:30\",\"周日014\",\"MALAGA\",\"ELC\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.25,3.25,2.58,-1,[4.75,4.05,1.47],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
         ],
         "pick": "",
         "reason": "比分与胜负概率方向不一致",
-        "bestEV": -0.0791506162263621,
+        "bestEV": -0.0789482888625258,
         "requiredEV": 0.045
       }
     },
@@ -7505,8 +7113,8 @@
       "awayKey": "JUV",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -7535,12 +7143,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 0.8767444981213097,
+            "off": 0.8808373590982287,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.188050847457627,
+            "off": 1.181864406779661,
             "def": 1
           },
           "verified": [
@@ -7563,7 +7171,7 @@
             "league": "意甲",
             "homeKey": "BOL",
             "awayKey": "JUV",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 38,
               "w": 16,
@@ -7596,10 +7204,10 @@
               "d": 0,
               "l": 1
             },
-            "meanHome": 1.3067,
-            "meanAway": 1.4019,
-            "baseHome": 1.4538,
-            "baseAway": 1.301,
+            "meanHome": 1.3128,
+            "meanAway": 1.3946,
+            "baseHome": 1.4655,
+            "baseAway": 1.3013,
             "eventId": "FTB_401875000"
           },
           "formScale": 1,
@@ -7647,14 +7255,14 @@
           },
           "eventId": "FTB_401875000"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 03:45\",\"周日015\",\"BOL\",\"JUV\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],3.5,3.2,1.85,1,[1.72,3.45,3.73],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 03:45\",\"周日015\",\"BOL\",\"JUV\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],3.5,3.2,1.85,1,[1.72,3.45,3.73],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
         ],
         "pick": "",
         "reason": "比分与胜负概率方向不一致",
-        "bestEV": -0.10916542072611479,
+        "bestEV": -0.10908864322136091,
         "requiredEV": 0.045
       }
     },
@@ -7739,8 +7347,8 @@
       "awayKey": "PSG",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -7769,12 +7377,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 0.8319914117015567,
+            "off": 0.832259796027912,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.4769491525423728,
+            "off": 1.47635593220339,
             "def": 1
           },
           "verified": [
@@ -7797,7 +7405,7 @@
             "league": "法甲",
             "homeKey": "RCL",
             "awayKey": "PSG",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 32,
               "w": 16,
@@ -7830,8 +7438,8 @@
               "d": 0,
               "l": 1
             },
-            "meanHome": 1.24,
-            "meanAway": 1.7428,
+            "meanHome": 1.2404,
+            "meanAway": 1.7421,
             "baseHome": 1.5205,
             "baseAway": 1.3244,
             "eventId": "FTB_401876359"
@@ -7881,14 +7489,14 @@
           },
           "eventId": "FTB_401876359"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 03:45\",\"周日016\",\"RCL\",\"PSG\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],5.05,4.4,1.4,1,[2.39,3.85,2.17],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 03:45\",\"周日016\",\"RCL\",\"PSG\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],5.05,4.4,1.4,1,[2.39,3.85,2.17],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           2
         ],
         "pick": "",
         "reason": "未达到当前入选门槛",
-        "bestEV": 0.027640314435923408,
+        "bestEV": 0.027934109471119406,
         "requiredEV": 0.045
       }
     },
@@ -7973,8 +7581,8 @@
       "awayKey": "DEPORTIVO",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -8003,12 +7611,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 0.9604133118625873,
+            "off": 0.9594739667203436,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 0.8836440677966102,
+            "off": 0.8855084745762711,
             "def": 1
           },
           "verified": [
@@ -8031,7 +7639,7 @@
             "league": "西甲",
             "homeKey": "CEL",
             "awayKey": "DEPORTIVO",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 38,
               "w": 11,
@@ -8064,10 +7672,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.4314,
-            "meanAway": 1.0427,
-            "baseHome": 1.6329,
-            "baseAway": 1.2708,
+            "meanHome": 1.43,
+            "meanAway": 1.0449,
+            "baseHome": 1.6313,
+            "baseAway": 1.2726,
             "eventId": "FTB_401882755"
           },
           "formScale": 1,
@@ -8115,14 +7723,14 @@
           },
           "eventId": "FTB_401882755"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 04:00\",\"周日017\",\"CEL\",\"DEPORTIVO\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.72,3.28,3.95,-1,[3.4,3.35,1.83],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 04:00\",\"周日017\",\"CEL\",\"DEPORTIVO\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.72,3.28,3.95,-1,[3.4,3.35,1.83],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           1
         ],
         "pick": "",
         "reason": "比分与胜负概率方向不一致",
-        "bestEV": -0.05990099279786154,
+        "bestEV": -0.05944748803533062,
         "requiredEV": 0.045
       }
     },
@@ -8207,8 +7815,8 @@
       "awayKey": "RIOAVE",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-03T22:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -8237,12 +7845,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.1465378421900163,
+            "off": 1.1463365539452495,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 0.7498305084745763,
+            "off": 0.7502542372881356,
             "def": 1
           },
           "verified": [
@@ -8265,7 +7873,7 @@
             "league": "葡超",
             "homeKey": "GUIMPT",
             "awayKey": "RIOAVE",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 33,
               "w": 9,
@@ -8298,8 +7906,8 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.7088,
-            "meanAway": 0.8848,
+            "meanHome": 1.7085,
+            "meanAway": 0.8853,
             "baseHome": 1.4917,
             "baseAway": 1.2418,
             "eventId": "FTB_401885349"
@@ -8349,14 +7957,14 @@
           },
           "eventId": "FTB_401885349"
         },
-        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 04:30\",\"周日018\",\"GUIMPT\",\"RIOAVE\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.45,3.9,5.2,-1,[2.5,3.35,2.27],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-03\",\"2027-01-04\",\"01-04 04:30\",\"周日018\",\"GUIMPT\",\"RIOAVE\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-03T22:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.45,3.9,5.2,-1,[2.5,3.35,2.27],0,0,0,0,0,0,0,0,null]",
         "score": [
           1,
           0
         ],
         "pick": "",
         "reason": "未达到当前入选门槛",
-        "bestEV": -0.10436503153961685,
+        "bestEV": -0.10440557165453945,
         "requiredEV": 0.045
       }
     },
@@ -8441,8 +8049,8 @@
       "awayKey": "圣埃蒂安",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-04T21:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -8526,7 +8134,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"FTB\",\"2027-01-04\",\"2027-01-05\",\"01-05 03:45\",\"周一001\",\"阿纳西\",\"圣埃蒂安\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-04T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.85,3.7,1.51,1,[2.15,3.3,2.7],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-04\",\"2027-01-05\",\"01-05 03:45\",\"周一001\",\"阿纳西\",\"圣埃蒂安\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-04T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],4.85,3.7,1.51,1,[2.15,3.3,2.7],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
         "reason": "独立赛程或主客队尚未匹配"
@@ -8613,8 +8221,8 @@
       "awayKey": "南锡",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-04T21:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -8651,7 +8259,7 @@
             "CRS"
           ],
           "ref": null,
-          "issue": "独立赛程或主客队尚未匹配",
+          "issue": "缺少同一场赛前数据",
           "history": null,
           "formScale": 1,
           "gates": {
@@ -8698,10 +8306,10 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"FTB\",\"2027-01-04\",\"2027-01-05\",\"01-05 03:45\",\"周一002\",\"MET\",\"南锡\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-04T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],3.1,3.15,2.01,1,[1.58,3.55,4.45],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-04\",\"2027-01-05\",\"01-05 03:45\",\"周一002\",\"MET\",\"南锡\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-04T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],3.1,3.15,2.01,1,[1.58,3.55,4.45],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
-        "reason": "独立赛程或主客队尚未匹配"
+        "reason": "缺少同一场赛前数据"
       }
     },
     {
@@ -8785,8 +8393,8 @@
       "awayKey": "拉瓦勒",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-04T21:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -8823,7 +8431,7 @@
             "CRS"
           ],
           "ref": null,
-          "issue": "独立赛程或主客队尚未匹配",
+          "issue": "缺少同一场赛前数据",
           "history": null,
           "formScale": 1,
           "gates": {
@@ -8870,10 +8478,10 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"FTB\",\"2027-01-04\",\"2027-01-05\",\"01-05 03:45\",\"周一003\",\"兰斯\",\"拉瓦勒\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-04T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.55,3.55,4.7,-1,[2.88,3.3,2.05],0,0,0,0,0,0,0,0,null]",
+        "stamp": "[\"FTB\",\"2027-01-04\",\"2027-01-05\",\"01-05 03:45\",\"周一003\",\"兰斯\",\"拉瓦勒\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-04T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.55,3.55,4.7,-1,[2.88,3.3,2.05],0,0,0,0,0,0,0,0,null]",
         "score": [],
         "pick": "",
-        "reason": "独立赛程或主客队尚未匹配"
+        "reason": "缺少同一场赛前数据"
       }
     },
     {
@@ -8957,8 +8565,8 @@
       "awayKey": "ALA",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-04T21:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -8987,12 +8595,12 @@
         "inputs": {
           "home": {
             "elo": 1500,
-            "off": 1.146604938271605,
+            "off": 1.1451959205582396,
             "def": 1
           },
           "away": {
             "elo": 1500,
-            "off": 1.2104237288135593,
+            "off": 1.2116949152542373,
             "def": 1
           },
           "verified": [
@@ -9009,13 +8617,13 @@
               4.6
             ]
           },
-          "issue": "独立赛程或主客队尚未匹配",
+          "issue": "",
           "history": {
             "source": "ESPN",
             "league": "西甲",
             "homeKey": "BET",
             "awayKey": "ALA",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 38,
               "w": 17,
@@ -9048,10 +8656,10 @@
               "d": 0,
               "l": 1
             },
-            "meanHome": 1.7089,
-            "meanAway": 1.4283,
-            "baseHome": 1.6329,
-            "baseAway": 1.2708,
+            "meanHome": 1.7068,
+            "meanAway": 1.4298,
+            "baseHome": 1.6313,
+            "baseAway": 1.2726,
             "eventId": "FTB_401882756"
           },
           "formScale": 1,
@@ -9099,10 +8707,15 @@
           },
           "eventId": "FTB_401882756"
         },
-        "stamp": "[\"FTB\",\"2027-01-04\",\"2027-01-05\",\"01-05 04:00\",\"周一004\",\"BET\",\"ALA\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-04T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.53,3.85,4.45,-1,[2.65,3.5,2.1],0,0,0,0,0,0,0,0,null]",
-        "score": [],
+        "stamp": "[\"FTB\",\"2027-01-04\",\"2027-01-05\",\"01-05 04:00\",\"周一004\",\"BET\",\"ALA\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-04T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],1.53,3.85,4.45,-1,[2.65,3.5,2.1],0,0,0,0,0,0,0,0,null]",
+        "score": [
+          2,
+          1
+        ],
         "pick": "",
-        "reason": "独立赛程或主客队尚未匹配"
+        "reason": "未达到当前入选门槛",
+        "bestEV": -0.03446547462989036,
+        "requiredEV": 0.045
       }
     },
     {
@@ -9186,8 +8799,8 @@
       "awayKey": "MARPT",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-04T21:48:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spAway": 0.0,
       "spHome": 0.0,
       "spHdcAway": 0.0,
@@ -9216,12 +8829,12 @@
         "inputs": {
           "home": {
             "elo": 1498.902,
-            "off": 1.0439479334406871,
+            "off": 1.0438137412775095,
             "def": 1
           },
           "away": {
             "elo": 1490.902,
-            "off": 1.0261864406779662,
+            "off": 1.0262711864406782,
             "def": 1
           },
           "verified": [
@@ -9238,13 +8851,13 @@
               3.2
             ]
           },
-          "issue": "独立赛程或主客队尚未匹配",
+          "issue": "",
           "history": {
             "source": "ESPN",
             "league": "葡超",
             "homeKey": "ESTORIL",
             "awayKey": "MARPT",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 33,
               "w": 6,
@@ -9277,8 +8890,8 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 1.5559,
-            "meanAway": 1.2109,
+            "meanHome": 1.5557,
+            "meanAway": 1.211,
             "baseHome": 1.4917,
             "baseAway": 1.2418,
             "eventId": "FTB_401885400"
@@ -9328,10 +8941,15 @@
           },
           "eventId": "FTB_401885400"
         },
-        "stamp": "[\"FTB\",\"2027-01-04\",\"2027-01-05\",\"01-05 04:15\",\"周一005\",\"ESTORIL\",\"MARPT\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-04T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.02,3.22,3,-1,[4.3,3.7,1.57],0,0,0,0,0,0,0,0,null]",
-        "score": [],
+        "stamp": "[\"FTB\",\"2027-01-04\",\"2027-01-05\",\"01-05 04:15\",\"周一005\",\"ESTORIL\",\"MARPT\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-04T21:48:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HAD\",\"HHAD\"],[\"HAD\",\"HHAD\"],[],false,null,[],2.02,3.22,3,-1,[4.3,3.7,1.57],0,0,0,0,0,0,0,0,null]",
+        "score": [
+          1,
+          1
+        ],
         "pick": "",
-        "reason": "独立赛程或主客队尚未匹配"
+        "reason": "比分与胜负概率方向不一致",
+        "bestEV": -0.10379375489513354,
+        "requiredEV": 0.045
       }
     }
   ],
@@ -9376,8 +8994,8 @@
       "awayKey": "VALB",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -9417,7 +9035,7 @@
           "issue": "独立赛程或主客队尚未匹配",
           "history": {
             "source": "竞彩网",
-            "asOf": "2027-01-02",
+            "asOf": "2027-01-03",
             "league": "西篮甲",
             "homeKey": "OBRA",
             "awayKey": "VALB",
@@ -9498,7 +9116,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:00\",\"周六304\",\"OBRA\",\"VALB\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.11,3.6,8.5,1.75,1.65,188.5,1.7,1.7,{\"11\":4.65,\"12\":3.35,\"13\":4.4,\"14\":6.4,\"15\":9,\"16\":9.5,\"01\":7.6,\"02\":8.6,\"03\":19,\"04\":30,\"05\":36,\"06\":52}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:00\",\"周六304\",\"OBRA\",\"VALB\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.11,3.6,8.5,1.75,1.65,188.5,1.7,1.7,{\"11\":4.65,\"12\":3.35,\"13\":4.4,\"14\":6.4,\"15\":9,\"16\":9.5,\"01\":7.6,\"02\":8.6,\"03\":19,\"04\":30,\"05\":36,\"06\":52}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -9544,8 +9162,8 @@
       "awayKey": "特里尔角斗士",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -9622,7 +9240,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:30\",\"周六305\",\"WURZ\",\"特里尔角斗士\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],1.32,2.37,6.5,1.7,1.7,178.5,1.7,1.7,{\"11\":3.95,\"12\":3.6,\"13\":5.7,\"14\":8.4,\"15\":14,\"16\":15,\"01\":5.8,\"02\":6.1,\"03\":11,\"04\":21,\"05\":32,\"06\":42}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:30\",\"周六305\",\"WURZ\",\"特里尔角斗士\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],1.32,2.37,6.5,1.7,1.7,178.5,1.7,1.7,{\"11\":3.95,\"12\":3.6,\"13\":5.7,\"14\":8.4,\"15\":14,\"16\":15,\"01\":5.8,\"02\":6.1,\"03\":11,\"04\":21,\"05\":32,\"06\":42}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -9668,8 +9286,8 @@
       "awayKey": "费希塔",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -9746,7 +9364,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:30\",\"周六306\",\"路德维希堡\",\"费希塔\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],2.28,1.35,-4.5,1.75,1.65,174.5,1.66,1.74,{\"11\":5.8,\"12\":6.1,\"13\":11,\"14\":21,\"15\":32,\"16\":42,\"01\":3.95,\"02\":3.6,\"03\":5.7,\"04\":8.4,\"05\":14,\"06\":15}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:30\",\"周六306\",\"路德维希堡\",\"费希塔\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],2.28,1.35,-4.5,1.75,1.65,174.5,1.66,1.74,{\"11\":5.8,\"12\":6.1,\"13\":11,\"14\":21,\"15\":32,\"16\":42,\"01\":3.95,\"02\":3.6,\"03\":5.7,\"04\":8.4,\"05\":14,\"06\":15}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -9792,8 +9410,8 @@
       "awayKey": "BAMBERG",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -9833,7 +9451,7 @@
           "issue": "独立赛程或主客队尚未匹配",
           "history": {
             "source": "竞彩网",
-            "asOf": "2027-01-02",
+            "asOf": "2027-01-03",
             "league": "德篮甲",
             "homeKey": "HAMT",
             "awayKey": "BAMBERG",
@@ -9914,7 +9532,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:30\",\"周六307\",\"HAMT\",\"BAMBERG\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.65,1.75,1.5,1.75,1.65,178.5,1.66,1.74,{\"11\":4.1,\"12\":4.3,\"13\":7.8,\"14\":13,\"15\":22,\"16\":23,\"01\":4.35,\"02\":4.45,\"03\":8.2,\"04\":14.5,\"05\":24,\"06\":27}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 01:30\",\"周六307\",\"HAMT\",\"BAMBERG\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.65,1.75,1.5,1.75,1.65,178.5,1.66,1.74,{\"11\":4.1,\"12\":4.3,\"13\":7.8,\"14\":13,\"15\":22,\"16\":23,\"01\":4.35,\"02\":4.45,\"03\":8.2,\"04\":14.5,\"05\":24,\"06\":27}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -9960,8 +9578,8 @@
       "awayKey": "CLE",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -9995,7 +9613,7 @@
             "rec": "48胜36负",
             "mins": 48,
             "elo": 1517.312,
-            "off": 107.958725,
+            "off": 107.95902500000001,
             "def": 113.09545,
             "pace": 100,
             "efg": 0.5
@@ -10006,7 +9624,7 @@
             "rec": "57胜42负",
             "mins": 48,
             "elo": 1506.375,
-            "off": 111.723475,
+            "off": 111.724525,
             "def": 113.64655,
             "pace": 100,
             "efg": 0.5
@@ -10018,8 +9636,8 @@
             "WNM"
           ],
           "ref": {
-            "home": 2.09,
-            "away": 1.7752,
+            "home": 2.04,
+            "away": 1.813,
             "total": 216.5,
             "line": 1.5
           },
@@ -10029,7 +9647,7 @@
             "league": "NBA",
             "homeKey": "CHA",
             "awayKey": "CLE",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 84,
               "w": 48,
@@ -10062,10 +9680,10 @@
               "d": 0,
               "l": 2
             },
-            "meanHome": 113.8425,
-            "meanAway": 112.0895,
-            "baseHome": 114.0311,
-            "baseAway": 112.794,
+            "meanHome": 113.8437,
+            "meanAway": 112.0937,
+            "baseHome": 114.0192,
+            "baseAway": 112.7843,
             "eventId": "NBA_401910241"
           },
           "formScale": 1,
@@ -10113,7 +9731,7 @@
           },
           "eventId": "NBA_401910241"
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 02:00\",\"周六308\",\"CHA\",\"CLE\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.44,2.06,3.5,1.65,1.75,218.5,1.7,1.7,{\"11\":4.25,\"12\":4.4,\"13\":7.5,\"14\":9.6,\"15\":17,\"16\":19,\"01\":4.9,\"02\":5.15,\"03\":8.7,\"04\":14,\"05\":20,\"06\":21}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 02:00\",\"周六308\",\"CHA\",\"CLE\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.44,2.06,3.5,1.65,1.75,218.5,1.7,1.7,{\"11\":4.25,\"12\":4.4,\"13\":7.5,\"14\":9.6,\"15\":17,\"16\":19,\"01\":4.9,\"02\":5.15,\"03\":8.7,\"04\":14,\"05\":20,\"06\":21}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -10159,8 +9777,8 @@
       "awayKey": "毕尔巴鄂",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -10200,7 +9818,7 @@
           "issue": "独立赛程或主客队尚未匹配",
           "history": {
             "source": "竞彩网",
-            "asOf": "2027-01-02",
+            "asOf": "2027-01-03",
             "league": "西篮甲",
             "homeKey": "马拉加",
             "awayKey": "毕尔巴鄂",
@@ -10281,7 +9899,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 02:30\",\"周六309\",\"马拉加\",\"毕尔巴鄂\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.08,1.17,-6.5,1.7,1.7,176.5,1.74,1.66,{\"11\":7,\"12\":7.8,\"13\":13,\"14\":23,\"15\":37,\"16\":55,\"01\":4.6,\"02\":3.4,\"03\":4.7,\"04\":7.2,\"05\":9.6,\"06\":11}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 02:30\",\"周六309\",\"马拉加\",\"毕尔巴鄂\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.08,1.17,-6.5,1.7,1.7,176.5,1.74,1.66,{\"11\":7,\"12\":7.8,\"13\":13,\"14\":23,\"15\":37,\"16\":55,\"01\":4.6,\"02\":3.4,\"03\":4.7,\"04\":7.2,\"05\":9.6,\"06\":11}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -10327,8 +9945,8 @@
       "awayKey": "波恩",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -10405,7 +10023,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 03:00\",\"周六310\",\"罗斯托克海狼\",\"波恩\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],2.23,1.37,-5.5,1.7,1.7,166.5,1.74,1.66,{\"11\":5.2,\"12\":5.4,\"13\":9.3,\"14\":18,\"15\":28,\"16\":36,\"01\":3.8,\"02\":3.9,\"03\":6.6,\"04\":9.6,\"05\":17,\"06\":18}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 03:00\",\"周六310\",\"罗斯托克海狼\",\"波恩\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",null,null,[\"MNL\",\"HDC\",\"HILO\"],[],true,true,[],0,0,0,0,[0,0,0],2.23,1.37,-5.5,1.7,1.7,166.5,1.74,1.66,{\"11\":5.2,\"12\":5.4,\"13\":9.3,\"14\":18,\"15\":28,\"16\":36,\"01\":3.8,\"02\":3.9,\"03\":6.6,\"04\":9.6,\"05\":17,\"06\":18}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -10451,8 +10069,8 @@
       "awayKey": "法兰克福",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -10492,7 +10110,7 @@
           "issue": "独立赛程或主客队尚未匹配",
           "history": {
             "source": "竞彩网",
-            "asOf": "2027-01-02",
+            "asOf": "2027-01-03",
             "league": "德篮甲",
             "homeKey": "开姆尼茨",
             "awayKey": "法兰克福",
@@ -10573,7 +10191,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 03:00\",\"周六311\",\"开姆尼茨\",\"法兰克福\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.2,1.38,-4.5,1.75,1.65,174.5,1.7,1.7,{\"11\":5.8,\"12\":6.1,\"13\":11,\"14\":21,\"15\":32,\"16\":42,\"01\":3.95,\"02\":3.6,\"03\":5.7,\"04\":8.4,\"05\":14,\"06\":15}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 03:00\",\"周六311\",\"开姆尼茨\",\"法兰克福\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.2,1.38,-4.5,1.75,1.65,174.5,1.7,1.7,{\"11\":5.8,\"12\":6.1,\"13\":11,\"14\":21,\"15\":32,\"16\":42,\"01\":3.95,\"02\":3.6,\"03\":5.7,\"04\":8.4,\"05\":14,\"06\":15}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -10619,8 +10237,8 @@
       "awayKey": "特内里费",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -10660,7 +10278,7 @@
           "issue": "独立赛程或主客队尚未匹配",
           "history": {
             "source": "竞彩网",
-            "asOf": "2027-01-02",
+            "asOf": "2027-01-03",
             "league": "西篮甲",
             "homeKey": "RMAB",
             "awayKey": "特内里费",
@@ -10741,7 +10359,7 @@
           },
           "eventId": ""
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六312\",\"RMAB\",\"特内里费\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],5.05,1.02,-10.5,1.75,1.65,186.5,1.7,1.7,{\"11\":11,\"12\":16,\"13\":26,\"14\":38,\"15\":65,\"16\":95,\"01\":5.75,\"02\":3.8,\"03\":3.75,\"04\":4.6,\"05\":6.5,\"06\":5.7}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 04:00\",\"周六312\",\"RMAB\",\"特内里费\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],5.05,1.02,-10.5,1.75,1.65,186.5,1.7,1.7,{\"11\":11,\"12\":16,\"13\":26,\"14\":38,\"15\":65,\"16\":95,\"01\":5.75,\"02\":3.8,\"03\":3.75,\"04\":4.6,\"05\":6.5,\"06\":5.7}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -10791,8 +10409,8 @@
       "awayKey": "NYK",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -10826,7 +10444,7 @@
             "rec": "52胜35负",
             "mins": 48,
             "elo": 1508.332,
-            "off": 113.03210000000001,
+            "off": 113.03300000000002,
             "def": 113.1645,
             "pace": 100,
             "efg": 0.5
@@ -10837,7 +10455,7 @@
             "rec": "63胜39负",
             "mins": 48,
             "elo": 1502.989,
-            "off": 112.20899999999999,
+            "off": 112.21085,
             "def": 113.16250000000001,
             "pace": 100,
             "efg": 0.5
@@ -10860,7 +10478,7 @@
             "league": "NBA",
             "homeKey": "DEN",
             "awayKey": "NYK",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 87,
               "w": 52,
@@ -10893,10 +10511,10 @@
               "d": 0,
               "l": 2
             },
-            "meanHome": 111.7656,
-            "meanAway": 109.9618,
-            "baseHome": 114.0311,
-            "baseAway": 112.794,
+            "meanHome": 111.7692,
+            "meanAway": 109.9692,
+            "baseHome": 114.0192,
+            "baseAway": 112.7843,
             "eventId": "NBA_401910242"
           },
           "formScale": 1,
@@ -10944,7 +10562,7 @@
           },
           "eventId": "NBA_401910242"
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 06:00\",\"周六313\",\"DEN\",\"NYK\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[\"MNL\",\"HDC\",\"HILO\"],true,null,[],0,0,0,0,[0,0,0],2.06,1.44,-4.5,1.65,1.75,225.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":13,\"14\":17,\"15\":26,\"16\":28,\"01\":4.2,\"02\":3.9,\"03\":5.6,\"04\":8.45,\"05\":13,\"06\":14}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 06:00\",\"周六313\",\"DEN\",\"NYK\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[\"MNL\",\"HDC\",\"HILO\"],true,null,[],0,0,0,0,[0,0,0],2.06,1.44,-4.5,1.65,1.75,225.5,1.7,1.7,{\"11\":5.6,\"12\":6,\"13\":13,\"14\":17,\"15\":26,\"16\":28,\"01\":4.2,\"02\":3.9,\"03\":5.6,\"04\":8.45,\"05\":13,\"06\":14}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -10990,8 +10608,8 @@
       "awayKey": "MIN",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -11025,7 +10643,7 @@
             "rec": "28胜54负",
             "mins": 48,
             "elo": 1509.933,
-            "off": 111.45400000000001,
+            "off": 111.45455000000001,
             "def": 113.56155,
             "pace": 100,
             "efg": 0.5
@@ -11036,7 +10654,7 @@
             "rec": "56胜39负",
             "mins": 48,
             "elo": 1487.306,
-            "off": 115.60057499999999,
+            "off": 115.60127499999999,
             "def": 113.0087,
             "pace": 100,
             "efg": 0.5
@@ -11059,7 +10677,7 @@
             "league": "NBA",
             "homeKey": "IND",
             "awayKey": "MIN",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 82,
               "w": 28,
@@ -11092,10 +10710,10 @@
               "d": 0,
               "l": 1
             },
-            "meanHome": 112.652,
-            "meanAway": 112.9975,
-            "baseHome": 114.0311,
-            "baseAway": 112.794,
+            "meanHome": 112.6542,
+            "meanAway": 113.0003,
+            "baseHome": 114.0192,
+            "baseAway": 112.7843,
             "eventId": "NBA_401910243"
           },
           "formScale": 1,
@@ -11143,7 +10761,7 @@
           },
           "eventId": "NBA_401910243"
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 08:00\",\"周六314\",\"IND\",\"MIN\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.52,1.92,3.5,1.65,1.75,228.5,1.66,1.74,{\"11\":4.1,\"12\":4.2,\"13\":6.9,\"14\":9.2,\"15\":16,\"16\":17,\"01\":5,\"02\":5.3,\"03\":9.5,\"04\":16,\"05\":24,\"06\":26}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 08:00\",\"周六314\",\"IND\",\"MIN\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.52,1.92,3.5,1.65,1.75,228.5,1.66,1.74,{\"11\":4.1,\"12\":4.2,\"13\":6.9,\"14\":9.2,\"15\":16,\"16\":17,\"01\":5,\"02\":5.3,\"03\":9.5,\"04\":16,\"05\":24,\"06\":26}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -11189,8 +10807,8 @@
       "awayKey": "MIA",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -11224,7 +10842,7 @@
             "rec": "26胜57负",
             "mins": 48,
             "elo": 1471.852,
-            "off": 110.61210000000001,
+            "off": 110.61265,
             "def": 113.18390000000001,
             "pace": 100,
             "efg": 0.5
@@ -11232,10 +10850,10 @@
           "away": {
             "name": "迈阿密热火",
             "short": "热火",
-            "rec": "45胜39负",
+            "rec": "44胜39负",
             "mins": 48,
             "elo": 1476.514,
-            "off": 119.33604999999999,
+            "off": 119.335725,
             "def": 113.524,
             "pace": 100,
             "efg": 0.5
@@ -11258,7 +10876,7 @@
             "league": "NBA",
             "homeKey": "NOP",
             "awayKey": "MIA",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 83,
               "w": 26,
@@ -11273,8 +10891,8 @@
               "latest": "2027-01-01"
             },
             "away": {
-              "n": 84,
-              "w": 45,
+              "n": 83,
+              "w": 44,
               "d": 0,
               "l": 39,
               "recent": {
@@ -11291,10 +10909,10 @@
               "d": 0,
               "l": 2
             },
-            "meanHome": 112.468,
-            "meanAway": 115.929,
-            "baseHome": 114.0311,
-            "baseAway": 112.794,
+            "meanHome": 112.4702,
+            "meanAway": 115.9277,
+            "baseHome": 114.0192,
+            "baseAway": 112.7843,
             "eventId": "NBA_401910244"
           },
           "formScale": 1,
@@ -11342,7 +10960,7 @@
           },
           "eventId": "NBA_401910244"
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 08:00\",\"周六315\",\"NOP\",\"MIA\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.16,3.15,8.5,1.7,1.7,231.5,1.7,1.7,{\"11\":4.4,\"12\":3.65,\"13\":4.8,\"14\":6.9,\"15\":10,\"16\":11,\"01\":6.4,\"02\":7,\"03\":16,\"04\":25,\"05\":36,\"06\":50}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 08:00\",\"周六315\",\"NOP\",\"MIA\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.16,3.15,8.5,1.7,1.7,231.5,1.7,1.7,{\"11\":4.4,\"12\":3.65,\"13\":4.8,\"14\":6.9,\"15\":10,\"16\":11,\"01\":6.4,\"02\":7,\"03\":16,\"04\":25,\"05\":36,\"06\":50}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -11388,8 +11006,8 @@
       "awayKey": "DAL",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -11423,7 +11041,7 @@
             "rec": "52胜34负",
             "mins": 48,
             "elo": 1501.862,
-            "off": 113.54627500000001,
+            "off": 113.47245000000001,
             "def": 113.28555,
             "pace": 100,
             "efg": 0.5
@@ -11431,10 +11049,10 @@
           "away": {
             "name": "达拉斯独行侠",
             "short": "独行侠",
-            "rec": "34胜45负",
+            "rec": "35胜44负",
             "mins": 48,
             "elo": 1521.543,
-            "off": 111.304825,
+            "off": 111.301425,
             "def": 112.7009,
             "pace": 100,
             "efg": 0.5
@@ -11457,7 +11075,7 @@
             "league": "NBA",
             "homeKey": "ATL",
             "awayKey": "DAL",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 86,
               "w": 52,
@@ -11473,16 +11091,16 @@
             },
             "away": {
               "n": 79,
-              "w": 34,
+              "w": 35,
               "d": 0,
-              "l": 45,
+              "l": 44,
               "recent": {
                 "n": 5,
                 "w": 5,
                 "d": 0,
                 "l": 0
               },
-              "latest": "2026-12-30"
+              "latest": "2027-01-02"
             },
             "h2h": {
               "n": 2,
@@ -11490,10 +11108,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 112.5545,
-            "meanAway": 112.9633,
-            "baseHome": 114.0311,
-            "baseAway": 112.794,
+            "meanHome": 112.2592,
+            "meanAway": 112.9497,
+            "baseHome": 114.0192,
+            "baseAway": 112.7843,
             "eventId": "NBA_401910245"
           },
           "formScale": 1,
@@ -11541,7 +11159,7 @@
           },
           "eventId": "NBA_401910245"
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 08:30\",\"周六316\",\"ATL\",\"DAL\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.48,1.29,-6.5,1.75,1.65,227.5,1.66,1.74,{\"11\":5.9,\"12\":6.2,\"13\":14,\"14\":20,\"15\":33,\"16\":35,\"01\":4.45,\"02\":3.9,\"03\":5.2,\"04\":7.6,\"05\":11,\"06\":11.5}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 08:30\",\"周六316\",\"ATL\",\"DAL\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],2.48,1.29,-6.5,1.75,1.65,227.5,1.66,1.74,{\"11\":5.9,\"12\":6.2,\"13\":14,\"14\":20,\"15\":33,\"16\":35,\"01\":4.45,\"02\":3.9,\"03\":5.2,\"04\":7.6,\"05\":11,\"06\":11.5}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -11587,8 +11205,8 @@
       "awayKey": "LAL",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -11622,7 +11240,7 @@
             "rec": "28胜54负",
             "mins": 48,
             "elo": 1475.265,
-            "off": 110.42552500000001,
+            "off": 110.426075,
             "def": 113.27025,
             "pace": 100,
             "efg": 0.5
@@ -11633,7 +11251,7 @@
             "rec": "63胜32负",
             "mins": 48,
             "elo": 1519.596,
-            "off": 120.28905,
+            "off": 120.28852499999999,
             "def": 112.93295,
             "pace": 100,
             "efg": 0.5
@@ -11656,7 +11274,7 @@
             "league": "NBA",
             "homeKey": "CHI",
             "awayKey": "LAL",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 82,
               "w": 28,
@@ -11689,10 +11307,10 @@
               "d": 0,
               "l": 2
             },
-            "meanHome": 112.4295,
-            "meanAway": 116.4184,
-            "baseHome": 114.0311,
-            "baseAway": 112.794,
+            "meanHome": 112.4317,
+            "meanAway": 116.4163,
+            "baseHome": 114.0192,
+            "baseAway": 112.7843,
             "eventId": "NBA_401910246"
           },
           "formScale": 1,
@@ -11740,7 +11358,7 @@
           },
           "eventId": "NBA_401910246"
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 09:00\",\"周六317\",\"CHI\",\"LAL\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.16,3.15,7.5,1.65,1.75,233.5,1.62,1.78,{\"11\":4.5,\"12\":3.6,\"13\":4.7,\"14\":7,\"15\":9.7,\"16\":10,\"01\":6.8,\"02\":7.4,\"03\":17,\"04\":22,\"05\":38,\"06\":44}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 09:00\",\"周六317\",\"CHI\",\"LAL\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.16,3.15,7.5,1.65,1.75,233.5,1.62,1.78,{\"11\":4.5,\"12\":3.6,\"13\":4.7,\"14\":7,\"15\":9.7,\"16\":10,\"01\":6.8,\"02\":7.4,\"03\":17,\"04\":22,\"05\":38,\"06\":44}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -11786,8 +11404,8 @@
       "awayKey": "UTA",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -11821,7 +11439,7 @@
             "rec": "66胜31负",
             "mins": 48,
             "elo": 1527.738,
-            "off": 118.60797500000001,
+            "off": 118.2634,
             "def": 112.78305,
             "pace": 100,
             "efg": 0.5
@@ -11832,7 +11450,7 @@
             "rec": "19胜65负",
             "mins": 48,
             "elo": 1482.312,
-            "off": 110.1245,
+            "off": 109.675175,
             "def": 113.58030000000001,
             "pace": 100,
             "efg": 0.5
@@ -11846,7 +11464,7 @@
           "ref": {
             "home": 1.1639,
             "away": 5.51,
-            "total": 228.5,
+            "total": 227.5,
             "line": -12.5
           },
           "issue": "独立赛程或主客队尚未匹配",
@@ -11855,7 +11473,7 @@
             "league": "NBA",
             "homeKey": "OKC",
             "awayKey": "UTA",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 97,
               "w": 66,
@@ -11880,7 +11498,7 @@
                 "d": 0,
                 "l": 3
               },
-              "latest": "2026-12-31"
+              "latest": "2027-01-02"
             },
             "h2h": {
               "n": 2,
@@ -11888,10 +11506,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 117.2167,
-            "meanAway": 111.6126,
-            "baseHome": 114.0311,
-            "baseAway": 112.794,
+            "meanHome": 117.3384,
+            "meanAway": 111.3153,
+            "baseHome": 114.0192,
+            "baseAway": 112.7843,
             "eventId": "NBA_401910247"
           },
           "formScale": 1,
@@ -11939,7 +11557,7 @@
           },
           "eventId": "NBA_401910247"
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 09:00\",\"周六318\",\"OKC\",\"UTA\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],4.6,1.04,-11.5,1.7,1.7,229.5,1.74,1.66,{\"11\":9.6,\"12\":12,\"13\":24,\"14\":34,\"15\":70,\"16\":78,\"01\":6,\"02\":3.75,\"03\":3.7,\"04\":5.2,\"05\":7.1,\"06\":5.8}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 09:00\",\"周六318\",\"OKC\",\"UTA\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],4.6,1.04,-11.5,1.7,1.7,229.5,1.74,1.66,{\"11\":9.6,\"12\":12,\"13\":24,\"14\":34,\"15\":70,\"16\":78,\"01\":6,\"02\":3.75,\"03\":3.7,\"04\":5.2,\"05\":7.1,\"06\":5.8}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -11985,8 +11603,8 @@
       "awayKey": "BKN",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -12020,7 +11638,7 @@
             "rec": "37胜47负",
             "mins": 48,
             "elo": 1499.888,
-            "off": 113.790175,
+            "off": 113.79095000000001,
             "def": 112.846,
             "pace": 100,
             "efg": 0.5
@@ -12028,10 +11646,10 @@
           "away": {
             "name": "布鲁克林篮网",
             "short": "篮网",
-            "rec": "23胜63负",
+            "rec": "23胜62负",
             "mins": 48,
             "elo": 1495.866,
-            "off": 110.584025,
+            "off": 110.58585,
             "def": 113.48695000000001,
             "pace": 100,
             "efg": 0.5
@@ -12054,7 +11672,7 @@
             "league": "NBA",
             "homeKey": "GSW",
             "awayKey": "BKN",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 84,
               "w": 37,
@@ -12069,10 +11687,10 @@
               "latest": "2026-12-31"
             },
             "away": {
-              "n": 86,
+              "n": 85,
               "w": 23,
               "d": 0,
-              "l": 63,
+              "l": 62,
               "recent": {
                 "n": 5,
                 "w": 2,
@@ -12087,10 +11705,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 112.3339,
-            "meanAway": 110.0265,
-            "baseHome": 114.0311,
-            "baseAway": 112.794,
+            "meanHome": 112.337,
+            "meanAway": 110.0338,
+            "baseHome": 114.0192,
+            "baseAway": 112.7843,
             "eventId": "NBA_401910248"
           },
           "formScale": 1,
@@ -12138,7 +11756,7 @@
           },
           "eventId": "NBA_401910248"
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 09:30\",\"周六319\",\"GSW\",\"BKN\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.5,1.12,-8.5,1.65,1.75,227.5,1.7,1.7,{\"11\":8.2,\"12\":8.6,\"13\":18,\"14\":24,\"15\":45,\"16\":40,\"01\":5.5,\"02\":3.65,\"03\":4.1,\"04\":5.9,\"05\":8.5,\"06\":8}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 09:30\",\"周六319\",\"GSW\",\"BKN\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],3.5,1.12,-8.5,1.65,1.75,227.5,1.7,1.7,{\"11\":8.2,\"12\":8.6,\"13\":18,\"14\":24,\"15\":45,\"16\":40,\"01\":5.5,\"02\":3.65,\"03\":4.1,\"04\":5.9,\"05\":8.5,\"06\":8}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -12184,8 +11802,8 @@
       "awayKey": "SAC",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -12217,7 +11835,7 @@
             "rec": "45胜44负",
             "mins": 48,
             "elo": 1514.027,
-            "off": 117.902875,
+            "off": 117.901925,
             "def": 113.05125,
             "pace": 100,
             "efg": 0.5
@@ -12225,10 +11843,10 @@
           "away": {
             "name": "萨克拉门托国王",
             "short": "国王",
-            "rec": "18胜63负",
+            "rec": "18胜62负",
             "mins": 48,
             "elo": 1484.264,
-            "off": 107.55205,
+            "off": 107.55449999999999,
             "def": 113.62215,
             "pace": 100,
             "efg": 0.5
@@ -12250,7 +11868,7 @@
             "league": "NBA",
             "homeKey": "PHX",
             "awayKey": "SAC",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 89,
               "w": 45,
@@ -12265,10 +11883,10 @@
               "latest": "2027-01-01"
             },
             "away": {
-              "n": 81,
+              "n": 80,
               "w": 18,
               "d": 0,
-              "l": 63,
+              "l": 62,
               "recent": {
                 "n": 5,
                 "w": 0,
@@ -12283,10 +11901,10 @@
               "d": 0,
               "l": 0
             },
-            "meanHome": 117.1989,
-            "meanAway": 108.0248,
-            "baseHome": 114.0311,
-            "baseAway": 112.794,
+            "meanHome": 117.1951,
+            "meanAway": 108.0346,
+            "baseHome": 114.0192,
+            "baseAway": 112.7843,
             "eventId": "NBA_401910249"
           },
           "formScale": 1,
@@ -12334,7 +11952,7 @@
           },
           "eventId": "NBA_401910249"
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 10:00\",\"周六320\",\"PHX\",\"SAC\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\"],[\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],0,0,-13.5,1.65,1.75,227.5,1.66,1.74,{\"11\":14,\"12\":18,\"13\":30,\"14\":40,\"15\":80,\"16\":90,\"01\":7.6,\"02\":4.15,\"03\":3.5,\"04\":4.7,\"05\":5.7,\"06\":4.2}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 10:00\",\"周六320\",\"PHX\",\"SAC\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\"],[\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],0,0,-13.5,1.65,1.75,227.5,1.66,1.74,{\"11\":14,\"12\":18,\"13\":30,\"14\":40,\"15\":80,\"16\":90,\"01\":7.6,\"02\":4.15,\"03\":3.5,\"04\":4.7,\"05\":5.7,\"06\":4.2}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -12380,8 +11998,8 @@
       "awayKey": "BOS",
       "quoteSource": "500彩票网",
       "saleEnd": "2027-01-02T22:36:00+08:00",
-      "fetchedAt": "2027-01-02T23:44:24+08:00",
-      "expiresAt": "2027-01-03T00:44:24+08:00",
+      "fetchedAt": "2027-01-03T00:04:41+08:00",
+      "expiresAt": "2027-01-03T01:04:41+08:00",
       "spH": 0.0,
       "spD": 0.0,
       "spA": 0.0,
@@ -12415,7 +12033,7 @@
             "rec": "48胜39负",
             "mins": 48,
             "elo": 1493.902,
-            "off": 108.838175,
+            "off": 108.83705,
             "def": 113.29715,
             "pace": 100,
             "efg": 0.5
@@ -12426,7 +12044,7 @@
             "rec": "65胜26负",
             "mins": 48,
             "elo": 1526.45,
-            "off": 113.7118,
+            "off": 113.801825,
             "def": 112.93345000000001,
             "pace": 100,
             "efg": 0.5
@@ -12449,7 +12067,7 @@
             "league": "NBA",
             "homeKey": "POR",
             "awayKey": "BOS",
-            "before": "2027-01-02",
+            "before": "2027-01-03",
             "home": {
               "n": 87,
               "w": 48,
@@ -12474,7 +12092,7 @@
                 "d": 0,
                 "l": 0
               },
-              "latest": "2026-12-31"
+              "latest": "2027-01-02"
             },
             "h2h": {
               "n": 2,
@@ -12482,10 +12100,10 @@
               "d": 0,
               "l": 2
             },
-            "meanHome": 108.3635,
-            "meanAway": 111.538,
-            "baseHome": 114.0311,
-            "baseAway": 112.794,
+            "meanHome": 108.359,
+            "meanAway": 111.8981,
+            "baseHome": 114.0192,
+            "baseAway": 112.7843,
             "eventId": "NBA_401910250"
           },
           "formScale": 1,
@@ -12533,7 +12151,7 @@
           },
           "eventId": "NBA_401910250"
         },
-        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 11:00\",\"周六321\",\"POR\",\"BOS\",\"2027-01-02T23:44:24+08:00\",\"2027-01-03T00:44:24+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.48,1.99,2.5,1.65,1.75,225.5,1.7,1.7,{\"11\":4.5,\"12\":4.3,\"13\":5.9,\"14\":8.5,\"15\":15,\"16\":14,\"01\":5.95,\"02\":6.05,\"03\":8.5,\"04\":12,\"05\":24,\"06\":26}]",
+        "stamp": "[\"BKT\",\"2027-01-02\",\"2027-01-03\",\"01-03 11:00\",\"周六321\",\"POR\",\"BOS\",\"2027-01-03T00:04:41+08:00\",\"2027-01-03T01:04:41+08:00\",\"2027-01-02T22:36:00+08:00\",\"500彩票网\",\"彩票宝\",[\"HDC\",\"HILO\",\"MNL\"],[\"MNL\",\"HDC\",\"HILO\"],[],true,null,[],0,0,0,0,[0,0,0],1.48,1.99,2.5,1.65,1.75,225.5,1.7,1.7,{\"11\":4.5,\"12\":4.3,\"13\":5.9,\"14\":8.5,\"15\":15,\"16\":14,\"01\":5.95,\"02\":6.05,\"03\":8.5,\"04\":12,\"05\":24,\"06\":26}]",
         "score": [],
         "pick": "",
         "reason": "已开赛或停售"
@@ -12541,6 +12159,46 @@
     }
   ],
   "latestIntel": [
+    {
+      "id": "news_50945126",
+      "time": "2027-01-03 00:01",
+      "sport": "football",
+      "category": "news",
+      "title": "Atlético Madrid down Rayo Vallecano 2-1 on the road",
+      "summary": "Atlético Madrid down Rayo Vallecano 2-1 on the road",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50944972",
+      "time": "2027-01-03 00:00",
+      "sport": "football",
+      "category": "news",
+      "title": "Man United's winning run comes to chaotic end as title-chasing Brighton hit 4",
+      "summary": "Manchester United's two-game winning run came to a chaotic end on Saturday as Premier League title-chasing Brighton beat Mauricio Pochettino's side 4-2 at the A",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "score_FTB_401876367_in_0_0",
+      "time": "2027-01-03 00:00",
+      "sport": "football",
+      "category": "score",
+      "title": "布雷斯特 0:0 马赛",
+      "summary": "法甲 · 比赛中",
+      "source": "ESPN",
+      "unread": true
+    },
+    {
+      "id": "news_50914686",
+      "time": "2027-01-02 23:52",
+      "sport": "football",
+      "category": "news",
+      "title": "Simeone hits winner after Álvarez strike as Atlético Madrid see off Rayo Vallecano",
+      "summary": "Giuliano Simeone hit the winning goal as Atlético Madrid put away Rayo Vallecano 2-1 to start the year with three points.",
+      "source": "ESPN",
+      "unread": true
+    },
     {
       "id": "news_50931841",
       "time": "2027-01-02 23:41",
@@ -12558,26 +12216,6 @@
       "category": "news",
       "title": "Brighton's 'Leicester' season continues, but can they win the Premier League title?",
       "summary": "Brighton continued their dream season with a thrilling 4-2 win over Man United, but can they go all the way and lift the Premier League title?",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50944972",
-      "time": "2027-01-02 23:31",
-      "sport": "football",
-      "category": "news",
-      "title": "Man United's winning run comes to chaotic end as title-chasing Brighton hit 4",
-      "summary": "Manchester United's two-game winning run came to a chaotic end on Saturday as Premier League title-chasing Brighton beat Mauricio Pochettino's side 4-2 at the A",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50914686",
-      "time": "2027-01-02 23:31",
-      "sport": "football",
-      "category": "news",
-      "title": "Simeone hits winner after Álvarez strike as Atlético Madrid see off Rayo Vallecano",
-      "summary": "Giuliano Simeone hit the winning goal as Atlético Madrid put away Rayo Vallecano 2-1 to start the year with three points.",
       "source": "ESPN",
       "unread": true
     },
@@ -12618,16 +12256,6 @@
       "category": "news",
       "title": "Nicol: Rashford was Man United's standout player vs. Brighton",
       "summary": "Steve Nicol praises Marcus Rashford's \"edge of your chair\" performance vs. Brighton.",
-      "source": "ESPN",
-      "unread": true
-    },
-    {
-      "id": "news_50945126",
-      "time": "2027-01-02 23:02",
-      "sport": "football",
-      "category": "news",
-      "title": "Rayo Vallecano vs. Atletico Madrid - Game Highlights",
-      "summary": "Watch the Game Highlights from Rayo Vallecano vs. Atletico Madrid, 01/02/2027",
       "source": "ESPN",
       "unread": true
     },
@@ -12702,22 +12330,22 @@
       "unread": true
     },
     {
-      "id": "score_FTB_401875014_in_1_5",
+      "id": "score_FTB_401875014_post_2_5",
       "time": "2027-01-02 22:00",
       "sport": "football",
       "category": "score",
-      "title": "佛罗伦萨 5:1 拉齐奥",
-      "summary": "意甲 · 比赛中",
+      "title": "佛罗伦萨 5:2 拉齐奥",
+      "summary": "意甲 · 完场",
       "source": "ESPN",
       "unread": true
     },
     {
-      "id": "score_FTB_401875042_in_1_1",
+      "id": "score_FTB_401875042_post_1_2",
       "time": "2027-01-02 22:00",
       "sport": "football",
       "category": "score",
-      "title": "都灵 1:1 威尼斯",
-      "summary": "意甲 · 比赛中",
+      "title": "都灵 2:1 威尼斯",
+      "summary": "意甲 · 完场",
       "source": "ESPN",
       "unread": true
     },
@@ -13430,199 +13058,9 @@
       "summary": "We're still waiting for last season's FIFA goal of the year nominees. So instead, here are some amazing goals that could be up for the 2027 awards.",
       "source": "ESPN",
       "unread": true
-    },
-    {
-      "id": "score_FTB_401892108_post_1_3",
-      "time": "2027-01-01 16:00",
-      "sport": "football",
-      "category": "score",
-      "title": "西悉尼流浪者 3:1 麦克阿瑟FC",
-      "summary": "澳超 · 完场",
-      "source": "ESPN",
-      "unread": true
     }
   ],
   "games": [
-    {
-      "eventId": "NBA_401910226",
-      "sport": "BKT",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 02:00",
-      "league": "NBA",
-      "homeKey": "CHA",
-      "awayKey": "SAS",
-      "home": "黄蜂",
-      "away": "马刺",
-      "sh": 93,
-      "sa": 115,
-      "seasonType": 2,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
-    },
-    {
-      "eventId": "NBA_401910227",
-      "sport": "BKT",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 04:00",
-      "league": "NBA",
-      "homeKey": "ATL",
-      "awayKey": "MIL",
-      "home": "老鹰",
-      "away": "雄鹿",
-      "sh": 128,
-      "sa": 111,
-      "seasonType": 2,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
-    },
-    {
-      "eventId": "NBA_401910228",
-      "sport": "BKT",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 04:00",
-      "league": "NBA",
-      "homeKey": "CLE",
-      "awayKey": "LAC",
-      "home": "骑士",
-      "away": "快船",
-      "sh": 135,
-      "sa": 123,
-      "seasonType": 2,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
-    },
-    {
-      "eventId": "NBA_401910229",
-      "sport": "BKT",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 04:00",
-      "league": "NBA",
-      "homeKey": "IND",
-      "awayKey": "ORL",
-      "home": "步行者",
-      "away": "魔术",
-      "sh": 110,
-      "sa": 135,
-      "seasonType": 2,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
-    },
-    {
-      "eventId": "NBA_401910230",
-      "sport": "BKT",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 05:00",
-      "league": "NBA",
-      "homeKey": "MIN",
-      "awayKey": "DEN",
-      "home": "森林狼",
-      "away": "掘金",
-      "sh": 114,
-      "sa": 123,
-      "seasonType": 2,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
-    },
-    {
-      "eventId": "NBA_401910231",
-      "sport": "BKT",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 07:00",
-      "league": "NBA",
-      "homeKey": "SAC",
-      "awayKey": "BKN",
-      "home": "国王",
-      "away": "篮网",
-      "sh": 105,
-      "sa": 129,
-      "seasonType": 2,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
-    },
-    {
-      "eventId": "NBA_401910232",
-      "sport": "BKT",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 09:00",
-      "league": "NBA",
-      "homeKey": "NOP",
-      "awayKey": "LAL",
-      "home": "鹈鹕",
-      "away": "湖人",
-      "sh": 111,
-      "sa": 116,
-      "seasonType": 2,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
-    },
-    {
-      "eventId": "NBA_401910233",
-      "sport": "BKT",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 09:00",
-      "league": "NBA",
-      "homeKey": "OKC",
-      "awayKey": "MIA",
-      "home": "雷霆",
-      "away": "热火",
-      "sh": 114,
-      "sa": 109,
-      "seasonType": 2,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
-    },
-    {
-      "eventId": "NBA_401910234",
-      "sport": "BKT",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 10:00",
-      "league": "NBA",
-      "homeKey": "PHX",
-      "awayKey": "NYK",
-      "home": "太阳",
-      "away": "尼克斯",
-      "sh": 121,
-      "sa": 102,
-      "seasonType": 2,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
-    },
     {
       "eventId": "NBA_401910235",
       "sport": "BKT",
@@ -13758,8 +13196,8 @@
       "seasonType": 2,
       "phase": "pre",
       "completed": false,
-      "spHome": 2.09,
-      "spAway": 1.7752,
+      "spHome": 2.04,
+      "spAway": 1.813,
       "sharpTotLine": 216.5,
       "sharpHdcLine": 1.5
     },
@@ -13880,7 +13318,7 @@
       "completed": false,
       "spHome": 1.1639,
       "spAway": 5.51,
-      "sharpTotLine": 228.5,
+      "sharpTotLine": 227.5,
       "sharpHdcLine": -12.5
     },
     {
@@ -14924,12 +14362,12 @@
       "home": "佛罗伦萨",
       "away": "拉齐奥",
       "sh": 5,
-      "sa": 1,
-      "phase": "in",
-      "completed": false,
-      "spHome": 3.3,
-      "spAway": 1.9524,
-      "sharpTotLine": 3.5,
+      "sa": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
       "sharpHdcLine": 0
     },
     {
@@ -14942,13 +14380,13 @@
       "awayKey": "VENEZIA",
       "home": "都灵",
       "away": "威尼斯",
-      "sh": 1,
+      "sh": 2,
       "sa": 1,
-      "phase": "in",
-      "completed": false,
-      "spHome": 2.35,
-      "spAway": 2.95,
-      "sharpTotLine": 2.5,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
       "sharpHdcLine": 0
     },
     {
@@ -15163,8 +14601,7 @@
       "away": "马赛",
       "sh": 0,
       "sa": 0,
-      "spDraw": 3.6,
-      "phase": "pre",
+      "phase": "in",
       "completed": false,
       "spHome": 2.8,
       "spAway": 2.45,
@@ -15329,44 +14766,6 @@
       "spHome": 5.0,
       "spAway": 1.5714,
       "sharpTotLine": 3.5,
-      "sharpHdcLine": 0
-    },
-    {
-      "eventId": "FTB_401892110",
-      "sport": "FTB",
-      "matchYmd": "2026-12-31",
-      "time": "12-31 16:00",
-      "league": "澳超",
-      "homeKey": "CCMAR",
-      "awayKey": "MELCITY",
-      "home": "中央海岸水手",
-      "away": "墨尔本城",
-      "sh": 2,
-      "sa": 5,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
-      "sharpHdcLine": 0
-    },
-    {
-      "eventId": "FTB_401892109",
-      "sport": "FTB",
-      "matchYmd": "2027-01-01",
-      "time": "01-01 12:00",
-      "league": "澳超",
-      "homeKey": "AUKFC",
-      "awayKey": "ADELAIDE",
-      "home": "奥克兰FC",
-      "away": "阿德莱德联",
-      "sh": 1,
-      "sa": 2,
-      "phase": "post",
-      "completed": true,
-      "spHome": 0,
-      "spAway": 0,
-      "sharpTotLine": 0,
       "sharpHdcLine": 0
     },
     {
@@ -17505,6 +16904,44 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    {
+      "eventId": "FTB_401875014",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 22:00",
+      "league": "意甲",
+      "homeKey": "FIO",
+      "awayKey": "LAZ",
+      "home": "佛罗伦萨",
+      "away": "拉齐奥",
+      "sh": 5,
+      "sa": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
+    },
+    {
+      "eventId": "FTB_401875042",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 22:00",
+      "league": "意甲",
+      "homeKey": "TORINO",
+      "awayKey": "VENEZIA",
+      "home": "都灵",
+      "away": "威尼斯",
+      "sh": 2,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   ],
   "retainedArchive": [
@@ -18092,7 +17529,7 @@
     }
   },
   "xpCount": 74,
-  "ftbXpCount": 56,
+  "ftbXpCount": 58,
   "teamEloOffsets": {
     "NYK": 2.989,
     "SAS": 29.6,
@@ -18175,11 +17612,15 @@
     "CAG": 6.902,
     "GEN": -6.902,
     "RAY": -9.098,
-    "ATM": 9.098
+    "ATM": 9.098,
+    "FIO": 6.902,
+    "LAZ": -6.902,
+    "TORINO": 6.902,
+    "VENEZIA": -6.902
   },
   "recentRecommendations": {
-    "start": "2026-12-27",
-    "end": "2027-01-02",
+    "start": "2026-12-28",
+    "end": "2027-01-03",
     "days": 7,
     "rows": [
       {
@@ -18581,178 +18022,38 @@
         "reflectionTitle": "正向命中验证",
         "reflectionText": "正向命中验证，完场 113:101，按赛前盘口 -6.5 核分。保持平注，单场结果无法验证长期胜率。",
         "evolutionApplied": "独立经验库已核对"
-      },
-      {
-        "id": "C_NBA_401910205_HDC_H_10.5",
-        "sport": "BKT",
-        "eventId": "NBA_401910205",
-        "lockedDate": "2026-12-27 22:23:48",
-        "matchYmd": "2026-12-28",
-        "homeKey": "LAC",
-        "awayKey": "PHI",
-        "code": "周日325",
-        "league": "美职篮",
-        "leftTeam": "76人",
-        "rightTeam": "快船",
-        "quoteSource": "500彩票网",
-        "saleYmd": "2026-12-27",
-        "bucket": "bkt_hdc",
-        "pickSide": "home",
-        "line": 10.5,
-        "ruleKind": "BKT_HDC",
-        "margin": "",
-        "status": "won",
-        "sp": 1.7,
-        "market": "HDC_H",
-        "projection": [
-          114,
-          106
-        ],
-        "predProb": 0.61919,
-        "evAtLock": 0.05262,
-        "shopWords": "周日325 让分 让分主胜 (主+10.5)",
-        "settledDate": "2026-12-28 12:31:11",
-        "finalScore": "119:117",
-        "reflectionTitle": "正向命中验证",
-        "reflectionText": "正向命中验证，完场 119:117，按赛前盘口 +10.5 核分。保持平注，单场结果无法验证长期胜率。",
-        "evolutionApplied": "独立经验库已核对"
-      },
-      {
-        "id": "C_NBA_401910206_HILO_U_225.5",
-        "sport": "BKT",
-        "eventId": "NBA_401910206",
-        "lockedDate": "2026-12-27 21:53:13",
-        "matchYmd": "2026-12-28",
-        "homeKey": "LAL",
-        "awayKey": "MEM",
-        "code": "周日326",
-        "league": "美职篮",
-        "leftTeam": "灰熊",
-        "rightTeam": "湖人",
-        "quoteSource": "500彩票网",
-        "saleYmd": "2026-12-27",
-        "bucket": "",
-        "pickSide": "under",
-        "line": 225.5,
-        "ruleKind": "BKT_TOT",
-        "margin": "",
-        "status": "won",
-        "sp": 1.74,
-        "market": "HILO_U",
-        "projection": [
-          110,
-          112
-        ],
-        "predProb": 0.60322,
-        "evAtLock": 0.0496,
-        "shopWords": "周日326 大小分 小分 (<225.5)",
-        "settledDate": "2026-12-28 12:31:11",
-        "finalScore": "98:110",
-        "reflectionTitle": "正向命中验证",
-        "reflectionText": "正向命中验证，完场 98:110，按赛前盘口 +225.5 核分。保持平注，单场结果无法验证长期胜率。",
-        "evolutionApplied": "独立经验库已核对"
-      },
-      {
-        "id": "C_NBA_401910197_HILO_U_224.5",
-        "sport": "BKT",
-        "eventId": "NBA_401910197",
-        "lockedDate": "2026-12-27 19:20:11",
-        "matchYmd": "2026-12-28",
-        "homeKey": "MIA",
-        "awayKey": "CHA",
-        "code": "周日320",
-        "league": "美职篮",
-        "leftTeam": "黄蜂",
-        "rightTeam": "热火",
-        "quoteSource": "500彩票网",
-        "saleYmd": "2026-12-27",
-        "bucket": "",
-        "pickSide": "under",
-        "line": 224.5,
-        "ruleKind": "BKT_TOT",
-        "margin": "",
-        "status": "lost",
-        "sp": 1.7,
-        "market": "HILO_U",
-        "projection": [
-          106,
-          114
-        ],
-        "predProb": 0.62558,
-        "evAtLock": 0.06349,
-        "shopWords": "周日320 大小分 小分 (<224.5)",
-        "settledDate": "2026-12-28 09:48:02",
-        "finalScore": "129:123",
-        "reflectionTitle": "大比分方向偏差",
-        "reflectionText": "大比分方向偏差，完场 129:123，按赛前盘口 +224.5 核分。复核让步、阵容与赛前估计，避免追补。",
-        "evolutionApplied": "独立经验库已核对"
-      },
-      {
-        "id": "C_FTB_401892114_HHAD_D_-1",
-        "sport": "FTB",
-        "eventId": "FTB_401892114",
-        "lockedDate": "2026-12-27 16:01:50",
-        "matchYmd": "2026-12-27",
-        "homeKey": "ADELAIDE",
-        "awayKey": "CCMAR",
-        "code": "周日002",
-        "league": "澳超",
-        "leftTeam": "阿德莱德",
-        "rightTeam": "中央海岸",
-        "quoteSource": "500彩票网",
-        "saleYmd": "2026-12-27",
-        "bucket": "ftb_hhad",
-        "pickSide": "draw",
-        "line": -1,
-        "ruleKind": "FTB_HHAD",
-        "margin": "",
-        "status": "lost",
-        "sp": 4.1,
-        "market": "HHAD_D",
-        "projection": [
-          2,
-          1
-        ],
-        "predProb": 0.26728,
-        "evAtLock": 0.09584,
-        "shopWords": "周日002 足球让球(-1) 让球平（阿德莱德刚好赢1球）",
-        "settledDate": "2026-12-27 18:59:50",
-        "finalScore": "3:0",
-        "reflectionTitle": "大比分方向偏差",
-        "reflectionText": "大比分方向偏差，完场 3:0，按赛前盘口 -1 核分。复核让步、阵容与赛前估计，避免追补。",
-        "evolutionApplied": "独立经验库已核对"
       }
     ],
     "stats": {
-      "total": 16,
-      "settled": 12,
-      "won": 7,
-      "lost": 5,
+      "total": 12,
+      "settled": 8,
+      "won": 5,
+      "lost": 3,
       "pending": 4,
-      "profit": 0.26,
-      "hitRate": 0.583333,
-      "roi": 0.021667
+      "profit": 0.82,
+      "hitRate": 0.625,
+      "roi": 0.1025
     },
     "sports": {
       "FTB": {
-        "total": 3,
-        "settled": 1,
+        "total": 2,
+        "settled": 0,
         "won": 0,
-        "lost": 1,
+        "lost": 0,
         "pending": 2,
-        "profit": -1,
-        "hitRate": 0.0,
-        "roi": -1.0
+        "profit": null,
+        "hitRate": null,
+        "roi": null
       },
       "BKT": {
-        "total": 13,
-        "settled": 11,
-        "won": 7,
-        "lost": 4,
+        "total": 10,
+        "settled": 8,
+        "won": 5,
+        "lost": 3,
         "pending": 2,
-        "profit": 1.26,
-        "hitRate": 0.636364,
-        "roi": 0.114545
+        "profit": 0.82,
+        "hitRate": 0.625,
+        "roi": 0.1025
       }
     }
   },
