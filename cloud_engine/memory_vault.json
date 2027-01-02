@@ -598,7 +598,7 @@
     "MUN": 13.853,
     "NFO": -5.853,
     "CRY": -10.165,
-    "SYDFC": -1.098,
+    "SYDFC": -2.376,
     "MACFC": -5.673,
     "MARPT": -9.098,
     "BRAGAPT": 9.098,
@@ -612,13 +612,13 @@
     "FAMPT": 1.098,
     "SLB": 6.902,
     "SCPPT": -6.902,
-    "BRIROAR": -9.098,
+    "BRIROAR": -7.82,
     "PERGL": 9.098,
     "ESTORIL": -1.098,
     "ALVERCA": 1.098
   },
-  "ftbXpCount": 52,
-  "updated_at": "2027-01-02T10:29:31.286981+00:00",
+  "ftbXpCount": 53,
+  "updated_at": "2027-01-02T10:39:38.814256+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910250_HILO_U_222.5",
@@ -3033,6 +3033,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401892106": {
+      "eventId": "FTB_401892106",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 16:40",
+      "league": "澳超",
+      "homeKey": "SYDFC",
+      "awayKey": "BRIROAR",
+      "home": "悉尼FC",
+      "away": "布里斯班狮吼",
+      "sh": 1,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -3073,7 +3092,8 @@
     "FTB_401892109": true,
     "FTB_401892108": true,
     "FTB_401879182": true,
-    "FTB_401892107": true
+    "FTB_401892107": true,
+    "FTB_401892106": true
   },
   "ftbRatings": {
     "AVL": {
@@ -3189,8 +3209,8 @@
       "defense": -0.036
     },
     "SYDFC": {
-      "off": -0.0196,
-      "defense": -0.0072
+      "off": -0.0413,
+      "defense": -0.0133
     },
     "MACFC": {
       "off": -0.0154,
@@ -3245,8 +3265,8 @@
       "defense": 0.0604
     },
     "BRIROAR": {
-      "off": -0.0196,
-      "defense": 0.0728
+      "off": -0.0257,
+      "defense": 0.0511
     },
     "PERGL": {
       "off": 0.0728,

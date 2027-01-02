@@ -199,6 +199,16 @@
     "sport": "FTB",
     "time": "12-30 02:45"
   },
+  "FTB_401892106": {
+    "awayKey": "BRIROAR",
+    "homeKey": "SYDFC",
+    "league": "澳超",
+    "matchYmd": "2027-01-02",
+    "sa": 1,
+    "sh": 1,
+    "sport": "FTB",
+    "time": "01-02 16:40"
+  },
   "FTB_401892108": {
     "awayKey": "MACFC",
     "homeKey": "WSW",
