@@ -619,10 +619,12 @@
     "ESTORIL": -1.098,
     "ALVERCA": 1.098,
     "CAG": 6.902,
-    "GEN": -6.902
+    "GEN": -6.902,
+    "RAY": -9.098,
+    "ATM": 9.098
   },
-  "ftbXpCount": 55,
-  "updated_at": "2027-01-02T14:53:02.830157+00:00",
+  "ftbXpCount": 56,
+  "updated_at": "2027-01-02T15:03:27.368195+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910244_HILO_U_234.5",
@@ -3124,6 +3126,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401882750": {
+      "eventId": "FTB_401882750",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 21:00",
+      "league": "西甲",
+      "homeKey": "RAY",
+      "awayKey": "ATM",
+      "home": "巴列卡诺",
+      "away": "马竞",
+      "sh": 1,
+      "sa": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -3167,7 +3188,8 @@
     "FTB_401892107": true,
     "FTB_401892106": true,
     "FTB_401875057": true,
-    "FTB_401878728": true
+    "FTB_401878728": true,
+    "FTB_401882750": true
   },
   "ftbRatings": {
     "AVL": {
@@ -3361,6 +3383,14 @@
     "GEN": {
       "off": -0.0072,
       "defense": 0.0204
+    },
+    "RAY": {
+      "off": -0.0196,
+      "defense": 0.0328
+    },
+    "ATM": {
+      "off": 0.0328,
+      "defense": -0.0196
     }
   },
   "dynamicGates": {
