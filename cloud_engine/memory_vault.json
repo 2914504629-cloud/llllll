@@ -585,7 +585,7 @@
     "NEW": -10.147,
     "MCI": 9.783,
     "WSW": 13.673,
-    "NEWJETS": -6.902,
+    "NEWJETS": 2.555,
     "MELCITY": 15.687,
     "AUKFC": -15.687,
     "ADELAIDE": 15.687,
@@ -606,7 +606,7 @@
     "FCPORTO": 6.902,
     "NACPT": -6.902,
     "MELVIC": -9.098,
-    "WELPH": 9.098,
+    "WELPH": -0.359,
     "CASAPIA": -1.098,
     "FAMPT": 1.098,
     "SLB": 6.902,
@@ -616,8 +616,8 @@
     "ESTORIL": -1.098,
     "ALVERCA": 1.098
   },
-  "ftbXpCount": 51,
-  "updated_at": "2027-01-02T05:45:08.171685+00:00",
+  "ftbXpCount": 52,
+  "updated_at": "2027-01-02T05:55:35.227766+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910250_HILO_U_222.5",
@@ -3013,6 +3013,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401892107": {
+      "eventId": "FTB_401892107",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 12:00",
+      "league": "澳超",
+      "homeKey": "WELPH",
+      "awayKey": "NEWJETS",
+      "home": "惠灵顿凤凰",
+      "away": "纽卡斯尔喷气机",
+      "sh": 2,
+      "sa": 3,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -3052,7 +3071,8 @@
     "FTB_401892110": true,
     "FTB_401892109": true,
     "FTB_401892108": true,
-    "FTB_401879182": true
+    "FTB_401879182": true,
+    "FTB_401892107": true
   },
   "ftbRatings": {
     "AVL": {
@@ -3116,8 +3136,8 @@
       "defense": 0.0246
     },
     "NEWJETS": {
-      "off": 0.0328,
-      "defense": 0.08
+      "off": 0.1051,
+      "defense": 0.0959
     },
     "MELCITY": {
       "off": 0.1404,
@@ -3204,8 +3224,8 @@
       "defense": 0.0328
     },
     "WELPH": {
-      "off": 0.0328,
-      "defense": -0.0196
+      "off": 0.0487,
+      "defense": 0.0527
     },
     "CASAPIA": {
       "off": 0.0204,
