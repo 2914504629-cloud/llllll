@@ -718,5 +718,15 @@
     "sh": 104,
     "sport": "BKT",
     "time": "01-02 09:30"
+  },
+  "NBA_401910240": {
+    "awayKey": "BOS",
+    "homeKey": "UTA",
+    "league": "NBA",
+    "matchYmd": "2027-01-02",
+    "sa": 121,
+    "sh": 107,
+    "sport": "BKT",
+    "time": "01-02 10:30"
   }
 }

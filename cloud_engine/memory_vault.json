@@ -1,5 +1,5 @@
 {
-  "xpCount": 73,
+  "xpCount": 74,
   "learnedIds": {
     "NBA_401909097": true,
     "NBA_401909098": true,
@@ -58,7 +58,8 @@
     "NBA_401910236": true,
     "NBA_401910237": true,
     "NBA_401910238": true,
-    "NBA_401910239": true
+    "NBA_401910239": true,
+    "NBA_401910240": true
   },
   "alertedPicks": {
     "news_50883936": "2026-12-26 23:26:47",
@@ -516,12 +517,13 @@
     "inj_-65758_2027-01-02T02:47Z": "2027-01-02 10:53:18",
     "inj_-65754_2027-01-02T02:46Z": "2027-01-02 11:03:04",
     "inj_-65751_2027-01-02T02:45Z": "2027-01-02 11:03:04",
-    "grade_C_NBA_401910237_HDC_A_-10.5": "2027-01-02 11:03:04"
+    "grade_C_NBA_401910237_HDC_A_-10.5": "2027-01-02 11:03:04",
+    "grade_C_NBA_401910240_HDC_A_5.5": "2027-01-02 12:54:33"
   },
   "teamEloOffsets": {
     "NYK": 2.989,
     "SAS": 29.6,
-    "BOS": 17.803,
+    "BOS": 26.45,
     "MIA": -23.486,
     "LAL": 19.596,
     "PHI": 16.056,
@@ -533,7 +535,7 @@
     "POR": -6.098,
     "ATL": 1.862,
     "CHA": 17.312,
-    "UTA": -9.041,
+    "UTA": -17.688,
     "IND": 9.933,
     "BKN": -4.134,
     "NOP": -28.148,
@@ -599,7 +601,7 @@
     "ALVERCA": 1.098
   },
   "ftbXpCount": 51,
-  "updated_at": "2027-01-02T04:44:19.643740+00:00",
+  "updated_at": "2027-01-02T04:54:33.152388+00:00",
   "predictionJournal": [
     {
       "id": "C_FTB_401875020_HHAD_D_1",
@@ -715,7 +717,7 @@
       "line": 5.5,
       "ruleKind": "BKT_HDC",
       "margin": "",
-      "status": "pending",
+      "status": "won",
       "sp": 1.81,
       "market": "HDC_A",
       "projection": [
@@ -724,7 +726,12 @@
       ],
       "predProb": 0.59797,
       "evAtLock": 0.08233,
-      "shopWords": "周五307 让分 让分主负 (客-5.5)"
+      "shopWords": "周五307 让分 让分主负 (客-5.5)",
+      "settledDate": "2027-01-02 12:54:33",
+      "finalScore": "121:107",
+      "reflectionTitle": "正向命中验证",
+      "reflectionText": "正向命中验证，完场 121:107，按赛前盘口 +5.5 核分。保持平注，单场结果无法验证长期胜率。",
+      "evolutionApplied": "独立经验库已核对"
     },
     {
       "id": "C_NBA_401910227_HDC_A_-13.5",
@@ -2940,6 +2947,26 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "NBA_401910240": {
+      "eventId": "NBA_401910240",
+      "sport": "BKT",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 10:30",
+      "league": "NBA",
+      "homeKey": "UTA",
+      "awayKey": "BOS",
+      "home": "爵士",
+      "away": "凯尔特人",
+      "sh": 107,
+      "sa": 121,
+      "seasonType": 2,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -3180,13 +3207,13 @@
     },
     "bkt_hdc": {
       "name": "篮彩让分",
-      "sampleN": 5,
-      "predAvg": 0.61098,
-      "actualHit": 0.6,
-      "streakLoss": 2,
-      "currentGate": 0.06,
-      "confMult": 0.94,
-      "status": "收紧"
+      "sampleN": 6,
+      "predAvg": 0.6088116666666666,
+      "actualHit": 0.6666666666666666,
+      "streakLoss": 0,
+      "currentGate": 0.045,
+      "confMult": 1.0,
+      "status": "基准"
     },
     "ftb_had": {
       "name": "足彩胜平负",
@@ -3227,8 +3254,8 @@
       "defense": -0.2091
     },
     "UTA": {
-      "off": 0.2735,
-      "defense": 0.4547
+      "off": -0.0073,
+      "defense": 0.7606
     },
     "IND": {
       "off": 0.282,
@@ -3327,8 +3354,8 @@
       "defense": -0.5341
     },
     "BOS": {
-      "off": 0.8987,
-      "defense": -0.2523
+      "off": 1.2046,
+      "defense": -0.5331
     }
   },
   "leagueForm": {
