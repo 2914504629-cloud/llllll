@@ -545,7 +545,9 @@
     "inj_-65880_2027-01-02T17:34Z": "2027-01-03 01:35:54",
     "inj_546822_2027-01-02T17:21Z": "2027-01-03 01:35:54",
     "inj_546821_2027-01-02T17:19Z": "2027-01-03 01:35:54",
-    "news_50946029": "2027-01-03 01:35:54"
+    "news_50946029": "2027-01-03 01:35:54",
+    "inj_546828_2027-01-02T17:34Z": "2027-01-03 01:56:11",
+    "inj_546827_2027-01-02T17:34Z": "2027-01-03 01:56:11"
   },
   "teamEloOffsets": {
     "NYK": 2.989,
@@ -635,10 +637,12 @@
     "TORINO": 6.902,
     "VENEZIA": -6.902,
     "LEV": -1.098,
-    "VAL": 1.098
+    "VAL": 1.098,
+    "BST": 6.902,
+    "MAR": -6.902
   },
-  "ftbXpCount": 64,
-  "updated_at": "2027-01-02T17:35:54.906728+00:00",
+  "ftbXpCount": 65,
+  "updated_at": "2027-01-02T17:56:11.835903+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910244_HILO_U_234.5",
@@ -3311,6 +3315,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401876367": {
+      "eventId": "FTB_401876367",
+      "sport": "FTB",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 00:00",
+      "league": "法甲",
+      "homeKey": "BST",
+      "awayKey": "MAR",
+      "home": "布雷斯特",
+      "away": "马赛",
+      "sh": 2,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -3363,7 +3386,8 @@
     "FTB_401879179": true,
     "FTB_401879178": true,
     "FTB_401879184": true,
-    "FTB_401882753": true
+    "FTB_401882753": true,
+    "FTB_401876367": true
   },
   "ftbRatings": {
     "AVL": {
@@ -3589,6 +3613,14 @@
     "VAL": {
       "off": -0.0472,
       "defense": -0.0596
+    },
+    "BST": {
+      "off": 0.0204,
+      "defense": -0.0072
+    },
+    "MAR": {
+      "off": -0.0072,
+      "defense": 0.0204
     }
   },
   "dynamicGates": {

@@ -29,6 +29,16 @@
     "sport": "FTB",
     "time": "01-02 19:30"
   },
+  "FTB_401876367": {
+    "awayKey": "MAR",
+    "homeKey": "BST",
+    "league": "法甲",
+    "matchYmd": "2027-01-03",
+    "sa": 1,
+    "sh": 2,
+    "sport": "FTB",
+    "time": "01-03 00:00"
+  },
   "FTB_401878730": {
     "awayKey": "BRE",
     "homeKey": "COV",
