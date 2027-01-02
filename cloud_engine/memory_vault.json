@@ -616,10 +616,12 @@
     "BRIROAR": -7.82,
     "PERGL": 9.098,
     "ESTORIL": -1.098,
-    "ALVERCA": 1.098
+    "ALVERCA": 1.098,
+    "CAG": 6.902,
+    "GEN": -6.902
   },
-  "ftbXpCount": 53,
-  "updated_at": "2027-01-02T13:22:07.991157+00:00",
+  "ftbXpCount": 54,
+  "updated_at": "2027-01-02T13:32:10.730921+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910244_HILO_U_234.5",
@@ -3083,6 +3085,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401875057": {
+      "eventId": "FTB_401875057",
+      "sport": "FTB",
+      "matchYmd": "2027-01-02",
+      "time": "01-02 19:30",
+      "league": "意甲",
+      "homeKey": "CAG",
+      "awayKey": "GEN",
+      "home": "卡利亚里",
+      "away": "热那亚",
+      "sh": 2,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -3124,7 +3145,8 @@
     "FTB_401892108": true,
     "FTB_401879182": true,
     "FTB_401892107": true,
-    "FTB_401892106": true
+    "FTB_401892106": true,
+    "FTB_401875057": true
   },
   "ftbRatings": {
     "AVL": {
@@ -3310,6 +3332,14 @@
     "ALVERCA": {
       "off": -0.0072,
       "defense": -0.0196
+    },
+    "CAG": {
+      "off": 0.0204,
+      "defense": -0.0072
+    },
+    "GEN": {
+      "off": -0.0072,
+      "defense": 0.0204
     }
   },
   "dynamicGates": {

@@ -1,4 +1,14 @@
 {
+  "FTB_401875057": {
+    "awayKey": "GEN",
+    "homeKey": "CAG",
+    "league": "意甲",
+    "matchYmd": "2027-01-02",
+    "sa": 1,
+    "sh": 2,
+    "sport": "FTB",
+    "time": "01-02 19:30"
+  },
   "FTB_401878730": {
     "awayKey": "BRE",
     "homeKey": "COV",
