@@ -645,10 +645,12 @@
     "LEV": -1.098,
     "VAL": 1.098,
     "BST": 6.902,
-    "MAR": -6.902
+    "MAR": -6.902,
+    "ROM": 6.902,
+    "FROSINONE": -6.902
   },
-  "ftbXpCount": 65,
-  "updated_at": "2027-01-02T18:36:38.878406+00:00",
+  "ftbXpCount": 66,
+  "updated_at": "2027-01-02T18:57:16.786092+00:00",
   "predictionJournal": [
     {
       "id": "C_NBA_401910244_HILO_U_234.5",
@@ -3340,6 +3342,25 @@
       "spAway": 0,
       "sharpTotLine": 0,
       "sharpHdcLine": 0
+    },
+    "FTB_401875076": {
+      "eventId": "FTB_401875076",
+      "sport": "FTB",
+      "matchYmd": "2027-01-03",
+      "time": "01-03 01:00",
+      "league": "意甲",
+      "homeKey": "ROM",
+      "awayKey": "FROSINONE",
+      "home": "罗马",
+      "away": "弗罗西诺内",
+      "sh": 2,
+      "sa": 1,
+      "phase": "post",
+      "completed": true,
+      "spHome": 0,
+      "spAway": 0,
+      "sharpTotLine": 0,
+      "sharpHdcLine": 0
     }
   },
   "ftbLearnedIds": {
@@ -3393,7 +3414,8 @@
     "FTB_401879178": true,
     "FTB_401879184": true,
     "FTB_401882753": true,
-    "FTB_401876367": true
+    "FTB_401876367": true,
+    "FTB_401875076": true
   },
   "ftbRatings": {
     "AVL": {
@@ -3625,6 +3647,14 @@
       "defense": -0.0072
     },
     "MAR": {
+      "off": -0.0072,
+      "defense": 0.0204
+    },
+    "ROM": {
+      "off": 0.0204,
+      "defense": -0.0072
+    },
+    "FROSINONE": {
       "off": -0.0072,
       "defense": 0.0204
     }
